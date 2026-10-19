@@ -13,6 +13,8 @@ Each project's "shots" in assets/data/projects.json says what to capture:
   {"page": ..., "section": "product", "css": "...", "crop": [x, y, w, h], "out": ...}
       start the screenshot at the element with that id, add CSS for the capture only
       (hide a header, tighten padding), then crop (pixels at 2x, or at "scale" when set: a callout that magnifies an image needs a 4x copy)
+  "smaller": [1200, 640]
+      also write name-1200.jpg and name-640.jpg, the srcset sizes phones and thumbnails load
   "wait": 5000
       milliseconds of page time before the capture, for animated pages
       (the same number always lands on the same moment)
@@ -111,6 +113,9 @@ def finish(png, shot):
     size = ["-Z", str(shot.get("max", 2000))] if longest > shot.get("max", 2000) else []  # only ever scale down: upscaling just blurs
     subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", *size, str(png), "--out", str(out)],
                    capture_output=True, check=True)
+    for w in shot.get("smaller", []):  # "smaller": [1200, 640] writes name-1200.jpg and name-640.jpg for srcset
+        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "--resampleWidth", str(w), str(out),
+                        "--out", str(out.with_name(f"{out.stem}-{w}.jpg"))], capture_output=True, check=True)
     return out
 
 

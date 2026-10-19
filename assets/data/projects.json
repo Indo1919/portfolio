@@ -25,7 +25,7 @@
       "inject": ["index.html", "case-study.html"],
       "page": "case-study.html",
       "shots": [
-        { "from_repo": "docs/screenshots/home.png", "out": "halo-home.jpg" },
+        { "from_repo": "docs/screenshots/home.png", "out": "halo-home.jpg", "smaller": [1200, 640] },
         { "from_repo": "docs/screenshots/home-dark.png", "out": "halo-home-dark.jpg" },
         { "from_repo": "docs/screenshots/phone-home.png", "out": "halo-phone.jpg", "max": 1688 }
       ]
@@ -54,7 +54,7 @@
         }
       ],
       "shots": [
-        { "page": "index.html", "out": "arriba-hero.jpg" },
+        { "page": "index.html", "out": "arriba-hero.jpg", "smaller": [1200, 640] },
         {
           "page": "prototype.html", "query": "?start=home", "frame": [390, 844], "embed": "android-app", "wait": 3000,
           "out": "arriba-phone.jpg"
@@ -83,7 +83,7 @@
         }
       ],
       "shots": [
-        { "page": "index.html", "out": "aiios-hero.jpg", "wait": 5000 },
+        { "page": "index.html", "out": "aiios-hero.jpg", "smaller": [1200, 640], "wait": 5000 },
         { "page": "index.html", "out": "aiios-phone.jpg", "wait": 5000, "crop": [1832, 320, 600, 1260] }
       ]
     },
@@ -98,12 +98,12 @@
       "inject": ["index.html"],
       "shots": [
         {
-          "page": "index.html", "out": "scowtt-product.jpg", "section": "product",
+          "page": "index.html", "out": "scowtt-product.jpg", "smaller": [1200, 640], "section": "product",
           "css": "header.nav{display:none!important} #product .sh,#product .cmp-tabs{display:none!important} #product{padding-top:40px!important}",
           "crop": [320, 80, 2240, 1398]
         },
         {
-          "page": "index.html", "out": "scowtt-website.jpg", "section": "website",
+          "page": "index.html", "out": "scowtt-website.jpg", "smaller": [1200, 640], "section": "website",
           "css": "header.nav{display:none!important} #website .sh,#website .qs{display:none!important} #website{padding-top:40px!important}",
           "crop": [902, 342, 1591, 928]
         }

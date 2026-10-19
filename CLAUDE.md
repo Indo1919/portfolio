@@ -307,6 +307,15 @@ What a visitor sees never depends on everything working:
   update removes what an embed depends on (`embeds` in `projects.json`).
 - **Case-study bar:** if `projects.json` can't load, "Back to portfolio" still works.
 - **Publishing:** GitHub runs `check.py` before publishing; a failure keeps the last good version live.
+- **Phones don't run out of memory** (iPhone tabs crashed, fixed 2026-10-18 without changing a pixel or a behaviour;
+  Matias wants performance fixes invisible, so compare against the live site before shipping one):
+  - Never put `filter: blur()`, `mix-blend-mode` or a mask over shapes that move: the phone re-blurs the whole layer
+    every frame. The hero and contact glows bake their old blur into the gradients (feature "ambient" grows and dims
+    each shape the way the blur did, and pauses them off screen). Still glows behind a product may keep a blur.
+  - On phones and tablets (`light` in `site.js`) a live phone two screens away is unloaded and reloads as it comes back;
+    desktops keep them. Never more than one live page should be open on a phone.
+  - Big screenshots ship with `-1200` and `-640` copies in `srcset` (`"smaller"` in a shot's recipe makes them;
+    `check.py` checks every size exists). A new large image gets the same.
 
 ## Design system
 

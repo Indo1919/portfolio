@@ -14,6 +14,8 @@
   const ease = t => 1 - Math.pow(1 - t, 3);
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  // phones, tablets and narrow windows: free memory sooner (the look and behaviour stay the same)
+  const light = matchMedia("(hover: none), (pointer: coarse), (max-width: 900px)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
   const host = location.host || "";
   const urlFor = path => (host ? host + "/" : "") + String(path || "").replace(/\/$/, "");
@@ -204,6 +206,30 @@
       hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
       hero.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
+  });
+
+  /* ---------------------------------------------------------------- ambient glows
+     The hero and contact glows drift only while their section is on screen. */
+  feature("ambient", () => {
+    const secs = $$(".hero, .contact").filter(el => $(".hero-aurora, .contact-aurora", el));
+    if (!secs.length) return;
+    const io = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle("is-still", !e.isIntersecting)));
+    secs.forEach(el => io.observe(el));
+    // the blur these glows were drawn with (site.css): a blurred shape is as wide as hypot(size, 5 x blur) and as much dimmer
+    const fit = () => $$(".hero-aurora i, .contact-aurora i").forEach(i => {
+      const spread = 5 * (i.parentElement.classList.contains("hero-aurora") ? 80 : 90);
+      i.style.setProperty("--g", "0px");
+      i.style.setProperty("--gh", "0px");
+      const w = i.offsetWidth, h = i.offsetHeight;
+      if (!w || !h) return;
+      const W = Math.hypot(w, spread), H = Math.hypot(h, spread);
+      i.style.setProperty("--g", `${(W - w).toFixed(1)}px`);
+      i.style.setProperty("--gh", `${(H - h).toFixed(1)}px`);
+      i.style.setProperty("--k", ((w * h) / (W * H)).toFixed(3));
+    });
+    onResize.push(fit);
+    fit();
+    addEventListener("load", fit); // the contact section's height can change once fonts and images are in
   });
 
   /* ---------------------------------------------------------------- showcase
@@ -695,20 +721,23 @@
         frame.style.width = `${w}px`;
         frame.style.height = `${h}px`;
       }
+      const gen = dev.gen || 0, stale = () => (dev.gen || 0) !== gen;
       const reveal = () => {
-        if (dev.classList.contains("is-loaded")) return;
+        if (stale() || dev.classList.contains("is-loaded")) return;
         dev.classList.add("is-loaded");
         if (dev.dataset.wantsActive) activate(dev);
       };
       frame.addEventListener("load", () => {
+        if (stale()) return;
         applyEmbed(frame, frame.dataset.embed);
         let doc = null;
         try { doc = frame.contentDocument; } catch { /* cross-origin */ }
         if (dev.dataset.expect && doc && !doc.querySelector(dev.dataset.expect)) { makeStatic(dev, `"${dev.dataset.expect}" isn't in the page`); return; }
         if (!dev.dataset.crop) { reveal(); return; }
         try { frame.contentWindow.addEventListener("scroll", () => frame.contentWindow.scrollTo(0, 0)); } catch { /* cross-origin */ }
-        setTimeout(() => { if (measureCrop(dev)) reveal(); }, 600);       // once the page has settled
+        setTimeout(() => { if (!stale() && measureCrop(dev)) reveal(); }, 600);       // once the page has settled
         setTimeout(() => {
+          if (stale()) return;
           if (measureCrop(dev)) reveal();
           else makeStatic(dev, `"${dev.dataset.crop}" wasn't found`);
         }, 1800);
@@ -717,14 +746,33 @@
       size(dev);
     }
 
-    const io = new IntersectionObserver(entries => {
+    // Unload: a fresh, empty iframe frees the whole page inside it (its scripts, images and video)
+    function unload(dev) {
+      const frame = $("iframe", dev);
+      if (!frame || !frame.getAttribute("src")) return;
+      dev.gen = (dev.gen || 0) + 1; // the old page's pending checks see this and stop
+      release(dev);
+      dev.classList.remove("is-loaded");
+      delete dev.dataset.wantsActive;
+      const fresh = frame.cloneNode(false);
+      fresh.removeAttribute("src");
+      frame.replaceWith(fresh);
+    }
+
+    // A live phone loads as it nears the screen. On phones and tablets it's unloaded again two screens away (the poster
+    // underneath is the same screen): several live pages kept open at once was more than an iPhone tab could hold (2026-10-18).
+    const near = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) load(e.target);
         else if (e.target.classList.contains("is-active")) release(e.target);
       });
     }, { rootMargin: "400px 0px" });
+    const far = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (!e.isIntersecting) unload(e.target); });
+    }, { rootMargin: "200% 0px" });
     devices.forEach(dev => {
-      io.observe(dev);
+      near.observe(dev);
+      if (light) far.observe(dev);
       const act = $(".device-activate", dev), rel = $(".device-release", dev);
       if (act) act.addEventListener("click", () => {
         load(dev);

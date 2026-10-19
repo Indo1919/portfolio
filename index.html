@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
-<link rel="preload" as="image" href="assets/img/halo-home.jpg">
+<link rel="preload" as="image" href="assets/img/halo-home.jpg" imagesrcset="assets/img/halo-home-640.jpg 640w, assets/img/halo-home-1200.jpg 1200w, assets/img/halo-home.jpg 2000w" imagesizes="(max-width: 1100px) 92vw, 780px" fetchpriority="high">
 <script>
   /* Safety nets that don't depend on site.js: show the intro after 3s even if the script fails,
      and hide any image that fails to load instead of showing a broken icon. */
@@ -33,7 +33,7 @@
   setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 3000);
   addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "IMG") t.classList.add("is-missing"); }, true);
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261016g">
+<link rel="stylesheet" href="assets/css/site.css?v=20261018a">
 <script src="assets/js/analytics.js?v=20261015a" async></script>
 
 <script type="application/ld+json">
@@ -156,10 +156,10 @@
             <span class="window-url"><span class="url-text">work/halo</span></span>
           </div>
           <a class="stage-screen" href="work/halo/case-study.html" aria-label="Open the Halo case study">
-            <img class="is-active" src="assets/img/halo-home.jpg" alt="The Halo dashboard: what Halo is saying about you, today’s digest, schedule and work in progress" width="2000" height="1250" fetchpriority="high">
-            <img src="assets/img/arriba-hero.jpg" alt="Arriba Perú product page with the live app in a phone" width="2000" height="1250" loading="lazy" decoding="async">
-            <img src="assets/img/aiios-hero.jpg" alt="AI Native iOS page: AI, under your thumb." width="2000" height="1250" loading="lazy" decoding="async">
-            <img src="assets/img/scowtt-product.jpg" alt="Scowtt: my original wireframe beside the rebuilt app console" width="2000" height="1248" loading="lazy" decoding="async">
+            <img class="is-active" src="assets/img/halo-home.jpg" srcset="assets/img/halo-home-640.jpg 640w, assets/img/halo-home-1200.jpg 1200w, assets/img/halo-home.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="The Halo dashboard: what Halo is saying about you, today’s digest, schedule and work in progress" width="2000" height="1250" fetchpriority="high">
+            <img src="assets/img/arriba-hero.jpg" srcset="assets/img/arriba-hero-640.jpg 640w, assets/img/arriba-hero-1200.jpg 1200w, assets/img/arriba-hero.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="Arriba Perú product page with the live app in a phone" width="2000" height="1250" loading="lazy" decoding="async">
+            <img src="assets/img/aiios-hero.jpg" srcset="assets/img/aiios-hero-640.jpg 640w, assets/img/aiios-hero-1200.jpg 1200w, assets/img/aiios-hero.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="AI Native iOS page: AI, under your thumb." width="2000" height="1250" loading="lazy" decoding="async">
+            <img src="assets/img/scowtt-product.jpg" srcset="assets/img/scowtt-product-640.jpg 640w, assets/img/scowtt-product-1200.jpg 1200w, assets/img/scowtt-product.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="Scowtt: my original wireframe beside the rebuilt app console" width="2000" height="1248" loading="lazy" decoding="async">
             <!-- stage-images:end -->
           </a>
           <div class="stage-overlay">
@@ -174,28 +174,28 @@
         <ol class="stage-list" aria-label="All four projects">
           <li><a class="stage-item is-active" href="#halo" style="--c:#FF5A1F" data-path="work/halo/case-study.html" data-preview="work/halo/" data-preview-device="" data-kicker="AI product · Web app · 2026">
             <span class="si-num">01</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/halo-home.jpg" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
+            <span class="si-thumb" aria-hidden="true"><img src="assets/img/halo-home.jpg" srcset="assets/img/halo-home-640.jpg 640w, assets/img/halo-home-1200.jpg 1200w, assets/img/halo-home.jpg 2000w" sizes="96px" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
             <span class="si-body"><span class="si-name">Halo</span><span class="si-kind">AI product · Web app</span><span class="si-line">Your work, represented.</span></span>
             <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
             <span class="si-bar" aria-hidden="true"></span>
           </a></li>
           <li><a class="stage-item" href="#arriba" style="--c:#E0483F" data-path="work/arriba-peru/" data-preview="work/arriba-peru/prototype.html" data-preview-device="phone" data-preview-embed="android-app" data-kicker="Mobile app · Co-designed · 2025–26">
             <span class="si-num">02</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/arriba-hero.jpg" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
+            <span class="si-thumb" aria-hidden="true"><img src="assets/img/arriba-hero.jpg" srcset="assets/img/arriba-hero-640.jpg 640w, assets/img/arriba-hero-1200.jpg 1200w, assets/img/arriba-hero.jpg 2000w" sizes="96px" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
             <span class="si-body"><span class="si-name">Arriba Perú</span><span class="si-kind">Mobile app · Co-designed</span><span class="si-line">Safer work. Clearer rights.</span></span>
             <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
             <span class="si-bar" aria-hidden="true"></span>
           </a></li>
           <li><a class="stage-item" href="#aiios" style="--c:#4C8DFF" data-path="work/ai-native-ios/" data-preview="work/ai-native-ios/#prototype" data-preview-device="" data-kicker="Concept · iOS · 2025">
             <span class="si-num">03</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/aiios-hero.jpg" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
+            <span class="si-thumb" aria-hidden="true"><img src="assets/img/aiios-hero.jpg" srcset="assets/img/aiios-hero-640.jpg 640w, assets/img/aiios-hero-1200.jpg 1200w, assets/img/aiios-hero.jpg 2000w" sizes="96px" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
             <span class="si-body"><span class="si-name">AI Native iOS</span><span class="si-kind">iOS concept</span><span class="si-line">AI, under your thumb.</span></span>
             <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
             <span class="si-bar" aria-hidden="true"></span>
           </a></li>
           <li><a class="stage-item" href="#scowtt" style="--c:#8F86FF" data-path="work/scowtt/" data-preview="work/scowtt/#product" data-preview-device="" data-kicker="Brand &amp; product · AI startup · 2024–25">
             <span class="si-num">04</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/scowtt-product.jpg" alt="" width="2000" height="1248" loading="lazy" decoding="async"></span>
+            <span class="si-thumb" aria-hidden="true"><img src="assets/img/scowtt-product.jpg" srcset="assets/img/scowtt-product-640.jpg 640w, assets/img/scowtt-product-1200.jpg 1200w, assets/img/scowtt-product.jpg 2000w" sizes="96px" alt="" width="2000" height="1248" loading="lazy" decoding="async"></span>
             <span class="si-body"><span class="si-name">Scowtt</span><span class="si-kind">Brand &amp; product · AI startup</span><span class="si-line">Finds the best leads, books the meeting.</span></span>
             <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
             <span class="si-bar" aria-hidden="true"></span>
@@ -525,16 +525,16 @@
           <div class="project-media media-scowtt">
             <div class="window scowtt-back parallax" data-speed="0.05">
               <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-url"><span>The original website</span></span></div>
-              <img src="assets/img/scowtt-website.jpg" alt="The original Scowtt homepage, rebuilt from my screens: AI SDR that drives outcomes" width="2000" height="1166" loading="lazy" decoding="async">
+              <img src="assets/img/scowtt-website.jpg" srcset="assets/img/scowtt-website-640.jpg 640w, assets/img/scowtt-website-1200.jpg 1200w, assets/img/scowtt-website.jpg 2000w" sizes="(max-width: 1100px) 92vw, 720px" alt="The original Scowtt homepage, rebuilt from my screens: AI SDR that drives outcomes" width="2000" height="1166" loading="lazy" decoding="async">
             </div>
             <div class="window scowtt-front parallax" data-speed="-0.04">
               <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-url"><span>From wireframes to a working app</span></span></div>
-              <img src="assets/img/scowtt-product.jpg" alt="My original Scowtt wireframe beside the rebuilt app console, split by a comparison slider" width="2000" height="1248" loading="lazy" decoding="async">
+              <img src="assets/img/scowtt-product.jpg" srcset="assets/img/scowtt-product-640.jpg 640w, assets/img/scowtt-product-1200.jpg 1200w, assets/img/scowtt-product.jpg 2000w" sizes="(max-width: 1100px) 92vw, 720px" alt="My original Scowtt wireframe beside the rebuilt app console, split by a comparison slider" width="2000" height="1248" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="co-layer" aria-hidden="true">
-            <div class="co" data-target=".scowtt-front img" data-r=".713 .508 .888 .568" data-at=".72 -.3" data-z="2.3"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>01</i>The AI books the meeting</span></span></div>
-            <div class="co" data-target=".scowtt-front img" data-r=".641 .238 .76 .318" data-at=".66 -.3" data-z="2.6"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>02</i>Reps only see real leads</span></span></div>
+            <div class="co" data-target=".scowtt-front img" data-hd="assets/img/scowtt-product.jpg" data-r=".713 .508 .888 .568" data-at=".72 -.3" data-z="2.3"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>01</i>The AI books the meeting</span></span></div>
+            <div class="co" data-target=".scowtt-front img" data-hd="assets/img/scowtt-product.jpg" data-r=".641 .238 .76 .318" data-at=".66 -.3" data-z="2.6"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>02</i>Reps only see real leads</span></span></div>
           </div>
         </div>
         <div class="scene-copy">
@@ -1054,6 +1054,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/site.js?v=20261016f" defer></script>
+<script src="assets/js/site.js?v=20261018a" defer></script>
 </body>
 </html>

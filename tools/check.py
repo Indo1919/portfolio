@@ -83,6 +83,8 @@ class Page(HTMLParser):
                 self.uses.append((v, line))
             elif k in REF_ATTRS:
                 self.refs.append((k, v.strip(), line))
+            elif k in ("srcset", "imagesrcset"):  # every size of a responsive image must exist
+                self.refs += [(k, c.split()[0], line) for c in v.split(",") if c.strip()]
         if tag == "meta" and a.get("property") in ("og:image", "og:url") and a.get("content"):
             self.refs.append(("content", a["content"], line))
             self.site_refs.append((a["property"], a["content"], line))
