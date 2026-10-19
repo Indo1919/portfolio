@@ -33,8 +33,8 @@
   setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 3000);
   addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "IMG") t.classList.add("is-missing"); }, true);
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261018a">
-<script src="assets/js/analytics.js?v=20261015a" async></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261019c">
+<script src="assets/js/analytics.js?v=20261019d" async></script>
 
 <script type="application/ld+json">
 {
@@ -1025,8 +1025,10 @@
     </header>
     <div class="muse-log" role="log" aria-live="polite">
       <div class="muse-msg ai"><p>Hi, I’m <span class="mi-name">mi</span>, Matias’s AI. Ask me how I work, how I think as a designer, or about my projects.</p></div>
+      <div class="muse-msg ai"><p>Want a quick tour of my portfolio? My dot will show you the parts you can play with, like the working prototypes.</p></div>
     </div>
     <div class="muse-chips">
+      <button type="button" class="muse-chip muse-chip-tour" data-tour><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Give me a tour</button>
       <button type="button" class="muse-chip">Tell me about yourself</button>
       <button type="button" class="muse-chip">Walk me through your process</button>
       <button type="button" class="muse-chip">Walk me through a project</button>
@@ -1052,8 +1054,23 @@
   </section>
 </div>
 
+<!-- mi's tour (site.js "tour"): six stops down the page, each one something you can do (preview, jump, read, try, tap, pick),
+     offered by mi in the chat, never by default. One stop per item, in order: data-target gets the spotlight, data-dot is
+     where mi's dot lands (default: the target), data-id names the stop for analytics, the text is mine (first person,
+     facts from the page). "A || B": B when A doesn't fit on screen with the card. data-align="end": a stop taller than
+     the screen keeps its bottom in view. hint-fine / hint-touch pick words for a mouse or a finger; tour-wide shows only
+     over 700px (where callouts appear). A stop whose target is missing or hidden is skipped; check.py fails on it. -->
+<ol class="tour-steps" data-tour-steps hidden>
+  <li data-target="#stage || #stage .stage-list" data-dot="#stage .stage-list" data-id="work" data-title="Four working products">Each project here is a working product. <span class="hint-fine">Hover one to preview it, click to open its case study.</span><span class="hint-touch">Tap one to open its case study.</span></li>
+  <li data-target="#halo .scene-visual" data-dot="#halo .film-steps" data-align="end" data-id="film" data-title="The product comes first">Every project leads with the product. Halo explains itself in a 36-second film. Pick a step under it to jump to that part.</li>
+  <li data-target="#halo .scene-segs" data-dot="#halo .seg-tabs" data-id="story" data-title="The story, in six tabs">Problem, Research, People, Market, Options and Learned. Each tab is a picture and a sentence, so a project reads in a minute.</li>
+  <li data-target="#halo .project-cta" data-id="live-app" data-title="Read it, or try it">“View case study” opens the full write-up. “Try it live” opens the working Halo app in a window, right on this page.</li>
+  <li data-target="#arriba .device-live .device-frame" data-id="prototype" data-title="Play with the prototype">This phone is the real Arriba Perú prototype. Tap the screen to use it. The AI Native iOS phone works the same way.<span class="tour-wide"> The numbered cards beside it zoom in on the details.</span></li>
+  <li data-target="#how-i-work .hiw-card" data-dot="#how-i-work .hiw-tabs" data-id="process" data-title="My process, as a map">Pick a project to watch the real route it took, loops included. My line leads, AI’s dotted line follows.</li>
+</ol>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/site.js?v=20261018a" defer></script>
+<script src="assets/js/site.js?v=20261019f" defer></script>
 </body>
 </html>

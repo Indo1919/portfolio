@@ -27,6 +27,7 @@ Exit 1 if anything fails, so CI won't publish a broken site. Warnings don't fail
 
 import argparse
 import json
+import html
 import re
 import sys
 from html.parser import HTMLParser
@@ -313,6 +314,10 @@ def check_scripts(projects):
         fail("scripts", f"homepage features failed to start: {names.group(1) if names else '?'} (see the browser console)")
     elif 'data-portfolio="ok"' not in tag:
         fail("scripts", "site.js didn't finish on the homepage (a syntax error, or it didn't load)")
+    gone = re.search(r'data-tour-missing="([^"]*)"', tag)
+    if gone:
+        fail("scripts", f"mi's tour points at something no longer on the page: {html.unescape(gone.group(1))} "
+                        "(fix data-target in the tour steps at the end of index.html)")
     for p, dom in zip(projects, doms[1:]):
         if "data-portfolio-bar" not in dom:
             fail("scripts", f"{p['name']}: the portfolio bar didn't appear on work/{p['slug']}/{p['inject'][0]}")

@@ -1807,6 +1807,64 @@ html.lg-lens .muse-launch .muse-orb { -webkit-backdrop-filter: url(#lg-lens) blu
 .muse-chip { padding: 8px 12px; border: 0; border-radius: 999px; background: rgba(143,129,229,.14); box-shadow: inset 0 0 0 1px rgba(174,166,240,.28);
   color: var(--b1); font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; transition: background .2s; }
 .muse-chip:hover { background: rgba(143,129,229,.24); }
+/* the tour is always on offer: the first suggestion, filled with my violet */
+.muse-chip-tour { display: inline-flex; align-items: center; gap: 6px; background: var(--b4); box-shadow: none; color: #fff; font-weight: 600; }
+.muse-chip-tour:hover { background: #7D6AD6; }
+.muse-chip-tour .ic { width: 12px; height: 12px; }
+
+/* mi's tour (site.js "tour"): one screen-sized SVG dims the page around a hole (no giant shadow layer, so phones stay
+   light), a violet ring marks the stop, mi's dot sits on it, and a small dark glass card explains it. */
+.tour { position: fixed; inset: 0; z-index: 250; pointer-events: none; }
+.tour[hidden] { display: none; }
+.tour-dim { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s var(--ease); }
+.tour.is-on .tour-dim { opacity: 1; }
+.tour-shade { fill: rgba(0,0,0,.64); pointer-events: auto; } /* catches clicks around the stop; the hole lets them through */
+.tour-ring { fill: none; stroke: var(--b2); stroke-width: 1.5; }
+.tour-card {
+  position: absolute; left: 0; top: 0; width: min(420px, calc(100vw - 32px)); /* placed beside, below or above its stop by site.js */
+  padding: 14px 16px 16px 18px; border-radius: 24px; pointer-events: auto; color: var(--text);
+  background: rgba(18,18,22,.92); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 70px -20px rgba(0,0,0,.8), 0 0 50px -18px rgba(143,129,229,.45);
+  opacity: 0; transform: translateY(10px) scale(.98);
+  transition: opacity .3s var(--ease), transform .45s var(--spring);
+}
+.tour.is-on .tour-card:not(.is-away) { opacity: 1; transform: none; }
+.tour-card.is-away { pointer-events: none; transition-duration: .16s; }
+.tour-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.tour-head .tour-body { flex: 1; min-width: 0; }
+.tour-who { margin: 0 0 1px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.tour-who .mi-name { font-size: 13px; }
+.tour-body { transition: opacity .15s var(--ease); }
+.tour-card.is-swap .tour-body { opacity: 0; }
+.tour-title { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 650; letter-spacing: -.022em; text-wrap: balance; }
+.tour-text { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.tour-dots { flex: 1; display: flex; align-items: center; gap: 5px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.2); transition: width .35s var(--ease), background-color .35s var(--ease); }
+.tour-dots i.is-on { width: 18px; background: var(--b2); }
+.tour-foot .btn[hidden] { display: none; }
+@media (max-width: 700px) { .tour-wide { display: none; } }
+@media (max-width: 560px) { .tour-card { padding: 12px 14px 14px 16px; border-radius: 22px; } .tour-title { font-size: 17px; } .tour-text { font-size: 14.5px; } }
+.nav { transition: opacity .3s var(--ease); }
+html.is-touring .nav { opacity: 0; } /* the stops get the full height (the dim catches clicks there anyway) */
+/* mi's dot leaves the mark to guide: the same violet ball, larger, hopping between stops (site.js flies it in arcs),
+   squashing as it lands and bobbing while the card talks. The mark in the corner stays lit above the dim, without its dot. */
+.tour-dot { position: absolute; left: 0; top: 0; width: 18px; height: 18px; pointer-events: none; transform-origin: 50% 50%; will-change: transform; }
+.tour-dot i { position: absolute; inset: 0; border-radius: 50%; transform-origin: 50% 100%;
+  background: radial-gradient(circle at 36% 30%, #F1EFFE, #CECBF7 22%, #AEA6F0 48%, #8F81E5 78%, #6A57C4);
+  box-shadow: 0 6px 14px -4px rgba(112,93,200,.7), 0 0 0 1px rgba(255,255,255,.25), 0 0 24px rgba(143,129,229,.45); }
+.tour-dot.is-land i { animation: tourLand .42s var(--ease) 1; }
+.tour-dot.is-idle i { animation: tourBob 1.15s ease-in-out .42s infinite; }
+@keyframes tourLand { 0% { transform: scale(1.12, .78); } 45% { transform: translateY(-5px) scale(.94, 1.08); } 100% { transform: none; } }
+@keyframes tourBob {
+  0%, 100% { transform: translateY(0) scale(1.06, .92); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  12% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  50% { transform: translateY(-10px) scale(.97, 1.03); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  88% { transform: translateY(0) scale(1); }
+}
+html.is-touring .muse { z-index: 260; }
+html.is-touring .muse-status { opacity: 0; pointer-events: none; }
+html.tour-dot-out .muse-launch .mc-dot { visibility: hidden; }
 .muse-form { display: flex; gap: 8px; margin: 4px 12px 0; padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
 .muse-form:focus-within { box-shadow: inset 0 0 0 1px var(--b3); }
 .muse-in { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 16px; outline: none; }

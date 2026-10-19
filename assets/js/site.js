@@ -1549,6 +1549,230 @@
     addEventListener("load", () => { land(); setTimeout(land, 300); });
   });
 
+  /* ---------------------------------------------------------------- mi's tour
+     A short guided tour of what needs explaining: six stops, each something to do. It only ever starts when someone asks:
+     the bubble's "Want a tour of my portfolio?", the chat's "Give me a tour", or typing "tour". Never on its own
+     (?capture&tour=2 holds stop 2 still, for QA screenshots only). mi's dot is the guide: it hops out of the mark in the
+     corner, bounces from stop to stop, and flies back onto the i at the end. At each stop the page scrolls to it, the
+     rest dims, and a small card explains it once the dot lands. The stops are markup ([data-tour-steps] > li), so editing
+     them is HTML-only; a stop whose target is missing or hidden is skipped. The dim is one screen-sized SVG with a hole
+     (never a giant box-shadow: that's a huge layer on phones), and the hole lets clicks through, so the stop stays
+     usable. Arrows move, Esc ends. Shares ui.tour with the chat. */
+  feature("tour", () => {
+    const list = $("[data-tour-steps]");
+    if (!list) return;
+    const steps = $$("li", list).map(li => ({ sels: (li.dataset.target || "").split("||").map(t => t.trim()).filter(Boolean),
+      dot: li.dataset.dot || "", id: li.dataset.id || "", end: li.dataset.align === "end", title: li.dataset.title || "", html: li.innerHTML.trim() }));
+    const missing = steps.flatMap(s => [...s.sels, s.dot].filter(t => t && !$(t)));
+    if (missing.length) { root.dataset.tourMissing = missing.join(" | "); console.warn("[portfolio] tour stops with no target:", missing.join(", ")); }
+
+    const box = document.createElement("div");
+    box.className = "tour";
+    box.hidden = true;
+    box.innerHTML = `<svg class="tour-dim" aria-hidden="true"><path class="tour-shade" fill-rule="evenodd"/><rect class="tour-ring"/></svg>
+      <span class="tour-dot" aria-hidden="true"><i></i></span>
+      <section class="tour-card is-away" role="dialog" aria-label="A quick tour by mi" aria-describedby="tour-text">
+        <header class="tour-head"><div class="tour-body"><p class="tour-who"><span class="mi-name">mi</span> · Quick tour</p><h2 class="tour-title"></h2></div>
+          <button class="muse-x tour-x" type="button" aria-label="End the tour"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+        <p class="tour-text tour-body" id="tour-text" aria-live="polite"></p>
+        <footer class="tour-foot"><span class="tour-dots" aria-hidden="true">${steps.map(() => "<i></i>").join("")}</span>
+          <button class="btn btn-sm btn-glass tour-back" type="button">Back</button>
+          <button class="btn btn-sm btn-light tour-next" type="button">Next</button></footer>
+      </section>`;
+    document.body.appendChild(box);
+    const shade = $(".tour-shade", box), ring = $(".tour-ring", box), card = $(".tour-card", box), dot = $(".tour-dot", box);
+    const titleEl = $(".tour-title", box), textEl = $(".tour-text", box), dots = $$(".tour-dots i", box);
+    const back = $(".tour-back", box), next = $(".tour-next", box), quit = $(".tour-x", box);
+
+    const PAD = 10, TOP = 20, M = 16, R = 9; // room around a stop; top edge (the nav steps aside); card margin; the dot's radius
+    let on = false, i = -1, cur = null, shown = null, raf = 0, cardW = 0, cardH = 0, method = "", lastFocus = null;
+    const seen = el => el && el.getClientRects().length && el.getBoundingClientRect().width ? el : null;
+    const usable = j => { // the first target that fits on screen with the card, else the last one there
+      const s = steps[j];
+      if (!s) return null;
+      const els = s.sels.map(t => seen($(t))).filter(Boolean);
+      const room = innerHeight - TOP - (cardH || 200) - M * 2; // before the card's first measure, its usual height
+      return els.find(el => el.getBoundingClientRect().height + PAD * 2 <= room) || els[els.length - 1] || null;
+    };
+    const pinned = el => { for (let n = el; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return true; return false; };
+    const first = () => steps.findIndex((s, j) => usable(j));
+    const last = () => { for (let j = steps.length - 1; j >= 0; j--) if (usable(j)) return j; return -1; };
+
+    // mi's dot: it starts as the dot of my mark in the corner, and sits on top of each stop like it sits on the i
+    const home = () => {
+      const b = $(".muse-launch .mc-ball circle"), r = b && b.getBoundingClientRect();
+      return r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.max(0.3, r.width / (R * 2)) } : { x: innerWidth - 54, y: innerHeight - 74, s: 0.4 };
+    };
+    const perch = () => {
+      const r = ((cur && cur.anchor) || cur.el).getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: Math.max(TOP + R, r.top - R - 1), s: 1 };
+    };
+    let dp = null, flight = null, sitting = null, flightTimer = 0;
+    const place = () => { if (dp) dot.style.transform = `translate(${(dp.x - R).toFixed(1)}px, ${(dp.y - R).toFixed(1)}px) scale(${dp.s.toFixed(3)})`; };
+    const glide = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    function land() {
+      if (!flight) return;
+      const f = flight;
+      flight = null;
+      clearTimeout(flightTimer);
+      dp = f.to();
+      place();
+      dot.classList.remove("is-land"); void dot.offsetWidth; dot.classList.add("is-land"); // squash as it lands
+      if (f.after) f.after();
+    }
+    function fly(to, after) { // a hop in an arc; the landing spot is read live, so it lands right even while the page scrolls
+      const from = dp || home(), goal = to(), dist = Math.hypot(goal.x - from.x, goal.y - from.y);
+      dot.classList.remove("is-idle", "is-land");
+      flight = { from, to, after, t0: performance.now(), dur: Math.min(1100, 560 + dist * 0.4), arc: Math.min(190, 50 + dist * 0.28) };
+      if (reduce.matches || capture || dist < 2) { land(); return; }
+      clearTimeout(flightTimer);
+      flightTimer = setTimeout(land, flight.dur + 150); // lands even when the tab draws no frames
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+    function moveDot(now) {
+      if (flight) {
+        const t = Math.min(1, (now - flight.t0) / flight.dur), p = glide(t), g = flight.to(), f = flight.from;
+        dp = { x: f.x + (g.x - f.x) * p, y: f.y + (g.y - f.y) * p - flight.arc * 4 * p * (1 - p), s: f.s + (g.s - f.s) * p };
+        if (t >= 1) { land(); return; }
+      } else if (sitting) dp = sitting(); // it rides along as the page moves
+      place();
+    }
+
+    // the hole follows its stop every frame (the page moves under it), easing toward it
+    const rrect = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}` +
+      `H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+    function draw(snap) {
+      if (!on || !cur) return;
+      const r = cur.el.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+      const x0 = Math.max(6, r.left - PAD), y0 = Math.max(6, r.top - PAD), x1 = Math.min(vw - 6, r.right + PAD), y1 = Math.min(vh - 6, r.bottom + PAD);
+      const g = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+      const k = snap || !shown || reduce.matches || capture ? 1 : 0.25;
+      shown = shown && k < 1 ? { x: shown.x + (g.x - shown.x) * k, y: shown.y + (g.y - shown.y) * k, w: shown.w + (g.w - shown.w) * k, h: shown.h + (g.h - shown.h) * k } : g;
+      const { x, y, w, h } = shown, rad = Math.max(0, Math.min(cur.rad + PAD, w / 2, h / 2));
+      shade.setAttribute("d", `M0 0H${vw}V${vh}H0Z${w && h ? rrect(x, y, w, h, rad) : ""}`);
+      ring.setAttribute("x", x); ring.setAttribute("y", y); ring.setAttribute("width", w); ring.setAttribute("height", h);
+      ring.setAttribute("rx", rad);
+      // the card never covers its stop when there's room: beside it, else below, else above; a stop too big for the
+      // screen keeps it docked at the bottom. It also keeps clear of mi in the corner.
+      const clampX = v => Math.max(M, Math.min(vw - cardW - M, v)), clampY = v => Math.max(TOP, Math.min(vh - cardH - M, v));
+      let cx, cy;
+      if (cur.side) {
+        cx = cur.side === "right" ? x + w + M : x - M - cardW;
+        cy = clampY(y + h / 2 - cardH / 2);
+      } else if (vh - (y + h) - M * 2 >= cardH) { cx = clampX(x + w / 2 - cardW / 2); cy = y + h + M; }
+      else if (y - TOP - M >= cardH) { cx = clampX(x + w / 2 - cardW / 2); cy = y - M - cardH; }
+      else { cx = (vw - cardW) / 2; cy = vh - cardH - 20; }
+      cx = clampX(cx);
+      const orb = $(".muse-launch .muse-orb"), o = orb && orb.getBoundingClientRect();
+      if (o && o.width && cx < o.right + 8 && cx + cardW > o.left - 8 && cy < o.bottom + 8 && cy + cardH > o.top - 8) cy = Math.max(TOP, o.top - 12 - cardH);
+      card.style.left = `${Math.round(cx)}px`;
+      card.style.top = `${Math.round(cy)}px`;
+    }
+    const loop = now => { moveDot(now || performance.now()); draw(); raf = on || flight ? requestAnimationFrame(loop) : 0; };
+    onFrame.push(() => { if (!raf) { moveDot(performance.now()); draw(); } });
+    const measure = () => { cardW = card.offsetWidth; cardH = card.offsetHeight; };
+    onResize.push(() => { if (!on || !cur) return; measure(); cur.side = sideOf(cur.el); draw(true); moveDot(performance.now()); });
+
+    // beside the stop when the screen has room on its left or right (a project's visual on a wide screen)
+    const sideOf = el => {
+      const r = el.getBoundingClientRect(), left = r.left - PAD - M * 2, right = innerWidth - r.right - PAD - M * 2;
+      return Math.max(left, right) >= cardW ? (right >= left ? "right" : "left") : "";
+    };
+    function bringIntoView() {
+      if (cur.fixed) return;
+      const r = cur.el.getBoundingClientRect(), room = innerHeight - TOP - M - (cur.side ? 0 : cardH + M);
+      let y = scrollY + r.top - TOP - PAD - R * 2; // a little headroom for the dot on top
+      if (r.height + PAD * 2 + R * 2 < room) y -= (room - r.height - PAD * 2 - R * 2) / 2; // it fits: centre it in the free space
+      else if (cur.end) y += r.height + PAD * 2 - room; // too tall, and what matters is at its bottom
+      scrollTo({ top: Math.max(0, Math.round(y)), behavior: reduce.matches || capture ? "instant" : "smooth" });
+    }
+    function show(j, dir) {
+      while (j >= 0 && j < steps.length && !usable(j)) j += dir;
+      if (j < 0) return;
+      if (j >= steps.length) { end(true); return; }
+      i = j;
+      const go = () => {
+        const el = usable(j), s = steps[j];
+        cur = { ...s, el, anchor: s.dot ? seen($(s.dot)) : null, fixed: pinned(el), rad: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 8, side: "" };
+        titleEl.textContent = cur.title;
+        textEl.innerHTML = cur.html;
+        dots.forEach((d, n) => d.classList.toggle("is-on", n === j));
+        const final = j === last();
+        back.hidden = j === first();
+        next.textContent = final ? "Done" : "Next";
+        quit.setAttribute("aria-label", final ? "Done, close the tour" : "End the tour");
+        measure();
+        cur.side = sideOf(el);
+        bringIntoView();
+        draw();
+        sitting = null;
+        fly(perch, () => { // the card speaks once the dot has landed
+          sitting = perch;
+          dot.classList.add("is-idle");
+          draw();
+          card.classList.remove("is-away");
+        });
+      };
+      const shownCard = !card.classList.contains("is-away");
+      card.classList.add("is-away");
+      if (shownCard && !reduce.matches && !capture) setTimeout(go, 160); else go();
+    }
+
+    function start(how = "offer", at = 0) {
+      if (!steps.some((s, j) => usable(j))) return;
+      if (!on) {
+        on = true; method = how; shown = null;
+        lastFocus = document.activeElement;
+        if (ui.closeChat) ui.closeChat(true);
+        if (ui.closeMenu) ui.closeMenu();
+        if (!flight) { dp = home(); place(); }
+        box.hidden = false;
+        root.classList.add("is-touring", "tour-dot-out");
+        requestAnimationFrame(() => box.classList.add("is-on"));
+        setTimeout(() => box.classList.add("is-on"), 60);
+        document.dispatchEvent(new CustomEvent("tour:start", { detail: { method: how } }));
+        setTimeout(() => next.focus({ preventScroll: true }), 80);
+        if (!raf) raf = requestAnimationFrame(loop);
+      }
+      show(Math.max(0, Math.min(steps.length - 1, at)), 1);
+    }
+    function end(done) {
+      if (!on) return;
+      on = false;
+      sitting = null;
+      box.classList.remove("is-on");
+      card.classList.add("is-away");
+      root.classList.remove("is-touring");
+      document.dispatchEvent(new CustomEvent("tour:end", { detail: { completed: !!done, section: cur ? cur.id : "", method } }));
+      const f = lastFocus && lastFocus.isConnected && !lastFocus.closest(".muse-panel") && lastFocus !== document.body ? lastFocus : $(".muse-launch");
+      if (f && f.focus) f.focus({ preventScroll: true });
+      fly(home, () => { // back onto the i
+        root.classList.remove("tour-dot-out");
+        box.hidden = true;
+        dp = null;
+        dot.classList.remove("is-idle", "is-land");
+        if (ui.museSay) ui.museSay(done ? "That’s the tour. Ask me anything." : "");
+      });
+    }
+
+    next.addEventListener("click", () => (i === last() ? end(true) : show(i + 1, 1)));
+    back.addEventListener("click", () => show(i - 1, -1));
+    quit.addEventListener("click", () => end(i === last()));
+    document.addEventListener("keydown", e => {
+      if (!on) return;
+      if (e.key === "Escape") { e.preventDefault(); end(i === last()); return; }
+      const here = document.activeElement;
+      if (here && here !== document.body && !card.contains(here)) return; // arrows inside the page (tabs, the map) stay theirs
+      if (e.key === "ArrowRight") { e.preventDefault(); if (i === last()) end(true); else show(i + 1, 1); }
+      if (e.key === "ArrowLeft" && i > first()) { e.preventDefault(); show(i - 1, -1); }
+    });
+
+    ui.tour = { start, end, active: () => on };
+    // QA only: ?capture&tour=3 holds stop 3 still for screenshots. Nothing else ever starts the tour on its own.
+    const q = new URLSearchParams(location.search);
+    if (capture && q.has("tour")) start("qa", Math.max(0, (parseInt(q.get("tour"), 10) || 1) - 1));
+  });
+
   /* ---------------------------------------------------------------- Matias's AI
      [data-muse]: an original illustrated me in the corner. The bubble shows what I'm doing (sketching,
      building, testing a new model); a click opens a chat that answers as me. The answers come from a
@@ -1590,26 +1814,31 @@
     });
 
     // the bubble: the dot of my mark hops off the i and suggests a question
-    const ASK = ["Hi! I’m mi, Matias’s AI", "Ask how I design", "Ask how I work with AI", "Ask how I prototype", "Ask what I’m looking for next"]; // one line per move; the sparkle goes with AI
+    // one line per move: the sparkle goes with AI, the karaoke tour over my letters with the tour (a click on that line starts it)
+    const ASK = [["Hi! I’m mi, Matias’s AI", "mv-hop"], ["Want a tour of my portfolio?", "mv-tour", "tour"], ["Ask how I design", "mv-double"],
+      ["Ask how I work with AI", "mv-spark"], ["Ask how I prototype", "mv-hop"], ["Ask what I’m looking for next", "mv-orbit"]];
+    let saying = ""; // "tour" while the bubble asks about the tour
     // my AI’s name in my violet wherever it introduces itself (only after "I’m" or "called", so Spanish "mi" stays plain)
     const nameMi = html => html.replace(/(I(?:&#39;|’|')m|called) mi\b/g, '$1 <span class="mi-name">mi</span>');
     // project names wear their project’s color in answers (styled only in my bubbles), so the reader never loses the thread
     const PROJECT_TAGS = [["AI Native iOS", "p-aiios"], ["Arriba Perú", "p-arriba"], ["Arriba Peru", "p-arriba"], ["Halo", "p-halo"], ["Scowtt", "p-scowtt"]]
       .map(([name, cls]) => [new RegExp(`\\b${name}(?![\\wà-ÿ])`, "g"), `<span class="${cls}">${name}</span>`]);
     const tagProjects = html => PROJECT_TAGS.reduce((h, [re, tag]) => h.replace(re, tag), html);
-    let d = 0, doingTimer = 0;
+    let d = 0, doingTimer = 0, swapTimer = 0;
     const cycle = () => {
       clearTimeout(doingTimer);
-      if (box.classList.contains("is-open") || document.hidden) return;
-      const text = ASK[d];
-      move(big, MOVES[d % MOVES.length]);
-      d = (d + 1) % ASK.length;
+      if (box.classList.contains("is-open") || document.hidden || root.classList.contains("is-touring")) return; // the tour resumes it
+      if (finePointer.matches && launch.matches(":hover")) { doingTimer = setTimeout(cycle, 1500); return; } // holds its line under the mouse, so it never changes under a click
+      const lines = ui.tour ? ASK : ASK.filter(l => l[2] !== "tour");
+      const [text, step, kind] = lines[d % lines.length];
+      move(big, step);
+      d = (d + 1) % lines.length;
       statusText.classList.add("is-swap");
-      setTimeout(() => { statusText.innerHTML = nameMi(text); statusText.classList.remove("is-swap"); }, 480); // swaps near the top of the hop
+      swapTimer = setTimeout(() => { statusText.innerHTML = nameMi(text); statusText.classList.remove("is-swap"); saying = kind || ""; }, 480); // swaps near the top of the hop
       doingTimer = setTimeout(cycle, 5600);
     };
     if (!reduce.matches && !capture) { setTimeout(cycle, 1600); document.addEventListener("visibilitychange", () => { if (!document.hidden) cycle(); }); }
-    if (matchMedia("(max-width: 560px)").matches) setTimeout(() => box.classList.add("is-quiet"), 9000); // small screens: the bubble steps back
+    if (matchMedia("(max-width: 560px)").matches) setTimeout(() => box.classList.add("is-quiet"), 13000); // small screens: the bubble steps back once it has offered the tour
 
     // the conversation (this tab only)
     let msgs = [];
@@ -1687,16 +1916,30 @@
     const pickChips = () => {
       const asked = new Set(msgs.filter(m => m.role === "user").map(m => m.content.trim().toLowerCase()));
       let left = msgs.length ? 3 : 4;
-      $$(".muse-chip", box).forEach(c => { const show = left > 0 && !asked.has(c.textContent.trim().toLowerCase()); c.hidden = !show; if (show) left--; });
+      $$(".muse-chip", box).forEach(c => {
+        if (c.hasAttribute("data-tour")) { c.hidden = !ui.tour; return; } // the tour is always on offer, on top of the questions
+        const show = left > 0 && !asked.has(c.textContent.trim().toLowerCase()); c.hidden = !show; if (show) left--;
+      });
       chipsBox.hidden = !$$(".muse-chip:not([hidden])", box).length;
     };
     pickChips();
 
     let busy = false;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
+    // "give me a tour", "show me around"...: no need to ask the server, mi just starts it
+    const TOUR_ASK = /\b(?:tours?|show me around|look around|guide me|recorrido)\b|walk me through (?:the|your|this) (?:site|website|portfolio|page)/i;
     async function ask(question) {
       const text = question.trim().slice(0, 600);
       if (!text || busy) return;
+      if (ui.tour && TOUR_ASK.test(text)) {
+        const reply = "Let’s go. Follow my dot.";
+        input.value = "";
+        add("user", text); add("ai", reply);
+        msgs.push({ role: "user", content: text }, { role: "assistant", content: reply });
+        save();
+        setTimeout(() => ui.tour.start("typed"), 700);
+        return;
+      }
       busy = true; sendBtn.disabled = true; chipsBox.hidden = true; input.value = "";
       add("user", text);
       msgs.push({ role: "user", content: text });
@@ -1746,6 +1989,7 @@
     // open and close
     let lastFocus = null;
     const open = () => {
+      if (ui.tour && ui.tour.active()) ui.tour.end(true);
       lastFocus = document.activeElement;
       clearTimeout(doingTimer);
       panel.hidden = false;
@@ -1755,18 +1999,42 @@
       setTimeout(() => input.focus({ preventScroll: true }), 260);
       log.scrollTop = log.scrollHeight;
     };
-    const close = () => {
+    const close = quiet => { // quiet: the tour takes over, so focus stays put
       box.classList.remove("is-open");
       launch.setAttribute("aria-expanded", "false");
       setTimeout(() => { if (!box.classList.contains("is-open")) panel.hidden = true; }, 350);
-      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); else launch.focus({ preventScroll: true });
+      if (quiet === true) { /* the tour moves focus itself */ }
+      else if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); else launch.focus({ preventScroll: true });
       if (!reduce.matches && !capture) doingTimer = setTimeout(cycle, 1200);
     };
-    launch.addEventListener("click", () => (box.classList.contains("is-open") ? close() : open()));
-    closeBtn.addEventListener("click", close);
+    launch.addEventListener("click", e => {
+      // the bubble asking "Want a tour of my portfolio?" is the yes: a click on it starts the tour (the orb still opens the chat)
+      if (!box.classList.contains("is-open") && saying === "tour" && ui.tour && e.target.closest(".muse-status") && !box.classList.contains("is-quiet")) {
+        ui.tour.start("bubble");
+        return;
+      }
+      if (box.classList.contains("is-open")) close(); else open();
+    });
+    closeBtn.addEventListener("click", () => close());
     document.addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("is-open")) close(); });
     form.addEventListener("submit", e => { e.preventDefault(); ask(input.value); });
-    $$(".muse-chip", box).forEach(c => c.addEventListener("click", () => ask(c.textContent)));
+    $$(".muse-chip", box).forEach(c => c.addEventListener("click", () => (c.hasAttribute("data-tour") ? ui.tour && ui.tour.start("suggestion") : ask(c.textContent))));
+    ui.openChat = open;
+    ui.closeChat = quiet => { if (box.classList.contains("is-open")) close(quiet); };
+    // the bubble says something for a moment (the tour's goodbye), then goes back to its lines
+    ui.museSay = text => { // no text: just pick the lines back up
+      if (box.classList.contains("is-open")) return;
+      clearTimeout(doingTimer); clearTimeout(swapTimer);
+      if (text) {
+        box.classList.remove("is-quiet");
+        statusText.classList.remove("is-swap");
+        statusText.innerHTML = nameMi(escapeHtml(text));
+        saying = "";
+        move(big, "mv-hop");
+        if (matchMedia("(max-width: 560px)").matches) setTimeout(() => box.classList.add("is-quiet"), 6000);
+      }
+      if (!reduce.matches && !capture) doingTimer = setTimeout(cycle, text ? 6000 : 1600);
+    };
     log.addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (a) close(); }); // a section link: get out of the way
   });
 

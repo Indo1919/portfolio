@@ -224,6 +224,28 @@ A click opens a text chat that answers as Matias, streamed from the worker (`dat
   the persona from the live site (`https://matiasindacochea.com/assets/data/persona.txt`, cached 5 minutes), so a persona
   edit goes live with a normal push. To try persona edits before pushing, deploy a dashboard-only copy of the worker
   with the persona inline (an `INLINE` const checked first in `loadPersona`), then redeploy `src/index.js` after the push.
+- **mi's tour** (feature "tour", Matias 2026-10-19: visitors won't expect an AI can give a tour, so it's always on offer,
+  but it never starts on its own, and it covers only what needs explaining). Ways in: the bubble's second line "Want a tour
+  of my portfolio?" (paired with mv-tour; a click on the bubble while it says that starts the tour, the orb still opens
+  the chat; the bubble holds its line while the mouse is on it); in the chat, mi's question under the greeting and the
+  "Give me a tour" chip (`data-tour`), pinned first and always shown, on top of the 4 / 3 question chips; typing "tour" /
+  "show me around" (answered in the browser, never sent to the worker). Nothing starts it on its own: Matias wants it to
+  be the visitor's choice (a `?tour` link that auto-started was removed; `?tour` only works with `?capture`, for QA).
+  On phones the bubble steps back after 13s, once it has offered the tour. mi's dot is the guide:
+  it hops out of the mark in the corner (the mark keeps glowing above the dim without its dot, `html.tour-dot-out`), flies
+  in arcs to each stop while the page scrolls, lands with a squash, bobs while the card talks, and flies back onto the i
+  at the end, where the bubble says "That's the tour. Ask me anything." Six stops down the page, each one something to do
+  (three felt like no tour, nine was too much): the project list (hover to preview), Halo's film (pick a step), the six
+  tabs (a project in a minute), View case study / Try it live, the live Arriba phone (tap to use; the AI Native iOS
+  phone too; the zoom cards), and the How I work map (pick a project). Each stop dims the rest and a
+  small card explains it once the dot lands: beside the stop when there's room, else below or above, else docked at the
+  bottom, always clear of mi. The stops are markup at the end of `index.html` (`[data-tour-steps] > li`: `data-target`,
+  `data-dot` where the dot lands, `data-id`, `data-title`, the text in first person, facts from the page): `A || B`
+  falls back to B when A doesn't fit, `data-align="end"` keeps a too-tall stop's bottom in view, `hint-fine`/`hint-touch`
+  and `tour-wide` (over 700px) pick words. A missing target is skipped, and `check.py` fails on it. The dim is one
+  screen-sized SVG with a hole (no giant box-shadow layer, see the phone rules below), and the hole lets clicks through,
+  so the stop stays usable. Arrows move, Esc ends. QA: `?capture&tour=2` holds stop 2 still; the hidden browser pane
+  draws only on screenshots, so flights and fades can look half done there.
 - No endpoint = it says it isn't connected and gives the email; nothing fake ever answers as him.
 - The conversation stays in the visitor's tab (sessionStorage). Analytics counts `ai_chat_open` and `ai_chat_ask`
   (method: suggestion | typed), never the text.
@@ -269,7 +291,8 @@ by hostname if needed). `assets/js/analytics.js` is the only place with the ID. 
 - **Events:** `resume_download`, `contact_click` (method), `case_study_open`, `project_jump`, `project_preview`,
   `live_preview_open`, `prototype_tap`, `film_play`, `section_view` (section), `portfolio_bar_click` (action,
   destination), `process_explore` (action: project, step, move, replay, next, back, next_route, restart; project; move) and
-  `process_complete` (project; watched a whole route play) and `project_segment` (project, section: one of the six scene parts). `ai_chat_open` and `ai_chat_ask` (method) count use of the chat, never its content. Parameters `project`, `link_location`, `method`,
+  `process_complete` (project; watched a whole route play) and `project_segment` (project, section: one of the six scene parts). `ai_chat_open` and `ai_chat_ask` (method) count use of the chat, never its content.
+  `site_tour` (action: start | complete | exit; method: bubble | suggestion | typed; section: the stop's `data-id` where it ended). Parameters `project`, `link_location`, `method`,
   `section`, `action`, `destination` are registered custom dimensions; `move` still needs one (Admin > Custom
   definitions) once How I work is live. A new parameter needs a new custom dimension.
 - **GA settings already made:** key events `resume_download` and `contact_click` (once per session, no value);

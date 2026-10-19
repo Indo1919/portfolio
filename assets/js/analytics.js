@@ -109,7 +109,7 @@
     // Matias's AI (the chat in the corner): count opens and questions, never what anyone types
     if (el.closest("[data-muse]")) {
       if (el.classList.contains("muse-launch")) return el.getAttribute("aria-expanded") === "true" ? send("ai_chat_open", {}) : undefined;
-      if (el.classList.contains("muse-chip")) return send("ai_chat_ask", { method: "suggestion" });
+      if (el.classList.contains("muse-chip")) return el.hasAttribute("data-tour") ? undefined : send("ai_chat_ask", { method: "suggestion" }); // the tour reports itself
       if (el.classList.contains("muse-send")) return send("ai_chat_ask", { method: "typed" });
       if (!href || href[0] === "#") return;
     }
@@ -167,4 +167,10 @@
     document.querySelectorAll("main section[id], article.project[id], #how-i-work").forEach(s => io.observe(s));
   });
   document.addEventListener("hiw:complete", e => send("process_complete", { project: e.detail && e.detail.project }));
+  // mi's tour: how it started (bubble | suggestion | typed), and whether people finished it or where they left
+  document.addEventListener("tour:start", e => send("site_tour", { action: "start", method: e.detail && e.detail.method }));
+  document.addEventListener("tour:end", e => {
+    const d = e.detail || {};
+    send("site_tour", { action: d.completed ? "complete" : "exit", method: d.method, section: d.section });
+  });
 })();
