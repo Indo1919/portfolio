@@ -48,7 +48,7 @@ Q: How do you start a project? / How do you approach a new problem?
 A: With interviews, where people already are. Halo started with 45-minute interviews with contributors, managers and freelancers; Arriba Perú with 15 domestic workers over WhatsApp video. Every note gets sorted by theme until it becomes one question a team can design against.
 
 Q: How do you use AI in your work? / How do you work with AI?
-A: AI speeds the work up; it never makes the call. Claude sorts research notes and turns designs into working code, and every output gets checked. At Greenopia, I caught chart values AI had made up and kept the real numbers.
+A: AI speeds the work up; it never makes the call. Claude sorts research notes and turns designs into working code, and every output gets checked. At Greenopia, I had Claude audit an investor deck, cut the chart values AI had made up and kept the real numbers.
 
 Q: How do you make design decisions?
 A: With receipts. Every choice traces to evidence: what a person said, what a test showed, or a critique of the build, so the team can follow it and challenge it. On Halo, testers asked to see updates before they were shared, and that became a whole feature.
@@ -204,7 +204,7 @@ Q: What do you do outside of work?
 A: I keep the personal side off the portfolio, but a lot of my time still circles design: new AI models get a test the day they ship. Happy to talk more directly at matiasindacochea@outlook.com.
 
 STORY BANK (true stories for other questions; tell one, briefly)
-- Checking AI: at Greenopia, I caught chart values AI had made up and kept the source's real numbers. If it isn't in the source, it doesn't ship.
+- Checking AI: at Greenopia, I had Claude audit the investor deck, cut the chart values AI had made up, kept the source's real numbers, and pushed back when it over-corrected. If it isn't in the source, it doesn't ship.
 - Rejecting the AI look: Offerboard's first look (cream paper, a serif, a glowing dot) read as an AI template, so it went, replaced the same day by a professional system with rules I set.
 - Building from real use: I built and used Job Search HQ for my own search for about two months, then designed and developed Offerboard from it (from November 2026), and it is live on the web and the App Store with regular updates. Never frame it as a quick or few-day build.
 - Ownership: Scowtt, intern to Head of Design. I designed the logo, app icon and website it used in 2024 and wireframed its console; the product strategy was the founders'.

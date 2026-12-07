@@ -46,11 +46,11 @@ too, and won't publish while it fails (the last good version stays live).
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole homepage. In order: the nav pill (`.nav`) and the product progress marks (`nav.prog`), `#top` splash (name, availability, schools, the ring of product tiles), `#work` Selected work (proof line and the shelf of product cards), one `<article class="proj">` per product (`#offerboard`, `#halo`, `#arriba`, `#aiios`, `#scowtt`: a gray product screen, then a white "Turning point" screen), `#how` (Process: the table of what changed each project's course), `#system` (Offerboard's design system), `#about`, `#contact`, footer, then mi (`[data-muse]`) and mi's tour stops (`[data-tour-steps]`) |
-| `assets/css/home.css` | The homepage: tokens (`:root`), then screens in page order, then breakpoints |
+| `index.html` | The whole homepage. In order: the nav pill (`.nav`) and the product progress marks (`nav.prog`), `#top` splash (name, availability, schools, the ring of product tiles), `#work` Selected work (proof line and the shelf of product cards), one `<article class="proj">` per product (`#offerboard`, `#halo`, `#arriba`, `#aiios`, `#scowtt`: a gray product screen, then a white overview screen: the problem in one line and four steps from start to result, one marked as the turning point), `#system` (Offerboard's design system), `#how` (Process: six moves with evidence, then the table of what changed each project's course), `#about`, `#contact`, footer, then mi (`[data-muse]`) and mi's tour stops (`[data-tour-steps]`) |
+| `assets/css/home.css` | The homepage: tokens (`:root`), then screens in page order, then breakpoints, then a last block (the product overviews, Process's move cards, About, and the Offerboard short-window fix) that overrides earlier rules: edit the About timeline, skills list and Offerboard trio there |
 | `assets/js/home.js` | The homepage's features: capture, menu, try-it (live prototypes in place), progress (marks and nav state), shelf-focus (keeps a Tab-focused shelf card in view), reveal (fade-ups) |
 | `assets/css/mi.css`, `assets/js/mi.js` | mi, Matias's AI: the character in the corner, its chat ("muse") and its tour ("tour") |
-| `assets/img/home/` | Every homepage image (product stills, device frames, icons), in the sizes the page's `srcset`s name |
+| `assets/img/home/` | Every homepage image (product stills, device frames, icons, the overview and move-card stills copied from the case studies), in the sizes the page's `srcset`s name. Never point the homepage at `work/<slug>/cs/`: the sync replaces that folder |
 | `assets/css/site.css` | The old homepage's stylesheet; `brand/index.html` still loads it. Don't restyle it for the homepage |
 | `assets/js/site.js` | The old homepage's script. No page loads it; kept because `tools/screenshots.py` reads its `EMBED_CSS` |
 | `assets/js/analytics.js` | Google Analytics 4: the measurement ID and every custom event (see Analytics below) |
@@ -94,21 +94,31 @@ Edit `index.html` directly. One idea per screen (`section.screen`; `.gray` alter
 - **One screen per product** (`<article class="proj" id="anchor" style="--c:…">`, `--c` is the project color):
   the gray product screen has `.intro` (mark, number, title, one line, credit, an optional `.judg` line: "Not built",
   "AI rule"…) and `.acts` ("View case study" → `work/<slug>/`, or the registry's `page`; Offerboard's App Store badge;
-  Halo's Live demo), and `.visual` (the product in its device). The white screen after it is the "Turning point":
-  before → why (`.why`: the quote and the kind of evidence) → after, and sometimes a side list.
+  Halo's Live demo), and `.visual` (the product in its device). The white screen after it is the overview
+  (`section.screen.ov`; Offerboard's keeps `id="ob-change"` for the ring's Job Search HQ tile): `p.label` Problem,
+  `h3.ov-prob`, then `ol.jr` with four steps (`.jt` card + `p.jm` eyebrow + `p.jl` line). The turning point is
+  `li.jtp`, with the project color on its dot and eyebrow and `p.jw` saying what changed and why. Eyebrows give the
+  date where a source has one; the turning point's starts with `<b>Turning point</b>`, the last step's with
+  `<b>Result</b>` (Scowtt has none: its last steps fall after the role). Keep each project's whole second screen at
+  85 words or fewer, and date Offerboard's steps the way `FACTS.md` says.
   - Halo's film: `<a class="film" href="work/halo/film/halo-explainer-loop.mp4" data-film>` with a still.
   - Try it (`.tap[data-src]`, home.js "try-it"): Arriba Perú runs `work/arriba-peru/prototype.html?start=home` inside
     the Pixel at its own 412 dp width (`data-embed="android-app"` brings its status bar back inside the frame); AI
     Native iOS loads its case-study page at 1440x900 and shows only `#heroMount .ph-screen` (`data-crop`; if that page
     can't be read, it opens in a new tab). The still stays until the prototype has loaded. The hooks are listed
     under `embeds` in `projects.json`, so `sync.py --check` reports `[embed]` when a project update breaks one.
-- **Process** (`#how`): `<table class="mx">`, one row per project (plus Greenopia), one column per
+- **System** (`#system`, gray): Offerboard's tokens, components and accessibility checks feeding both apps.
+- **Process** (`#how`, white; headline "How Matias works."): six move cards first (`ol.mv`: Listen, Define, Build,
+  Test, Decide, Ship), each with real evidence from one project and, where a source splits it, what AI did and what
+  Matias did (`p.mv-ai`). Then the table, titled `p.label.mx-l` "What changed course": `<table class="mx">`, one row
+  per project, one column per
   kind of evidence (Others' input, Context changed, Self-critique, Overruled AI). A filled cell carries
   `data-c="<its column>"`, the label phones show. `check.py` fails on a project without a row, an empty row or a
   `data-c` that doesn't match its column.
-- **System** (`#system`): Offerboard's tokens, components and accessibility checks feeding both apps.
-- **About** (`#about`): the work and study timeline (bars placed with `--a`/`--b`, percentages of 2024–2027) and
-  supporting skills. **Contact** (`#contact`): availability, location, Email and LinkedIn.
+- **About** (`#about`, gray): `.ab-top` (the headline, the industrial-design line and "Where it shows": three proofs
+  linking to the projects), `.about-g` (the work and study timeline, bars placed with `--a`/`--b` as percentages of
+  Jan 2024 – Jun 2027 (42 months, one month = 2.38%, year lines at 28.6% steps), beside supporting skills and facts), `.ab-more` (the Samantha Ly quote word for word, the Greenopia
+  Overruled-AI card, the mark card to `brand/`). **Contact** (`#contact`): availability, location, Email and LinkedIn.
 - The progress marks under the nav (`nav.prog`, one `<a href="#anchor" aria-label="NN Name">` per product) light up
   for the product on screen.
 - Images: every `<img>` has `width`/`height` (no layout shift); every one below the splash also has `loading="lazy"
@@ -325,7 +335,7 @@ As the v5 homepage carries them:
 - **App Store badge**: `assets/img/app-store-badge.svg` is Apple's official black badge, byte for byte. Never redraw,
   recolor, animate or crop it; keep it 40px+ tall with a quarter of its height clear around it. The footer carries
   Apple's trademark line.
-- **Judgment over tools**: the Turning point screens and `#how` show where others' input, a changed context,
+- **Judgment over tools**: each product's overview (its turning point) and `#how` show where others' input, a changed context,
   self-critique or overruling AI changed the course. **Systems-minded, shown**: `#system`.
 - Every claim needs a source in the local facts file (`FACTS.md`); leave out what no source supports.
 
