@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Offerboard · Matias Indacochea</title>
+<meta name="description" content="Case study: Offerboard, a job search board designed solo, built with Claude Code and shipped to the web and the App Store.">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Offerboard · Matias Indacochea">
+<meta property="og:description" content="Your whole job search, on one board. Designed solo, built with Claude Code, live on the web and the App Store.">
+<meta property="og:image" content="https://matiasindacochea.com/work/offerboard/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Offerboard: the web dashboard and the iPhone app, side by side.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+/* ============ Direction A, "Chapter rail": one grid, one spacing scale (8/16/24/32/48/96), three type sizes ============ */
+:root{
+  color-scheme:light;
+  --bg:#fff; --bg-2:#f5f5f7; --bg-3:#e8e8ed;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --dot:#86868b;
+  --violet:#8F81E5; --violet-ink:#5C4AAC;
+  --c:#1F7A45;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --lift:0 30px 60px -30px rgba(0,0,0,.25);
+  --w:1440px; --gut:clamp(20px,4.5vw,72px); --gap:24px;
+  /* the three sizes: headline, annotation label, small detail */
+  --t-h:clamp(28px,2.78vw,40px); --t-l:17px; --t-d:17px;
+}
+@media (min-width:1440px){:root{--gap:32px}}
+@media (max-width:734px){:root{--t-l:15px;--t-d:15px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%}
+html.js{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:var(--t-l);line-height:1.4;letter-spacing:-.011em;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance;font-weight:700}
+p,li,dd,dt,figcaption{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--violet-ink);outline-offset:2px;border-radius:8px}
+.wrap{width:min(var(--w),100% - 2*var(--gut));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.g12 > *{grid-column:1/-1}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:40;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.skip:focus{top:16px}
+
+/* ============ type: three sizes only ============ */
+.h{font-size:var(--t-h);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.l{font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.d{font-size:var(--t-d);line-height:1.4;font-weight:400;color:var(--ink-2)}
+.ey{font-size:var(--t-l);line-height:1.35;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.ey.tp{color:var(--c)}
+.ey.tp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* ============ links and the App Store badge ============ */
+.link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:var(--t-l);font-weight:600;color:var(--violet-ink);white-space:nowrap}
+.link::after{content:"›";font-size:1.12em;line-height:1;transform:translateY(-1px)}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link.ink{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.badge,.badge img{transition:none;animation:none}
+.badge{display:inline-flex;padding:4px 0}
+.badge img{height:48px;width:auto}
+
+/* ============ nav pill (homepage v5) ============ */
+.nav{position:fixed;top:16px;left:max(var(--gut),(100% - var(--w))/2);right:max(var(--gut),(100% - var(--w))/2);z-index:30;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line)}
+.nav .home{display:flex;align-items:center;height:44px}
+.nav .home svg{height:20px;width:auto;color:var(--ink)}
+.nav .pname{font-size:14px;font-weight:600;white-space:nowrap}
+.nav .cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:auto;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.nav .cta:hover{background:#000}
+/* below 1069 the rail becomes this slim bar under the nav: part · chapter */
+.where-bar{position:fixed;top:76px;left:max(var(--gut),(100% - var(--w))/2);z-index:29;display:none;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.where-bar .pp{color:var(--ink-2)}
+.where-bar .pp::after{content:"·";margin-left:8px}
+.where-bar .pp:empty{display:none}
+/* the rail's treatment, in the bar: how far through the story, as a pie filling inside a thin ring (like Apple's download
+   progress, so it never reads as a spinner); green on the turning point, like the rail */
+.where-bar{padding-left:9px}
+.where-bar .prog{flex:none;width:16px;height:16px;transform:rotate(-90deg);fill:none}
+.where-bar .prog .o{stroke:var(--ink);stroke-width:1.5}
+.where-bar .prog .f{stroke:var(--ink);stroke-width:5.5;stroke-dasharray:100;stroke-dashoffset:100}
+.where-bar.tp .prog .o,.where-bar.tp .prog .f{stroke:var(--c)}
+.where-bar.vis{opacity:1;visibility:visible}
+@media (max-width:1068px){.where-bar{display:flex}}
+.cap-mode .nav{position:absolute}
+.cap-mode .where-bar{display:none}
+
+/* ============ hero ============ */
+.hero{background:var(--bg-2);padding:96px 0 48px}
+.hero .g12{align-items:start;row-gap:32px}
+@media (min-width:1069px){.hero .intro{grid-column:1/5}.hero .visual{grid-column:5/13}}
+@media (min-width:861px) and (max-width:1068px){.hero .intro{grid-column:1/7}.hero .visual{grid-column:7/13}}
+.mark{display:block;width:64px;height:64px;margin-bottom:24px;border-radius:22.37%;box-shadow:0 0 0 1px var(--line-2);overflow:hidden}
+.kicker{font-size:var(--t-l);font-weight:600;color:var(--c)}
+.p-title{margin-top:4px;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.04em}
+.p-line{margin-top:16px;font-size:var(--t-h);line-height:1.15;font-weight:700;letter-spacing:-.03em;color:var(--ink-2)}
+.outcome{margin-top:16px;max-width:30ch}
+.intro .acts{margin-top:24px}
+.hero-v{position:relative;padding-right:20%}
+.hero-v .iphone{position:absolute;right:0;top:50%;width:22%;transform:translateY(-46%)}
+@media (max-width:860px){
+  .hero{padding-top:104px}
+  .hero-v{padding-right:0}
+  .hero-v .win{display:none}
+  .hero-v .iphone{position:relative;top:auto;right:auto;transform:none;width:min(220px,56vw)}
+  .mark{width:56px;height:56px;margin-bottom:16px}
+}
+
+/* ============ frames: browser window, Apple iPhone frame, plain ============ */
+/* under every framed screen, a dark plate 1 px larger on every side, hidden by the bezel: the screen is pixel-snapped and the frame
+   isn't, so without it a light hairline can show between a dark screen and the frame. The open Duo's screen is rounded to sit inside
+   its frame's corners */
+.win{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--lift)}
+.win .bar{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-bottom:1px solid var(--line);background:#fff}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#e3e3e8}
+.win .bar span{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.win img{width:100%}
+@media (max-width:734px){.win{border-radius:14px}.win .bar{height:28px;padding:0 10px}.win .bar i{width:7px;height:7px}.win .bar span{font-size:12px}}
+.iphone{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 24px 28px rgba(0,0,0,.14))}
+.iphone::before{content:"";position:absolute;left:calc(5.3333% - 1px);top:calc(2.5% - 1px);width:calc(89.3333% + 2px);height:calc(95% + 2px);border-radius:13.9%/6.4%;background:#0b0b0c}
+.iphone img{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-fit:cover;object-position:top;border-radius:11% / 5%}
+.iphone::after{content:"";position:absolute;inset:0;background:url(cs/iphone18-silver.png) center/100% 100% no-repeat;pointer-events:none}
+.plate{position:relative;border-radius:28px;background:var(--bg-2);padding:24px 32px}
+@media (max-width:734px){.plate{border-radius:22px;padding:16px}}
+.duo-c{position:relative;width:100%;aspect-ratio:1574/2194;filter:drop-shadow(0 24px 28px rgba(0,0,0,.12))}
+.duo-c::before{content:"";position:absolute;left:calc(5.5909% - 1px);top:calc(3.6463% - 1px);width:calc(88.8183% + 2px);height:calc(92.7074% + 2px);border-radius:0 12% 12% 0/0 8.5% 8.5% 0;background:#0b0b0c}
+.duo-c .scr{position:absolute;left:5.5909%;top:3.6463%;width:88.8183%;height:92.7074%;object-fit:cover;border-radius:0 12% 12% 0/0 8.5% 8.5% 0}
+.duo-o{position:relative;width:100%;aspect-ratio:3093/2247;filter:drop-shadow(0 24px 28px rgba(0,0,0,.12))}
+.duo-o::before{content:"";position:absolute;left:calc(3.8797% - 1px);top:calc(5.3405% - 1px);width:calc(92.2405% + 2px);height:calc(89.3191% + 2px);border-radius:5%/7%;background:#0b0b0c}
+.duo-o .scr{position:absolute;left:3.8797%;top:5.3405%;width:92.2405%;height:89.3191%;object-fit:cover;border-radius:5%/7%}
+.duo-c .bz,.duo-o .bz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ring{position:absolute;z-index:1;display:block;border-radius:12px;box-shadow:0 0 0 2.5px var(--c),0 0 0 5px rgba(255,255,255,.85);pointer-events:none}
+
+/* ============ the page grid: rail (columns 1-2) + content (3-12), one 12-column grid ============ */
+.layout{padding-top:48px}
+.content{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:96px}
+@media (min-width:1069px){.content{grid-column:3/13}}
+.ch{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:48px;scroll-margin-top:96px}
+@media (max-width:1068px){.ch{scroll-margin-top:124px}}
+.ch > *{grid-column:1/-1}
+.unit{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:24px;align-items:start}
+.unit > *{grid-column:1/-1}
+.hd{max-width:880px}
+.hd .h{margin-top:8px}
+/* the one placement rule: visual on the left, its annotations in the column beside it */
+@media (min-width:1069px){.unit > .v{grid-column:1/8}.unit > .n{grid-column:8/-1}}
+@media (min-width:861px) and (max-width:1068px){.unit > .v{grid-column:1/9}.unit > .n{grid-column:9/-1}}
+.unit > .w{grid-column:1/-1}
+.n{display:flex;flex-direction:column;gap:16px}
+@media (max-width:860px){.unit{row-gap:16px}.unit > .hd + *{margin-top:8px}}
+
+/* ============ the rail: its own layer, like a sidebar ============ */
+/* Two weights of line tell the layers apart: the chapter tracks inside the rail are the faint --line, and the edge between
+   rail and story is the stronger --line-2, centred in the gutter. The edge is structural, like a macOS sidebar's: while the
+   rail is pinned (a scroll-state container query, so no script) it runs from just under the nav to the window's bottom;
+   before that, and in browsers without the query, it is the rail's own height. A border, so forced colors keep it.
+   The rail is at most the window less 200px tall, so at the page's end it never slides up under the nav. */
+.rail{display:none}
+@media (min-width:1069px){
+  .rail{display:block;grid-column:1/3;grid-row:1;align-self:start;position:sticky;top:104px;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px);container-type:scroll-state}
+  .edge{position:absolute;top:-16px;right:calc(var(--gap) / -2);height:calc(100% + 16px);border-left:1px solid var(--line-2);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 24px,#000 calc(100% - 48px),transparent);pointer-events:none}
+  @container scroll-state(stuck: top){.edge{height:calc(100vh - 88px);height:calc(100dvh - 88px)}}
+  .cap-mode .rail{position:relative;top:0}
+}
+@media (min-width:1069px) and (prefers-reduced-motion:no-preference){.edge{transition:height .5s var(--ease)}}
+.toc{position:relative}
+.rail .rp{font-size:14px;line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:0}
+.rail .rs{margin-top:2px;padding-right:8px;font-size:14px;line-height:1.35;color:var(--ink-2);letter-spacing:0}
+.rail .grp + .grp{margin-top:24px}
+@media (max-height:820px){.rail .rs{display:none}}
+.rail ol{position:relative;margin-top:8px;border-left:1px solid var(--line)}
+/* how far you've read: the spine darkens continuously down to your reading position */
+.rail ol::after{content:"";position:absolute;left:-1px;top:0;width:1px;height:var(--f,0px);background:var(--dot);pointer-events:none}
+.rail a{position:relative;display:flex;align-items:baseline;gap:8px;min-height:32px;padding:5px 0 5px 16px;font-size:var(--t-l);line-height:1.3;font-weight:600;color:var(--ink-2);transition:color .2s}
+@media (min-width:1069px) and (max-width:1279px){.rail a{font-size:15px;padding-left:14px}}
+.rail ol.ov{margin-top:0;margin-bottom:24px}
+.rail a .no{font-size:14px;font-variant-numeric:tabular-nums}
+.rail a:hover{color:var(--ink)}
+.rail a[aria-current]{color:var(--ink)}
+.rail a.tp .no{color:var(--c)}
+/* the current chapter: one solid 2px ink bar on the track, the full height of its label (green on the turning point; a border, so it shows in forced colors) */
+.rail .ind{position:absolute;left:-.5px;top:0;height:var(--h,0px);border-left:2px solid var(--ink);border-radius:1px;transform:translateY(var(--y,0px));opacity:0;pointer-events:none}
+.toc.on .ind{opacity:1}
+.toc.tp .ind{border-left-color:var(--c)}
+/* the part you're in is ink, the others ink-2 (never lighter, so every label keeps AA contrast) */
+.toc.live .rp{color:var(--ink-2);transition:color .3s}
+.toc.live .grp.on .rp{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .toc.ready .ind{transition:transform .5s var(--ease),height .5s var(--ease),opacity .3s,border-color .3s}
+}
+/* Matias (2026-12-01): set the rail apart the way macOS and Apple's developer docs do: the sidebar sits on its own soft
+   gray panel (a flat surface, no gradient), and the current chapter is a white pill that glides between items. The
+   panel replaces the gutter hairline and the chapter spines. */
+@media (min-width:1069px){
+  .rail{padding:20px 10px 20px;background:var(--bg-2);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+  .edge{display:none}
+  .rail ol{border-left:0}
+  .rail ol::after{display:none}
+  .rail .rp,.rail .rs{padding-left:10px}
+  .rail a{z-index:1;padding:5px 10px;border-radius:10px;transition:color .2s,background-color .2s}
+  .rail a:hover{background:rgba(0,0,0,.04)}
+  .rail a[aria-current]:hover{background:none}
+  .rail .ind{left:0;right:0;border-left:0;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.05);transform:translateY(calc(var(--y,0px) - 4px));height:calc(var(--h,0px) + 8px);z-index:0}
+  .rail a[aria-current] .no{color:var(--ink)}
+  .rail a.tp[aria-current] .no{color:var(--c)}
+  .cap-mode .rail{box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+}
+@media (forced-colors:active){.rail .ind{outline:2px solid CanvasText}}
+
+/* ============ annotation: one component everywhere (label + detail, optional pin) ============ */
+.an{display:flex;gap:12px;align-items:flex-start}
+.an > span{display:block}
+.an b,.origin b{display:block;font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.an em,.origin em{display:block;margin-top:2px;font-style:normal;font-size:var(--t-d);line-height:1.4;color:var(--ink-2)}
+.pin{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;font-style:normal;line-height:1}
+.pin.g{background:var(--c)}
+@media (max-width:734px){.pin{width:24px;height:24px;font-size:14px}}
+/* anchored notes: .ax wraps one visual; each li.mk sits at (--x,--y) of it. A ring marks the exact spot, a hairline
+   runs from it to the visual's right edge, and the pin and label sit just past the edge, level with the spot. */
+.ax{position:relative}
+.ax > ol{position:absolute;inset:0;z-index:2;pointer-events:none}
+.mk{position:absolute;left:var(--x);right:0;top:var(--y);height:0}
+.mk::before{content:"";position:absolute;left:calc(var(--s,16px) / -2);top:calc(var(--s,16px) / -2);width:var(--s,16px);height:var(--s,16px);box-sizing:border-box;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 2px rgba(255,255,255,.92),inset 0 0 0 1.5px rgba(255,255,255,.92)}
+.mk::after{content:"";position:absolute;left:calc(var(--s,16px) / 2);right:-16px;top:-.75px;height:1.5px;background:linear-gradient(to right,rgba(29,29,31,.3) calc(100% - 16px),var(--ink) 0)}
+.mk .lab{position:absolute;left:calc(100% + 16px);top:0;transform:translateY(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:var(--lw,300px)}
+.mk .lab > span{font-size:var(--t-l);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.ax.dk .mk::before{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.55)}
+.ax.dk .mk::after{background:linear-gradient(to right,rgba(255,255,255,.55) calc(100% - 16px),var(--ink) 0)}
+.sw{display:inline-flex;gap:3px;margin-right:8px;vertical-align:-1px}
+.sw i{display:block;width:12px;height:12px;border-radius:3px;background:var(--z)}
+/* phones: wide visuals list their notes right under the visual, with no marks (the words or swatches carry them) */
+@media (max-width:734px){
+  .ax.wide > ol{position:static;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+  .ax.wide .mk{position:static;height:auto}
+  .ax.wide .mk::before,.ax.wide .mk::after,.ax.wide .mk .pin{display:none}
+  .ax.wide .mk .lab{position:static;transform:none;max-width:none;width:auto}
+  .ax .mk .lab{gap:8px}
+}
+
+/* ============ overview: the claim, then two groups, each with its own form, each read top to bottom ============ */
+/* two parallel groups, each under its own eyebrow on one shared line: at a glance (the big figure with its own dates, then one
+   spec list, labels down the left, one row per fact) and where it came from (a short timeline); the list stays as wide as its values */
+@media (min-width:1069px){.unit > .glance{grid-column:1/6}.unit > .grew{grid-column:7/-1}}
+@media (min-width:861px) and (max-width:1068px){.unit > .glance{grid-column:1/8}.unit > .grew{grid-column:9/-1}}
+.unit > .glance,.unit > .grew{margin-top:16px}
+@media (max-width:860px){.unit > .glance{margin-top:8px}.unit > .grew{margin-top:24px}}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-top:8px;padding-bottom:8px}
+.big b{font-size:var(--t-h);line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em;color:var(--ink-2)}
+.spec{border-top:1px solid var(--line-2)}
+.spec > div{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec > div:last-child{border-bottom:0}
+.spec > div > dt{font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+.spec > div > dd{font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.spec > .q > dd{font-weight:400;color:var(--ink-2)}
+@media (max-width:734px){.spec > div{grid-template-columns:88px minmax(0,1fr);column-gap:12px}}
+.origin{margin-top:16px}
+/* the page's two dot timelines (where it came from, shipped) share one rule: ink dots, green only on a turning point */
+.origin,.miles{display:flex;flex-direction:column}
+.origin li,.miles li{position:relative}
+.origin li{padding:0 0 16px 24px}
+.origin li:last-child,.miles li:last-child{padding-bottom:0}
+.origin li::before,.miles li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.origin li:not(:last-child)::after,.miles li:not(:last-child)::after{content:"";position:absolute;left:4px;top:21px;bottom:-3px;width:2px;border-radius:1px;background:var(--line-2)}
+
+/* ============ method: three rows of a list, icon beside each ============ */
+.mlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid var(--line-2)}
+.mlist li{display:flex;gap:16px;padding-top:16px}
+.mlist svg{flex:none;width:24px;height:24px;color:var(--ink-2)}
+@media (max-width:860px){.mlist{grid-template-columns:1fr}.mlist li{padding:16px 0;border-bottom:1px solid var(--line)}}
+/* read versus link out, at a glance: filled chips are read directly, outlined ones are linked out */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.chips .ct{width:100%;font-size:var(--t-d);line-height:1.4;color:var(--ink-2)}
+.chips i{font-style:normal;font-size:14px;line-height:1.5;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--ink);color:#fff}
+.chips.out i{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--dot)}
+
+/* ============ before / after, side by side ============ */
+.ba2{display:grid;grid-template-columns:subgrid;row-gap:16px;align-items:start}
+.ba2 > figure{display:flex;flex-direction:column;gap:16px}
+@media (min-width:861px){.ba2 > .b{grid-column:1/6}.ba2 > .a{grid-column:6/-1}}
+@media (min-width:861px) and (max-width:1068px){.ba2 > .b{grid-column:1/7}.ba2 > .a{grid-column:7/-1}}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--lift)}
+.shot img{width:100%}
+.ba2 figcaption,.phb figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tag{flex:none;align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--bg-2);font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.tag.g{background:var(--c);color:#fff}
+@media (max-width:860px){.ba2{grid-template-columns:1fr;row-gap:24px}}
+/* the iPhone pair: before, after, and the after's three color notes pinned on its rows */
+.phb{display:flex;align-items:flex-start;gap:var(--gap)}
+.phb > figure{flex:none;width:200px;display:flex;flex-direction:column;gap:16px}
+.phb .a .ax{--lw:300px}
+@media (max-width:734px){
+  .phb{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:16px}
+  .phb > figure{width:auto}
+  .phb .b,.phb .a,.phb .a .ax{display:contents}
+  .phb .b .iphone{grid-column:1;grid-row:1}
+  .phb .b figcaption{grid-column:1;grid-row:2}
+  .phb .a .iphone{grid-column:2;grid-row:1}
+  .phb .a figcaption{grid-column:2;grid-row:2}
+  .phb .a .ax > ol{grid-column:1/-1;grid-row:3;margin-top:8px}
+}
+
+/* ============ decisions: one row of four cards ============ */
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.dc{display:flex;flex-direction:column;border-radius:18px;background:var(--bg-2);overflow:hidden}
+.dc figure{position:relative;aspect-ratio:16/10;margin:8px 8px 0;border-radius:12px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.dc figure picture{display:block;width:100%;height:100%}
+.dc figure img{width:100%;height:100%;object-fit:cover}
+.dc figure .tag{position:absolute;left:8px;top:8px;z-index:1;height:22px;padding:0 8px;font-size:13px}
+.dc figure{order:-1}
+.dc .tx{display:flex;flex-direction:column;gap:4px;padding:16px 16px 0}
+.dc .io{padding:8px 16px 24px;font-size:14px;line-height:1.4}
+.dc h3{font-size:var(--t-l);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+@media (min-width:735px) and (max-width:1068px){.dec{grid-template-columns:1fr 1fr}}
+@media (max-width:734px){
+  .dec{grid-template-columns:1fr;gap:16px}
+  /* phones: title and reason first, right above their own visual, the rejected option under it */
+  .dc figure{order:0;aspect-ratio:auto;height:160px;margin:16px 8px 0}
+  .dc figure.padt{padding-top:38px}
+  .dc figure.padt::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+  .dc .io{margin-top:0;padding:12px 16px 16px}
+  .dc .sk{padding:36px 8% 12px}
+}
+/* drawn schematics, 1.5px #86868b outline, grey bars, 14px text */
+.sk{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:14% 10% 8%;font-size:14px;line-height:1.25;font-weight:600}
+.sk-mail{display:flex;flex-direction:column;gap:7px;padding:8% 9%;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--dot)}
+.sk-mail > i{display:block;height:6px;border-radius:3px;background:var(--bg-3)}
+.sk-mail > i.s{width:46%}.sk-mail > i.m{width:72%}
+.sk-code{display:flex;gap:4%;margin:4px 0}
+.sk-code span{flex:1;aspect-ratio:4/5;border-radius:6px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--dot)}
+.sk-code span::after{content:"";width:22%;aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.sk-bar .brk{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;white-space:nowrap}
+.sk-bar .brk span + span{color:var(--ink-2)}
+.sk-bar .seg{display:flex;gap:2px;height:28px}
+.sk-bar .seg i{display:block;border-radius:3px}
+.sk-bar .seg i.out{border:1.5px dashed var(--dot);background:#fff}
+.sk-bar .lg{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:8px;color:var(--ink-2);font-weight:500}
+.sk-bar .lg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sk-bar .lg span::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--z)}
+.sk-lv{gap:6px}
+.sk-lv li{display:flex;align-items:center;gap:10px;min-height:28px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.sk-lv .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+.sk-lv .bars i{width:3px;border-radius:1.5px;background:var(--bg-3)}
+.sk-lv .bars i:nth-child(1){height:5px}.sk-lv .bars i:nth-child(2){height:8px}.sk-lv .bars i:nth-child(3){height:12px}
+.sk-lv .bars i.f{background:var(--ink)}
+@media (max-width:734px){.sk{padding:14% 10% 8%}}
+
+/* ============ how it works: one tabbed viewer ============ */
+.tabs{display:grid;grid-template-columns:subgrid}
+.tabs [role=tablist]{grid-column:1/-1;justify-self:start;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg-2);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs [role=tab]{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:var(--t-l);font-weight:600;color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.tabs [role=tab] .no{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tabs [role=tab]:hover{color:var(--ink)}
+.tabs [role=tab][aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
+.panels{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:subgrid;row-gap:48px}
+.panel{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:16px;align-items:start}
+.panel > *{grid-column:1/-1}
+.panel .pt{display:none;margin-right:12px;color:var(--ink-2)}
+.plate > .lead{margin-bottom:24px}
+.where > .lead{grid-column:1/-1;margin-bottom:0}
+.pf{flex-wrap:wrap}
+.pf > .lead{flex-basis:100%}
+/* stacked (no JavaScript, ?capture): every flow as a list item, its name above it; the two pinned screens share a row */
+.tabs:not(.tabbed) [role=tablist]{display:none}
+.tabs:not(.tabbed) .panel .pt{display:inline}
+@media (min-width:1069px){
+  .tabs:not(.tabbed) .panel.half:nth-of-type(3){grid-column:1/6}
+  .tabs:not(.tabbed) .panel.half:nth-of-type(4){grid-column:6/-1}
+  .tabs:not(.tabbed) .panel.half{grid-template-columns:1fr}
+  .tabs:not(.tabbed) .panel.half > *{grid-column:1/-1}
+  .tabs:not(.tabbed) .panel.half .pf{--pw:190px;--lw:215px}
+}
+.tabbed .panels{margin-top:16px;min-height:var(--ph,500px)}
+.tabbed .panel[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.tabbed .panel{animation:pfade .35s var(--ease)}}
+@keyframes pfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:734px){.tabs [role=tablist]{display:flex;width:100%}.tabs [role=tablist] li{flex:1 1 auto}.tabs [role=tab]{width:100%;justify-content:center;height:36px;padding:0 10px;font-size:14px}.xs-h{display:none}.tabs [role=tab] .no{display:none}.tabbed .panels{margin-top:16px}}
+/* A. where it works: the same sample role on web, iPhone and the open Duo, one bottom-aligned row, a label under each */
+.where{display:grid;grid-template-columns:minmax(0,5.2fr) minmax(0,1fr) minmax(0,2.81fr);column-gap:24px;row-gap:24px;align-items:end}
+.w-web .shot2{position:relative;aspect-ratio:1800/892;overflow:hidden}
+.w-web .shot2 img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wl{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;min-height:44px;margin-top:8px}
+@media (max-width:734px){
+  .where{grid-template-columns:minmax(0,1fr) minmax(0,2.81fr);column-gap:16px}
+  .where .w-web{grid-column:1/-1}
+}
+/* B. set up: three real screens, each with its numbered step on top, one shared label row */
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:48px;row-gap:16px;align-items:start;max-width:660px;margin-inline:auto}
+.stp li{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:16px}
+.stp .an{align-items:center;white-space:nowrap}
+.stp .iphone{width:100%;max-width:172px}
+@media (max-width:734px){.stp{column-gap:12px}.stp .an{flex-direction:column;align-items:flex-start;gap:8px;white-space:normal}.stp .an b{font-size:15px}}
+/* C, D. a pinned screen on its plate: the phone at the left, its anchored notes in the space reserved beside it */
+.pf{--pw:196px;--lw:230px;display:flex;justify-content:center}
+.pf .ax{width:var(--pw);margin-right:calc(var(--lw) + 56px)}
+@media (max-width:734px){.pf{--pw:min(170px,46vw);--lw:calc(100vw - 2*var(--gut) - var(--pw) - 48px);justify-content:flex-start;background:none;padding:0}.pf .ax{margin-right:0}}
+
+/* ============ system ============ */
+.tree{display:grid;grid-template-columns:minmax(0,5fr) minmax(40px,1.2fr) minmax(0,5.6fr);align-items:stretch}
+.tree .src{align-self:center;padding:24px;border-radius:18px;background:#fff}
+.tree .src p.h{display:flex;align-items:baseline;gap:12px}
+.tree .src p.h span{font-size:var(--t-l);font-weight:600;letter-spacing:-.015em}
+.tree .src ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px}
+.tree .src li{font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+.tree .src .d{margin-top:8px;color:var(--ink)}
+.tree .con{position:relative}
+.tree .con svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tree .tg{display:grid;grid-auto-rows:1fr;gap:8px}
+.tree .tg li{display:flex;flex-direction:column;justify-content:center;padding:12px 20px;border-radius:14px;background:#fff}
+@media (max-width:734px){.tree{grid-template-columns:1fr}.tree .con{display:none}.tree .tg{margin:16px 0 0 16px;padding-left:16px;border-left:1.5px solid var(--dot)}.tree .src{padding:20px}}
+.nums{display:flex;flex-direction:column;gap:16px}
+.nums > div{border-top:1px solid var(--line-2);padding-top:12px}
+.nums dd{font-size:var(--t-h);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.nums dt{margin-top:4px;font-size:var(--t-l);line-height:1.3;font-weight:600}
+.nums dd.note{margin-top:2px;font-size:var(--t-d);line-height:1.4;font-weight:400;letter-spacing:-.011em;color:var(--ink-2)}
+.n .nums{margin-top:8px}
+.nums.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-top:32px}
+@media (max-width:860px){.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}.nums.two{grid-template-columns:1fr 1fr}}
+
+/* ============ shipped ============ */
+/* the shipped phones on the left, the timeline and the numbers beside them */
+.ship{display:grid;grid-template-columns:subgrid;row-gap:32px;align-items:center}
+.ship > *{grid-column:1/-1}
+@media (min-width:1069px){.ship .trio{grid-column:1/6}.ship .tl{grid-column:6/-1}}
+@media (min-width:861px) and (max-width:1068px){.ship .trio{grid-column:1/7}.ship .tl{grid-column:7/-1}}
+.trio{display:flex;align-items:flex-end;gap:8%}
+.trio .iphone{flex:none;width:40%}
+.duo-f{flex:none;width:52%;display:flex;flex-direction:column;gap:8px}
+.duo-f .an{min-height:44px;align-items:center}
+.miles{margin-top:16px}
+.miles li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:8px;padding:0 0 12px 24px}
+.miles li.tp::before{background:var(--c)}
+.miles time{font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+.miles b{font-size:var(--t-l);line-height:1.35;font-weight:600}
+.miles em{grid-column:2;font-style:normal;font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+@media (max-width:734px){.trio .iphone{width:42%}.duo-f{width:50%}.nums.row{margin-top:24px}}
+
+/* ============ learned + end ============ */
+.end{display:grid;grid-template-columns:subgrid;row-gap:24px;padding-top:32px;border-top:1px solid var(--line-2)}
+.end > *{grid-column:1/-1}
+@media (min-width:861px){.end .nextcs{grid-column:1/6}.end .contact{grid-column:6/-1}}
+.nextcs .h{display:block;margin-top:4px}
+.contact .acts{margin-top:8px;gap:0 24px}
+.fine{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.nxt{justify-self:start;padding:24px 32px}
+/* judgment: not built · changed course · after launch, three short columns */
+.jd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid var(--line-2)}
+.jc{padding-top:16px}
+.jc > .l{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+.jc > .l i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.jc.v > .l i{background:var(--violet-ink)}
+.jc.g > .l i{background:var(--c)}
+.jc > .l span{flex-basis:100%;padding-left:16px;font-size:14px;font-weight:400;color:var(--ink-2)}
+.jc ul{margin-top:8px}
+.jc li{padding:8px 0 8px 16px;border-top:1px solid var(--line);font-size:var(--t-d);line-height:1.4;color:var(--ink-2)}
+.jc li:first-child{border-top:0}
+.jc li b{font-weight:600;color:var(--ink)}
+@media (max-width:860px){.jd{grid-template-columns:1fr}.jc{padding:16px 0 8px}}
+@media (max-width:734px){.contact .link{white-space:normal;overflow-wrap:anywhere}}
+
+/* ============ motion: one fade-up, 600ms ============ */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+/* the hero never waits for an observer: it fades up on load */
+.js .hero .rv{opacity:1;transform:none;transition:none;animation:pfade .6s var(--ease) both}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .hero .rv{opacity:1;transform:none;transition:none;animation:none}html.js{scroll-behavior:auto}.where-bar,.rail a{transition:none}.rail ol::after,.where-bar .prog,.edge{transition:none}.rail ol::after,.where-bar .prog{display:none}}
+/* ===== format pass 2026-12-04 ===== */
+/* shared across the five case studies (and the homepage where it has the part) */
+/* text under anything that carries --lift or a phone's drop shadow starts 24-28px below it, clear of the shadow */
+.ba2 > figure,.phb > figure{gap:28px}
+@media (max-width:734px){.phb{row-gap:24px}}
+/* one tag: a quiet gray pill; "After" and "Shipped" add an accent dot and accent text instead of a filled chip */
+.tag.g{background:var(--bg-2);color:var(--ct,var(--c));box-shadow:none}
+.tag.g::before{content:"";display:inline-block;vertical-align:middle;position:relative;top:-1px;flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:6px}
+.plate .tag,.plate .tag.g,.dc .tx .tag{background:#fff}
+/* decision-card tags use the standard tag size (24px, 14px) */
+.dc figure .tag{height:24px;padding:0 10px;font-size:14px}
+/* decision cards: the "Instead of" line sits at the card bottom, so neighbours line up */
+.dc .io{margin-top:auto}
+/* three decision cards in the 2x2 grid: the third takes the full row, visual left, text right */
+@media (min-width:735px) and (max-width:1068px){
+  .dec > .dc:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:8px;align-content:start}
+  .dec > .dc:nth-child(3):last-child > figure{grid-column:1;grid-row:1/3;margin:8px 0 8px 8px;align-self:start}
+  .dec > .dc:nth-child(3):last-child > .tx,.dec > .dc:nth-child(3):last-child > .io{grid-column:2}
+  .dec > .dc:nth-child(3):last-child > .io{align-self:start}
+}
+/* the tour: the panel and its plate fill the held height, so the plate's bottom edge stays put between tabs */
+.tabbed .panels,.tabbed .panel{align-items:stretch}
+.tabbed .panel > .plate{align-content:start}
+/* phones: panels take their own height (no reserved blank under the short ones) */
+@media (max-width:734px){.tabbed .panels{min-height:0}}
+/* phones: the Next time plate keeps the plate's phone padding; window titles stay at the 14px floor */
+@media (max-width:734px){.nxt{padding:16px 20px}.win .bar span{font-size:14px}}
+.mlist li:last-child{border-bottom:0;padding-bottom:0}
+.p-line,.nums dt{text-wrap:balance}
+/* .nums in two columns: each label and its note share rows, so the notes line up */
+@media (max-width:860px){.nums.two{grid-auto-rows:auto}.nums.two > div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+.nb{white-space:nowrap}
+/* end block on phones: the email on its own line, then Resume and LinkedIn together */
+@media (max-width:734px){.contact .acts{display:flex;flex-wrap:wrap;gap:8px 24px}.contact .acts a:first-child{flex-basis:100%}}
+/* phones: the after phone's notes sit under its own caption, not under the drawn one */
+@media (max-width:734px){.phb .a .ax > ol{grid-column:2;margin-top:0}.phb .b figcaption{grid-row:2/4}}
+/* Offerboard: decision-card tags sit in their own band above the art, never on it */
+.dc figure{padding-top:36px}
+.dc figure .sk{top:36px;padding-top:2%}
+.dc figure picture{height:100%}
+@media (max-width:734px){.dc figure{height:184px}.dc figure.padt{height:158px}.dc figure .sk{padding-top:8px;padding-bottom:12px}}
+/* decision cards in a row: titles, reasons and "Instead of" lines start on shared lines */
+@media (min-width:735px){
+  .dc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .dc .tx{display:contents}
+  .dc .tx > h3{padding:16px 16px 0}
+  .dc .tx > .d{padding:4px 16px 0}
+}
+/* shipped: the iPhone sits on the Duo frame's baseline, not its caption's */
+.trio .iphone{margin-bottom:52px}
+/* wider pinned-phone labels on desktop, so each note stays on one line */
+@media (min-width:1069px){.pf{--lw:300px}}
+/* short landscape (iPhone Duo open, 951x543): tour phones fit under the bar */
+@media (min-width:861px) and (max-height:760px){.stp .iphone{max-width:min(172px,22svh)}.pf{--pw:min(196px,24svh)}}
+/* the After landing shot is cropped above the next card; it keeps the Before shot's box */
+.ba2 > .a .shot img{aspect-ratio:1600/614;object-fit:cover;object-position:center top}
+@media (max-width:734px){.ba2 > .a .shot img{aspect-ratio:1000/519}}
+/* ===== /format pass ===== */
+/* ===== format pass 2 (2026-12-04) ===== */
+/* shared: text under a lifted visual or a phone's drop shadow starts 28px below it (24px on phones) */
+@media (max-width:860px){.unit > .v + .n,.unit > .films + .n{margin-top:12px}}
+@media (max-width:734px){.unit > .v + .n,.unit > .films + .n{margin-top:8px}}
+.where .wl{margin-top:28px;min-height:0}
+.where .wl .link{margin-block:-10px}
+.duo-f{gap:28px}
+.trio .iphone{margin-bottom:72px}
+@media (max-width:734px){.where .wl{margin-top:24px}.duo-f{gap:24px}.trio .iphone{margin-bottom:68px}}
+/* short landscape (iPhone Duo open): a whole tour panel fits under the bars */
+@media (min-width:861px) and (max-height:760px){
+  .tabbed .panel > .plate{padding-block:20px}
+  .tabbed .plate > .lead{margin-bottom:16px}
+  .tabbed .where{row-gap:16px;column-gap:40px}
+  .tabbed .where > .lead{margin-bottom:0}
+  .tabbed .where .wl{margin-top:24px}
+}
+/* the third decision card on its own row: with no "Instead of" line, its text centres beside the visual */
+@media (min-width:735px) and (max-width:1068px){
+  .dec > .dc:nth-child(3):last-child:not(:has(> .io)) > .tx{grid-row:1/3;align-self:center;padding-block:16px}
+}
+/* overview: short lists break evenly, never one word alone */
+.q dd{text-wrap:balance}
+/* ===== /format pass 2 ===== */
+
+/* ============ demo video: the hero iPhone plays it muted; "Watch the demo" opens it large with its chapters ============ */
+.iphone video{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-fit:cover;object-position:top;border-radius:11% / 5%;background:#f2f2f6}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:var(--t-l);font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.play svg{width:28px;height:28px;flex:none}
+.play .tm{font-weight:400;color:var(--ink-2)}
+.play:hover .lb{text-decoration:underline;text-underline-offset:3px}
+.intro .play{margin-top:8px}
+.dm-tg{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line-2),0 6px 16px rgba(0,0,0,.12);color:var(--ink);cursor:pointer}
+.dm-tg svg{width:14px;height:14px}
+.dm-tg .pl,.dm-tg.paused .pa{display:none}.dm-tg.paused .pl{display:block}
+.demo{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:auto;color:var(--ink)}
+.demo::backdrop{background:rgba(245,245,247,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.demo[open]{animation:pfade .4s var(--ease) both}
+.dm-in{min-height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,96px);padding:48px var(--gut)}
+.dm-ph{flex:none;height:min(86svh,820px)}
+.dm-side{width:340px}
+.dm-side .h{margin-top:8px}
+.dm-ch{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.dm-ch button{display:grid;grid-template-columns:24px 1fr;column-gap:12px;row-gap:8px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:12px;background:none;font:inherit;font-size:var(--t-l);line-height:1.3;text-align:left;color:var(--ink-3);cursor:pointer}
+.dm-ch button:hover{color:var(--ink)}
+.dm-ch .no{font-weight:600;font-variant-numeric:tabular-nums}
+.dm-ch i{grid-column:2;display:block;height:3px;border-radius:2px;background:var(--bg-3);overflow:hidden}
+.dm-ch b{display:block;width:100%;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.dm-ch [aria-current=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.dm-side .play{margin-top:16px}
+.dm-pp .ic-pa,.dm-pp.on .ic-pl{display:none}.dm-pp.on .ic-pa{display:block}
+.dm-cap{display:none}
+.dm-x{position:fixed;top:16px;right:16px;z-index:1;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line-2);color:var(--ink);cursor:pointer}
+.dm-x svg{width:16px;height:16px}
+@media (max-width:734px){
+  .dm-in{flex-direction:column;gap:16px;padding:72px 20px 24px}
+  .dm-ph{height:min(64svh,600px)}
+  .dm-side{width:min(100%,360px);text-align:center}
+  .dm-side .ey,.dm-side .h{display:none}
+  .dm-cap{display:block;min-height:1.3em;font-size:var(--t-l);font-weight:600;line-height:1.3}
+  .dm-ch{grid-template-columns:repeat(6,1fr);margin-top:12px}
+  .dm-ch button{display:block;padding:10px 0;border-radius:0;background:none!important;box-shadow:none!important}
+  .dm-ch .no,.dm-ch .lb{display:none}
+  .dm-ch i{height:4px}
+  .dm-side .play{margin-top:8px}
+}
+@media (min-width:735px) and (max-height:600px){.dm-in{padding:24px var(--gut)}.dm-ph{height:88svh}.dm-ch button{padding:6px 12px}}
+@media (prefers-reduced-motion:reduce){.demo[open]{animation:none}}
+</style>
+<script>
+  (function(){var q=location.search,d=document.documentElement;if(q.indexOf('capture')<0){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js')}else d.classList.add('cap-mode')})();
+</script>
+</head>
+<body>
+<a class="skip" href="#overview" data-nocount>Skip to the story</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mi" viewBox="0 -31.04 112.5 95.04"><path d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="103" cy="-21.54" r="9.5" fill="#8F81E5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle class="ico" cx="12" cy="8" r="4"/><path class="ico" d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle class="ico" cx="10.5" cy="10.5" r="6.5"/><path class="ico" d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path class="ico" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="ico" cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Case study">
+  <a class="home" href="https://matiasindacochea.com/" aria-label="Matias Indacochea, portfolio home"><svg viewBox="0 0 112.5 95.04" aria-hidden="true"><use href="#mi"/></svg></a>
+  <span class="pname">Offerboard</span>
+  <a class="cta" href="https://apps.apple.com/us/app/offerboard/id6832630415">Get the app</a>
+</nav>
+<div class="where-bar" aria-hidden="true"><svg class="prog" viewBox="0 0 16 16"><circle class="o" cx="8" cy="8" r="7"/><circle class="f" cx="8" cy="8" r="2.75" pathLength="100"/></svg><span class="pp"></span><span class="pc"></span></div>
+
+<main>
+<!-- HERO -->
+<header id="top" class="hero">
+  <div class="wrap g12">
+    <div class="intro">
+      <img class="mark rv" src="cs/ob-appicon.png" alt="Offerboard’s app icon: a ring O whose purple dot is the full stop." width="256" height="256">
+      <p class="kicker rv">Case study 01</p>
+      <h1 class="p-title rv">Offerboard</h1>
+      <p class="p-line rv">Your whole job search, on one board.</p>
+      <p class="outcome l rv">Live on the App Store and the web. Designed solo, built with Claude&nbsp;Code.</p>
+      <div class="acts rv">
+        <a class="badge" href="https://apps.apple.com/us/app/offerboard/id6832630415" aria-label="Download Offerboard on the App Store"><img src="assets/app-store-badge-black.svg" alt="" width="120" height="40"></a>
+        <a class="link ink" href="https://offerboard.app">Open the web app</a>
+      </div>
+      <button class="play rv" type="button" data-demo aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 9.2v9.6l7.6-4.8z" fill="currentColor"/></svg><span class="lb">Watch the demo</span><span class="tm">0:31</span></button>
+    </div>
+    <div class="visual" data-focal>
+      <div class="hero-v rv">
+        <div class="win">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/web/home-light.jpg" srcset="assets/web/home-light-sm.jpg 900w, assets/web/home-light.jpg 1800w" sizes="(min-width:1069px) 52vw, (min-width:861px) 40vw, 1px" width="1800" height="1125" fetchpriority="high" decoding="async" alt="Offerboard on the web: Home, with a follow-up due today, then weekly goal, response rate, pipeline and activity widgets, on sample data.">
+        </div>
+        <div class="iphone"><video muted playsinline loop preload="none" poster="cs/ob-demo-poster.jpg" width="720" height="1566" aria-label="Offerboard on iPhone, a 30-second demo on sample data: pick a field, check off the day’s next step, swipe a role to its next stage, see matched roles from followed companies, and copy a ready follow-up draft."><source src="cs/ob-demo-720.mp4" type="video/mp4"></video><button class="dm-tg" type="button" aria-label="Pause the demo"><svg class="pa" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2h2.4v10H3.5zM8.1 2h2.4v10H8.1z" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10l8-5z" fill="currentColor"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap g12 layout">
+  <aside class="rail" aria-label="Chapters">
+    <nav class="toc" aria-label="Chapters">
+      <ol class="ov"><li><a href="#overview"><span class="no">00</span>Overview</a></li></ol>
+      <div class="grp">
+        <p class="rp">Why</p>
+        <p class="rs">A personal dashboard that classmates wanted too.</p>
+        <ol>
+          <li><a href="#problem"><span class="no">01</span>Problem</a></li>
+          <li><a href="#method"><span class="no">02</span>Method</a></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <p class="rp">The work</p>
+        <p class="rs">The rules, the decisions and the flows behind them.</p>
+        <ol>
+          <li><a class="tp" href="#turning-point"><span class="no">03</span>Turning point</a></li>
+          <li><a href="#decisions"><span class="no">04</span>Decisions</a></li>
+          <li><a href="#how-it-works"><span class="no">05</span>How it works</a></li>
+          <li><a href="#system"><span class="no">06</span>System</a></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <p class="rp">The result</p>
+        <p class="rs">Live on the web and the App&nbsp;Store, and what changed after.</p>
+        <ol>
+          <li><a href="#shipped"><span class="no">07</span>Shipped</a></li>
+          <li><a href="#learned"><span class="no">08</span>Learned</a></li>
+        </ol>
+      </div>
+      <i class="ind" aria-hidden="true"></i>
+    </nav>
+    <i class="edge" aria-hidden="true"></i>
+  </aside>
+
+  <div class="content">
+  <!-- OVERVIEW -->
+  <section id="overview" class="ch" data-part="Overview">
+    <h2 class="vh">Overview</h2>
+    <div class="unit rv">
+      <p class="h hd" data-focal>Anyone job hunting has listings to check, outreach to draft and <span class="nb">follow-ups to keep.</span></p>
+      <div class="glance">
+        <p class="ey">At a glance</p>
+        <p class="big"><b>1.0</b><span>on the App Store, Nov&nbsp;12</span></p>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Solo designer and builder</dd></div>
+          <div><dt>Time</dt><dd>Offerboard since Nov&nbsp;2026, after Job Search&nbsp;HQ. Live and still&nbsp;evolving.</dd></div>
+          <div><dt>Platform</dt><dd>Web and native iPhone</dd></div>
+          <div><dt>Tools &amp; AI</dt><dd>Claude Code wrote the code. AI never chose the look or rules. In-app AI: each person’s own, drafts&nbsp;only.</dd></div>
+          <div class="q"><dt>Also shows</dt><dd>Brand&nbsp;· Front-end&nbsp;· Motion</dd></div>
+        </dl>
+      </div>
+      <div class="grew">
+        <p class="ey" id="ov-grew">Where it came from</p>
+        <ol class="origin" aria-labelledby="ov-grew">
+          <li><b>Personal</b><em>Job Search HQ, about 2 months</em></li>
+          <li><b>Class</b><em>Presented; classmates wanted it</em></li>
+          <li><b>Everyone</b><em>Offerboard, on their own account</em></li>
+          <li><b>App Store</b><em>Version 1.0, Nov&nbsp;12</em></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 PROBLEM -->
+  <section id="problem" class="ch" data-part="Why">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">01 · Problem</p><h2 class="h">A private dashboard worked. Classmates wanted their&nbsp;own.</h2></div>
+      <figure class="v" data-focal>
+        <div class="ax wide dk" style="--lw:300px">
+        <div class="win">
+          <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Job Search HQ</span></div>
+          <picture>
+            <source media="(max-width:734px)" srcset="cs/jshq-headline-1000.jpg" width="1000" height="251">
+            <img src="cs/jshq-overview-1600.jpg" srcset="cs/jshq-overview-1000.jpg 1000w, cs/jshq-overview-1600.jpg 1600w" sizes="(min-width:1069px) 760px, 92vw" width="1600" height="504" loading="lazy" decoding="async" alt="Job Search HQ, the original black dashboard: Good morning, Matias. Zero roles to review, then a lavender line, “let’s get you in the room.” Nothing in motion yet.">
+          </picture>
+        </div>
+        <ol><li class="mk" style="--x:70%;--y:42%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Job Search HQ, empty state. Local only, so nobody else could use&nbsp;it.</span></span></li></ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 METHOD -->
+  <section id="method" class="ch" data-part="Why">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">02 · Method</p><h2 class="h">Tested on a real job search. Researched where jobs can be&nbsp;read.</h2></div>
+      <ul class="mlist w" data-focal>
+        <li><svg aria-hidden="true"><use href="#i-person"/></svg><span class="an"><span><b>Designer as first user</b></span></span></li>
+        <li><svg aria-hidden="true"><use href="#i-search"/></svg><span class="an"><span><b>Where job listings can be read</b><span class="chips"><span class="ct">Read directly</span><i>Greenhouse</i><i>Ashby</i><i>Lever</i></span><span class="chips out"><span class="ct">Linked out</span><i>LinkedIn</i><i>Indeed</i></span></span></span></li>
+        <li><svg aria-hidden="true"><use href="#i-eye"/></svg><span class="an"><span><b>Build reviews</b><em>Two reshaped the look and&nbsp;color.</em></span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 TURNING POINT -->
+  <section id="turning-point" class="ch" data-part="The work">
+    <div class="unit rv">
+      <div class="hd"><p class="ey tp">03 · Turning point</p><h2 class="h">The first look, built with AI, read as a template. Replaced the same&nbsp;day.</h2></div>
+      <div class="ba2 w" data-focal>
+        <figure class="b">
+          <div class="shot"><picture><source media="(max-width:734px)" srcset="cs/landing-before-head-1000.jpg" width="1000" height="519"><img src="cs/landing-before-1600.jpg" srcset="cs/landing-before-1000.jpg 1000w, cs/landing-before-1600.jpg 1600w" sizes="(min-width:1069px) 540px, (min-width:861px) 46vw, 92vw" width="1600" height="614" loading="lazy" decoding="async" alt="Offerboard’s early landing page, November 5: cream paper, a serif headline with finally in purple italics, mono labels and a glossy purple dot."></picture></div>
+          <figcaption class="an"><span class="tag">Before · Nov 5</span><span><b>Built with AI</b><em>Cream paper, serif, glowing dot.</em></span></figcaption>
+        </figure>
+        <figure class="a">
+          <div class="shot"><picture><source media="(max-width:734px)" srcset="cs/landing-after-head-1000.jpg" width="1000" height="498"><img src="cs/landing-after-1600.jpg" srcset="cs/landing-after-1000.jpg 1000w, cs/landing-after-1600.jpg 1600w" sizes="(min-width:1069px) 540px, (min-width:861px) 46vw, 92vw" width="1600" height="595" loading="lazy" decoding="async" alt="The same page later that day: one sans-serif typeface, neutral surfaces, ink buttons and a plain full stop."></picture></div>
+          <figcaption class="an"><span class="tag g">After · same day</span><span><b>Rules set by hand</b><em>Neutral surfaces, ink buttons, one sans-serif family, purple only for small&nbsp;details.</em></span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="unit rv">
+      <div class="hd"><p class="ey">iPhone · Nov 9 → 10</p><h3 class="h">The first iPhone build was bland, so each color got one&nbsp;job.</h3></div>
+      <div class="w phb" data-focal>
+        <figure class="b">
+          <div class="iphone"><img src="cs/iphone-before-today.jpg" width="804" height="1747" loading="lazy" decoding="async" alt="The first iPhone Today screen, November 9: a lavender ring, lavender bars and a pipeline in lavender shades, so nothing stands out."></div>
+          <figcaption class="an"><span class="tag">Before · Nov 9</span><span><b>Lavender everywhere</b><em>Build review: “bland and&nbsp;confusing.”</em></span></figcaption>
+        </figure>
+        <figure class="a">
+          <div class="ax wide">
+            <div class="iphone"><img src="cs/iphone-after-today.jpg" width="804" height="1747" loading="lazy" decoding="async" alt="The board, November 10: an orange follow-up one day overdue in red, lavender streak dots, a green response ring, and a pipeline in gray, blue, teal and green."></div>
+            <ol aria-label="What each color means">
+              <li class="mk" style="--x:52.5%;--y:32.6%;--s:12px"><span class="lab"><i class="pin" aria-hidden="true">1</i><span><span class="sw" aria-hidden="true"><i style="--z:#C96A0A"></i><i style="--z:#D93A2F"></i></span>Orange needs you now. Red is overdue only, never a&nbsp;fill.</span></span></li>
+              <li class="mk" style="--x:88%;--y:57.6%"><span class="lab"><i class="pin" aria-hidden="true">2</i><span><span class="sw" aria-hidden="true"><i style="--z:#6253D0"></i><i style="--z:#1F9D55"></i></span>Purple is what you do; green is what comes&nbsp;back.</span></span></li>
+              <li class="mk" style="--x:94%;--y:74.7%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span><span class="sw" aria-hidden="true"><i style="--z:#8A8A8F"></i><i style="--z:#1A6ED8"></i><i style="--z:#1F8FA6"></i><i style="--z:#1F9D55"></i></span>Stages, cooling toward the&nbsp;offer.</span></span></li>
+            </ol>
+          </div>
+          <figcaption class="an"><span class="tag g">After · Nov 10</span><span><b>Every color means one&nbsp;thing</b></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 DECISIONS -->
+  <section id="decisions" class="ch" data-part="The work">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">04 · Decisions</p><h2 class="h">Sign-in codes over magic links. Career sites over&nbsp;scraping.</h2></div>
+      <ol class="dec w" data-focal>
+        <li class="dc">
+          <div class="tx"><h3>A 6-digit sign-in code</h3><p class="d">Mail scanners open links and spend&nbsp;them.</p></div>
+          <figure role="img" aria-label="Drawn: a sign-in email holding a six-box code instead of a link.">
+            <span class="tag" aria-hidden="true">Drawn</span>
+            <div class="sk" aria-hidden="true"><div class="sk-mail"><i class="s"></i><i class="m"></i><div class="sk-code"><span></span><span></span><span></span><span></span><span></span><span></span></div><i class="s"></i></div></div>
+          </figure>
+          <p class="d io">Instead of magic links</p>
+        </li>
+        <li class="dc">
+          <div class="tx"><h3>Read career sites; link out to the rest</h3><p class="d">LinkedIn and Indeed: no public jobs API; terms forbid&nbsp;scraping.</p></div>
+          <figure>
+            <span class="tag">Drawn</span>
+            <div class="sk sk-bar">
+              <div class="brk"><span>Read 257</span><span>Linked out 141</span></div>
+              <div class="seg" aria-hidden="true"><i style="flex:182;background:#1d1d1f"></i><i style="flex:38;background:#6e6e73"></i><i style="flex:37;background:#a1a1a6"></i><i class="out" style="flex:141"></i></div>
+              <div class="lg"><span style="--z:#1d1d1f">Greenhouse 182</span><span style="--z:#6e6e73">Ashby 38</span><span style="--z:#a1a1a6">Lever 37</span></div>
+            </div>
+          </figure>
+          <p class="d io">Instead of scraping them</p>
+        </li>
+        <li class="dc">
+          <div class="tx"><h3>An autoplaying product film</h3><p class="d">The scroll story was hard to follow.</p></div>
+          <figure class="padt">
+            <span class="tag g">Shipped</span>
+            <picture><source media="(max-width:734px)" srcset="cs/film-card-phone-1002.jpg" width="1002" height="366"><img src="cs/film-card-800.jpg" srcset="cs/film-card-800.jpg 800w, cs/film-card-1200.jpg 1200w, cs/film-card-1600.jpg 1600w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A frame of the landing page’s product film: three new roles for a product designer, each read from the company’s own careers site."></picture>
+          </figure>
+          <p class="d io">Instead of a scroll-driven story</p>
+        </li>
+        <li class="dc">
+          <div class="tx"><h3>Your own AI, or none</h3><p class="d">Your own Claude, ChatGPT or Gemini. It drafts; you&nbsp;send.</p></div>
+          <figure role="img" aria-label="Drawn: Offerboard’s three AI levels, On your own, With your AI, and Autopilot, opt-in.">
+            <span class="tag" aria-hidden="true">Drawn</span>
+            <ul class="sk sk-lv" aria-hidden="true">
+              <li><span class="bars"><i class="f"></i><i></i><i></i></span>On your own</li>
+              <li><span class="bars"><i class="f"></i><i class="f"></i><i></i></span>With your AI</li>
+              <li><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i></span>Autopilot, opt-in</li>
+            </ul>
+          </figure>
+          <p class="d io">Instead of one shared AI key</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 HOW IT WORKS: one tabbed viewer -->
+  <section id="how-it-works" class="ch" data-part="The work">
+    <div class="unit">
+      <div class="hd rv"><p class="ey">05 · How it works</p><h2 class="h">Web, iPhone and iPhone&nbsp;Duo, from setup to <span class="nb">follow-up.</span></h2></div>
+      <div class="tabs w" data-tabs>
+        <ul role="tablist" aria-label="How it works">
+          <li role="presentation"><button role="tab" id="t-where" aria-controls="p-where" aria-selected="true"><span class="no">1</span><span>Where<span class="xs-h"> it works</span></span></button></li>
+          <li role="presentation"><button role="tab" id="t-setup" aria-controls="p-setup" aria-selected="false" tabindex="-1"><span class="no">2</span><span>Set up</span></button></li>
+          <li role="presentation"><button role="tab" id="t-find" aria-controls="p-find" aria-selected="false" tabindex="-1"><span class="no">3</span><span>Find roles</span></button></li>
+          <li role="presentation"><button role="tab" id="t-follow" aria-controls="p-follow" aria-selected="false" tabindex="-1"><span class="no">4</span><span>Follow up</span></button></li>
+        </ul>
+        <div class="panels">
+          <!-- 1 -->
+          <div class="panel" id="p-where" aria-labelledby="t-where">
+                        <figure class="where plate" data-focal>
+              <figcaption class="l lead"><span class="pt">1 · Where it works</span>One sample role on web, iPhone and iPhone&nbsp;Duo.</figcaption>
+              <figure class="w-web">
+                <div class="win">
+                  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="shot2">
+                    <img src="assets/web/jobs-light.jpg" srcset="assets/web/jobs-light-sm.jpg 900w, assets/web/jobs-light.jpg 1800w" sizes="(min-width:861px) 620px, 76vw" width="1800" height="1125" loading="lazy" decoding="async" alt="Offerboard on the web: the Jobs board, with sample roles in Saved, Applied, Interviewing and Offer columns. The Quillstack role, Product Designer, Early Career, in Interviewing, is circled.">
+                    <i class="ring" style="left:51.3%;top:39.9%;width:21.7%;height:21.1%" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <figcaption class="wl an"><span><b>Web app</b></span><a class="link" href="https://offerboard.app">Open the web app</a></figcaption>
+              </figure>
+              <figure class="w-ip">
+                <div class="iphone"><img src="cs/tour-quill.jpg" srcset="cs/tour-quill-1000.jpg 460w, cs/tour-quill.jpg 1206w" sizes="(min-width:861px) 120px, 26vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Offerboard on iPhone: the same sample role, Product Designer, Early Career at Quillstack, at the Interviewing stage, with its next step, a portfolio review, on Thu, Dec 3."></div>
+                <figcaption class="wl an"><span><b>iPhone</b></span></figcaption>
+              </figure>
+              <figure class="w-duo">
+                <div class="duo-o"><img class="scr" src="cs/duo-open-role.jpg" srcset="cs/duo-open-role-1000.jpg 1000w, cs/duo-open-role.jpg 2000w" sizes="(min-width:861px) 340px, 72vw" width="2000" height="1407" loading="lazy" decoding="async" alt="Offerboard on iPhone Duo’s open screen: the same Quillstack role, wider, at Interviewing, with the portfolio review on Thu, Dec 3 and its tabs in a column at the right."><img class="bz" src="cs/duo-open-star-white.png" alt="" width="1400" height="1017" loading="lazy" decoding="async"></div>
+                <figcaption class="wl an"><span><b>iPhone Duo</b></span></figcaption>
+              </figure>
+            </figure>
+          </div>
+          <!-- 2 -->
+          <div class="panel" id="p-setup" aria-labelledby="t-setup">
+                        <figure class="plate" data-focal>
+              <figcaption class="l lead"><span class="pt">2 · Set up</span>Three of the setup steps, then a short, skippable&nbsp;guide.</figcaption><ol class="stp" aria-label="Three setup steps on iPhone">
+              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>Choose roles</b></p><div class="iphone"><img src="cs/tour-roles.jpg" srcset="cs/tour-roles-1000.jpg 460w, cs/tour-roles.jpg 1206w" sizes="(min-width:735px) 200px, 30vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Setup on iPhone: Which roles in Design? Product Design and UX / UI Design are picked, and 15 roles are open now."></div></li>
+              <li><p class="an"><i class="pin" aria-hidden="true">2</i><b>Pick companies</b></p><div class="iphone"><img src="cs/tour-companies.jpg" srcset="cs/tour-companies-1000.jpg 460w, cs/tour-companies.jpg 1206w" sizes="(min-width:735px) 200px, 30vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Setup on iPhone: Companies to watch. Nine companies suggested for Design are checked, and the app says it checks their career sites for roles that fit."></div></li>
+              <li><p class="an"><i class="pin g" aria-hidden="true">3</i><b>Pick a board</b></p><div class="iphone"><img src="cs/tour-board.jpg" srcset="cs/tour-board-1000.jpg 460w, cs/tour-board.jpg 1206w" sizes="(min-width:735px) 200px, 30vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Setup on iPhone: Pick your board. “Right now I’m Applying” suggests the Applying board, with a weekly goal, response rate and pipeline."></div></li>
+            </ol></figure>
+          </div>
+          <!-- 3 -->
+          <div class="panel half" id="p-find" aria-labelledby="t-find">
+                        <figure class="pf plate" data-focal aria-describedby="pins-discover">
+              <figcaption class="l lead"><span class="pt">3 · Find roles</span>Find new roles at companies you&nbsp;watch.</figcaption>
+              <div class="ax"><div class="iphone"><img src="cs/tour-discover.jpg" srcset="cs/tour-discover-1000.jpg 460w, cs/tour-discover.jpg 1206w" sizes="(min-width:735px) 240px, 48vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Discover on iPhone, numbered 1 to 3 beside it: 7 roles, 2 new, “updated just now”; the new Quillstack and Notewick roles carry a dot, each role shows its age, and a card, Search Beyond Your Companies, says your own AI can search the wider web for roles."></div>
+              <ol id="pins-discover">
+                <li class="mk" style="--x:93%;--y:29.2%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>New roles stand out</span></span></li>
+                <li class="mk" style="--x:92%;--y:45%"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>How fresh each role is</span></span></li>
+                <li class="mk" style="--x:62%;--y:82%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>Your own AI searches&nbsp;wider</span></span></li>
+              </ol></div>
+            </figure>
+          </div>
+          <!-- 4 -->
+          <div class="panel half" id="p-follow" aria-labelledby="t-follow">
+                        <figure class="pf plate" data-focal aria-describedby="pins-network">
+              <figcaption class="l lead"><span class="pt">4 · Follow up</span>See who needs a <span class="nb">follow-up,</span> and&nbsp;when.</figcaption>
+              <div class="ax"><div class="iphone"><img src="cs/tour-people.jpg" srcset="cs/tour-people-1000.jpg 460w, cs/tour-people.jpg 1206w" sizes="(min-width:735px) 240px, 48vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Network on iPhone, numbered 1 to 3 beside it: Follow Up Today lists Priya Nair, due yesterday in red, and Sam Rivera, due today; Coming Up lists three people with their days; then Everyone Else."></div>
+              <ol id="pins-network">
+                <li class="mk" style="--x:93%;--y:28.3%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Due today, overdue in red</span></span></li>
+                <li class="mk" style="--x:46%;--y:47.3%"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>Coming up, by date</span></span></li>
+                <li class="mk" style="--x:51.5%;--y:80.1%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>Everyone else, quieter</span></span></li>
+              </ol></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 SYSTEM -->
+  <section id="system" class="ch" data-part="The work">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">06 · System</p><h2 class="h">One set of design rules feeds both the website and the iPhone&nbsp;app.</h2></div>
+      <figure class="w plate" data-focal aria-label="How the design tokens feed the website, the iPhone app and a shared catalog">
+        <div class="tree">
+          <div class="src">
+            <p class="h">194 <span>design tokens</span></p>
+            <p class="d">Named colors, sizes and&nbsp;spacing.</p>
+            <ul><li>13 type styles</li><li>13 spacing steps</li><li>7 radii</li><li>4 durations</li><li>9 accent presets</li><li>meaning colors</li><li>light and dark</li></ul>
+          </div>
+          <div class="con" aria-hidden="true"><svg viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 150 C50 150 50 50 100 50M0 150H100M0 150 C50 150 50 250 100 250" fill="none" stroke="#86868b" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+          <ul class="tg">
+            <li class="an"><span><b>Website</b><em>One style file</em></span></li>
+            <li class="an"><span><b>iPhone app</b><em>Its theme file takes the same values: corners&nbsp;22, inner&nbsp;12</em></span></li>
+            <li class="an"><span><b>Shared catalog</b><em>Companies, fields and templates both apps&nbsp;share</em></span></li>
+          </ul>
+        </div>
+      </figure>
+      <figure class="v">
+        <div class="win">
+          <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Offerboard Kit</span></div>
+          <img src="cs/kit-a-top-1400.jpg" srcset="cs/kit-a-top-1000.jpg 1000w, cs/kit-a-top-1400.jpg 1400w, cs/kit-a-top-2280.jpg 2280w" sizes="(min-width:1069px) 752px, 92vw" width="2280" height="864" loading="lazy" decoding="async" alt="The Offerboard Kit gallery page: every button in three sizes, icon buttons and a full-width Get Started button, all built from the shared design tokens.">
+        </div>
+      </figure>
+      <div class="n">
+        <h3 class="l">A 23-component kit with a gallery&nbsp;page</h3>
+        <dl class="nums two">
+          <div><dd>60</dd><dt>Pages checked</dt><dd class="note">3 widths, 2 themes each</dd></div>
+          <div><dd>360</dd><dt>Automated accessibility checks</dt><dd class="note">Some findings still open</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 SHIPPED -->
+  <section id="shipped" class="ch" data-part="The result">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">07 · Shipped</p><h2 class="h">Live on the web and the App Store, with updates&nbsp;since.</h2></div>
+      <div class="ship w">
+        <figure class="trio" data-focal role="group" aria-label="Offerboard on iPhone 18 and on iPhone Duo’s cover screen">
+          <div class="iphone"><img src="cs/ob-2-jobs.jpg" width="804" height="1747" loading="lazy" decoding="async" alt="Jobs on iPhone: ten open roles grouped under Saved and Applied, with a stage bar across the top."></div>
+          <div class="duo-f"><div class="duo-c"><img class="scr" src="cs/duo-closed-home.jpg" width="640" height="931" loading="lazy" decoding="async" alt="Offerboard on iPhone Duo’s cover screen: the sample board, with its tabs moved to the side beside the camera."><img class="bz" src="cs/duo-closed-star-white.png" alt="" width="700" height="975" loading="lazy" decoding="async"></div><p class="an"><span><b>Also adapts to iPhone&nbsp;Duo</b></span></p></div>
+        </figure>
+        <div class="tl">
+          <h3 class="l" id="miles-h">1.0 on Nov&nbsp;12; 1.0.2 by Nov&nbsp;16.</h3>
+          <ol class="miles" aria-labelledby="miles-h">
+            <li><time>Before</time><b>2 months on Job Search HQ</b></li>
+            <li><time datetime="2026-11-04">Nov 4</time><b>Offerboard begins</b></li>
+            <li class="tp"><time datetime="2026-11-05">Nov 5</time><b>New rules, same day</b></li>
+            <li><time datetime="2026-11-09">Nov 9</time><b>First iPhone build</b></li>
+            <li class="tp"><time datetime="2026-11-10">Nov 10</time><b>Colors get one meaning each</b></li>
+            <li><time datetime="2026-11-12">Nov 12</time><b>1.0 on the App Store</b><em>Free, with no ads and no tracking.</em></li>
+            <li><time datetime="2026-11-16">Nov 16</time><b>Update 1.0.2</b></li>
+          </ol>
+          <dl class="nums row">
+            <div><dd>398</dd><dt>Employers in the directory</dt></div>
+            <div><dd>19</dd><dt>Fields of work</dt></div>
+            <div><dd>117</dd><dt>Role presets</dt></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 LEARNED + END -->
+  <section id="learned" class="ch" data-part="The result">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">08 · Learned</p><h2 class="h">Being the first user made it fast, and narrow. Daily users now widen&nbsp;it.</h2></div>
+      <div class="jd w" data-focal>
+        <div class="jc"><p class="l"><i aria-hidden="true"></i>Left out<span>Pre-launch</span></p><ul>
+          <li><b>AI auto-send, auto-apply:</b> drafts only, no send&nbsp;function.</li>
+          <li><b>Amazon, 49 Workday companies:</b> link&#8209;only, though reading worked. Amazon’s terms bar&nbsp;bots.</li>
+          <li><b>Gmail integration:</b> restricted scopes need Google’s security&nbsp;assessment.</li>
+        </ul></div>
+        <div class="jc v"><p class="l"><i aria-hidden="true"></i>Changed course<span>Nov&nbsp;11–16</span></p><ul>
+          <li><b>Pick Your Board:</b> cut in 1.0.1, missed in use, back in&nbsp;1.0.2.</li>
+          <li><b>“No tutorials”</b> became a skippable guide: new users felt&nbsp;lost.</li>
+        </ul></div>
+        <div class="jc g"><p class="l"><i aria-hidden="true"></i>After launch<span>Daily users, since Nov&nbsp;12</span></p><ul>
+          <li><b>Alerts</b> needed Background App Refresh, rare for seldom-opened apps. Next update:&nbsp;push.</li>
+          <li><b>Closed postings</b> disappear; saved jobs say “No longer&nbsp;listed.”</li>
+          <li><b>Undo</b> on Delete draft, the last delete without&nbsp;it.</li>
+        </ul></div>
+      </div>
+      <p class="an plate nxt"><span><b>Always on</b><em>Testing and conversations with real users never stop. Each update follows their needs and what newer AI models can&nbsp;do.</em></span></p>
+    </div>
+    <div class="end" id="end">
+      <a class="nextcs" href="https://matiasindacochea.com/work/halo/case-study.html">
+        <span class="ey">Next case study</span>
+        <b class="h">Halo</b>
+        <span class="d" style="display:block;margin-top:4px">AI-written status updates, in your voice.</span>
+        <span class="link">View case study</span>
+      </a>
+      <div class="contact">
+        <p class="l">Matias Indacochea · UI/UX &amp; product designer</p>
+        <p class="d">Parsons, Master’s in UI/UX design, 2027 · <span class="nb">Syracuse, Industrial design</span></p>
+        <p class="l" style="margin-top:16px">Available for full-time starting May 2027</p>
+        <p class="acts">
+          <a class="link" href="mailto:matiasindacochea@outlook.com">matiasindacochea@outlook.com</a>
+          <a class="link" href="https://matiasindacochea.com/assets/docs/Matias-Indacochea-Resume.pdf">Resume</a>
+          <a class="link" href="https://www.linkedin.com/in/matias-indacochea-104a54250">LinkedIn</a>
+        </p>
+      </div>
+      <p class="fine" data-nocount>People and listings in the screenshots are sample data.</p>
+    </div>
+  </section>
+  </div>
+</div>
+</main>
+
+<dialog class="demo" id="demo" aria-labelledby="demo-t">
+  <button class="dm-x" type="button" aria-label="Close the demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="dm-in">
+    <div class="iphone dm-ph"><video playsinline preload="none" poster="cs/ob-demo-poster.jpg" width="1080" height="2348" aria-describedby="demo-d"><source src="cs/ob-demo.mp4" type="video/mp4"></video></div>
+    <div class="dm-side">
+      <p class="ey">Demo · 0:31</p>
+      <h2 class="h" id="demo-t">Offerboard in 30&nbsp;seconds.</h2>
+      <p class="dm-cap" aria-hidden="true"></p>
+      <ol class="dm-ch" aria-label="Chapters" id="demo-d"><li><button type="button" data-t="0.00"><span class="no">1</span><span class="lb">One calm board, any field.</span><i><b></b></i></button></li><li><button type="button" data-t="4.13"><span class="no">2</span><span class="lb">Today: your one next step.</span><i><b></b></i></button></li><li><button type="button" data-t="7.70"><span class="no">3</span><span class="lb">Every role. Swipe it forward.</span><i><b></b></i></button></li><li><button type="button" data-t="16.77"><span class="no">4</span><span class="lb">Roles come to you, live.</span><i><b></b></i></button></li><li><button type="button" data-t="21.33"><span class="no">5</span><span class="lb">Drafts ready. You press send.</span><i><b></b></i></button></li><li><button type="button" data-t="27.77"><span class="no">6</span><span class="lb">Offerboard. On the App Store.</span><i><b></b></i></button></li></ol>
+      <button class="play dm-pp" type="button"><svg class="ic-pl" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 9.2v9.6l7.6-4.8z" fill="currentColor"/></svg><svg class="ic-pa" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 9.4h2.4v9.2h-2.4zM15 9.4h2.4v9.2H15z" fill="currentColor"/></svg><span class="lb">Pause</span></button>
+    </div>
+  </div>
+</dialog>
+
+
+<script>
+(function(){
+  var q=location.search, capture=/capture/.test(q);
+  if(capture){
+    var fm=q.match(/from=(\d+)/); if(fm)document.body.style.marginTop='-'+fm[1]+'px';
+    document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});
+    addEventListener('load',function(){document.documentElement.setAttribute('data-capture-height',document.documentElement.scrollHeight)});
+  }
+
+
+  /* demo video: the hero iPhone loops it muted while on screen (never with reduced motion or in ?capture);
+     "Watch the demo" (or #demo) opens it large, with chapter progress you can click to jump */
+  (function(){
+    var dlg=document.getElementById('demo'); if(!dlg)return;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mini=document.querySelector('.hero-v video'), tg=document.querySelector('.dm-tg'), miniOn=!still&&!capture;
+    if(mini&&!capture){
+      mini.preload=still?'none':'auto';
+      var seen=false;
+      function sync(){ if(miniOn&&seen&&!dlg.open){var p=mini.play();if(p)p.catch(function(){})}else mini.pause();
+        if(tg){tg.classList.toggle('paused',!miniOn);tg.setAttribute('aria-label',miniOn?'Pause the demo':'Play the demo')} }
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;sync()}).observe(mini); else {seen=true}
+      if(tg)tg.addEventListener('click',function(){miniOn=!miniOn;sync()});
+      sync();
+    } else if(tg) tg.hidden=true;
+    var v=dlg.querySelector('video'), btns=[].slice.call(dlg.querySelectorAll('.dm-ch button')),
+        ts=btns.map(function(b){return +b.dataset.t}), bars=btns.map(function(b){return b.querySelector('b')}),
+        cap=dlg.querySelector('.dm-cap'), pp=dlg.querySelector('.dm-pp'), ppl=pp.querySelector('.lb'), cur=-1, raf=0, opener=null;
+    function paint(){
+      var t=v.currentTime||0, d=v.duration||ts[ts.length-1]+3, i=0;
+      while(i<ts.length-1&&t>=ts[i+1])i++;
+      if(i!==cur){cur=i;btns.forEach(function(b,j){b.setAttribute('aria-current',j===i)});cap.textContent=btns[i].querySelector('.lb').textContent}
+      bars.forEach(function(b,j){var a=ts[j],z=j<ts.length-1?ts[j+1]:d;b.style.transform='scaleX('+Math.max(0,Math.min(1,(t-a)/(z-a)))+')'});
+    }
+    function loop(){paint();raf=v.paused?0:requestAnimationFrame(loop)}
+    function label(){ppl.textContent=v.ended?'Replay':v.paused?'Play':'Pause';pp.classList.toggle('on',!v.paused&&!v.ended)}
+    v.addEventListener('play',function(){label();if(!raf)raf=requestAnimationFrame(loop)});
+    ['pause','ended','seeked','loadedmetadata'].forEach(function(e){v.addEventListener(e,function(){label();paint()})});
+    pp.addEventListener('click',function(){if(v.paused||v.ended){var p=v.play();if(p)p.catch(function(){})}else v.pause()});
+    btns.forEach(function(b,j){b.addEventListener('click',function(){v.currentTime=ts[j]+.01;var p=v.play();if(p)p.catch(function(){});paint()})});
+    function open(e){
+      opener=e&&e.currentTarget||null; if(mini)mini.pause();
+      dlg.showModal(); v.preload='auto'; try{v.currentTime=0}catch(_){}
+      var p=v.play(); if(p)p.catch(function(){label()}); paint();
+    }
+    document.querySelectorAll('[data-demo]').forEach(function(b){b.addEventListener('click',open)});
+    dlg.querySelector('.dm-x').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('dm-in'))dlg.close()});
+    dlg.addEventListener('close',function(){v.pause();if(opener)opener.focus();if(mini&&!capture){var p=miniOn&&mini.play();if(p)p.catch(function(){})}if(location.hash==='#demo')history.replaceState(null,'',location.pathname+location.search)});
+    paint();
+    if(location.hash==='#demo'&&!capture)open();
+    addEventListener('hashchange',function(){if(location.hash==='#demo'&&!dlg.open&&!capture)open()});
+  })();
+
+  /* How it works: tabs (arrow keys, Home, End); without JavaScript or in ?capture every flow is listed */
+  if(!capture) document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[role=tab]')), panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
+    box.classList.add('tabbed');
+    panels.forEach(function(p){p.setAttribute('role','tabpanel');p.tabIndex=0});
+    function sel(i,focus){
+      tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on});
+      if(focus)tabs[i].focus();
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){sel(i)});
+      t.addEventListener('keydown',function(e){
+        var n=tabs.length,k=e.key,j=k==='ArrowRight'?(i+1)%n:k==='ArrowLeft'?(i+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;
+        if(j>-1){e.preventDefault();sel(j,true)}
+      });
+    });
+    /* hold the viewer at its tallest flow so switching never moves the page */
+    function fit(){var h=0;box.style.setProperty('--ph','0px');panels.forEach(function(p){var was=p.hidden;p.hidden=false;h=Math.max(h,p.offsetHeight);p.hidden=was});box.style.setProperty('--ph',h+'px')}
+    sel(0); fit(); addEventListener('resize',fit); addEventListener('load',fit);
+  });
+
+  /* the rail (from 1069) and the bar under the nav (below): the chapter at the reading line (45% down the window),
+     how far into it you are, and how far through the story. */
+  var toc=document.querySelector('.toc'), ind=toc.querySelector('.ind'), ols=[].slice.call(toc.querySelectorAll('ol')), grps=[].slice.call(toc.querySelectorAll('.grp'));
+  var bar=document.querySelector('.where-bar'), pp=bar.querySelector('.pp'), pc=bar.querySelector('.pc'), ring=bar.querySelector('.prog .f');
+  var items=[].map.call(toc.querySelectorAll('a'),function(a){return {a:a,s:document.getElementById(a.getAttribute('href').slice(1)),g:a.closest('.grp')}}).filter(function(it){return it.s});
+  var cur=-2;
+  function spy(){
+    /* every read first (section, rail, link and track positions), then every write, so a pass costs one layout */
+    var vh=innerHeight, line=vh*.45, n=items.length, i=-1, p=0, k;
+    var reach=line+Math.max(0,document.documentElement.scrollHeight-vh-scrollY);   /* the lowest point the reading line can still reach */
+    var tops=items.map(function(it){return it.s.getBoundingClientRect().top});
+    for(k=0;k<n;k++)if(tops[k]<=line)i=k;
+    if(i>-1){var end=Math.min(i<n-1?tops[i+1]:items[i].s.getBoundingClientRect().bottom,reach);p=end>tops[i]?Math.min(1,Math.max(0,(line-tops[i])/(end-tops[i]))):1}
+    var t=toc.getBoundingClientRect(), r=i>-1?items[i].a.getBoundingClientRect():null;
+    var ot=ols.map(function(ol){var o=ol.getBoundingClientRect();return {top:o.top-t.top,h:o.height}});
+    if(i!==cur){
+      var it=items[i]||null;
+      items.forEach(function(x){if(x===it)x.a.setAttribute('aria-current','true');else x.a.removeAttribute('aria-current')});
+      grps.forEach(function(g){g.classList.toggle('on',!!it&&it.g===g)});
+      var tp=!!it&&it.a.classList.contains('tp');
+      toc.classList.toggle('on',!!it); toc.classList.toggle('tp',tp);
+      bar.classList.toggle('vis',!!it); bar.classList.toggle('tp',tp);
+      if(it){var part=it.s.getAttribute('data-part'),name=it.a.lastChild.textContent;pp.textContent=part===name?'':part;pc.textContent=name}
+      cur=i;
+    }
+    if(t.height&&i>-1){
+      var y=r.top-t.top, at=y+r.height*p;   /* the reading position on the rail: down through the current chapter's label as you read it */
+      ind.style.setProperty('--y',(y+4)+'px'); ind.style.setProperty('--h',(r.height-8)+'px');
+      /* how far you've read: one continuous darker line down the spine to that position */
+      ols.forEach(function(ol,j){ol.style.setProperty('--f',Math.max(0,Math.min(ot[j].h,at-ot[j].top)).toFixed(1)+'px')});
+    }else if(t.height)ols.forEach(function(ol){ol.style.setProperty('--f','0px')});
+    if(ring)ring.style.strokeDashoffset=(100-100*(i>-1?(i+p)/n:0)).toFixed(2);
+    /* slide only once the first position is set, so the indicator never flies in from the top */
+    if(i>-1&&!toc.classList.contains('ready'))setTimeout(function(){toc.classList.add('ready')},60);
+  }
+  /* scroll events already come once per frame, and a pass reads before it writes, so it runs straight from them */
+  if(!capture){
+    toc.classList.add('live');
+    addEventListener('scroll',spy,{passive:true}); addEventListener('resize',spy); addEventListener('load',spy);
+    spy();
+  }
+
+  /* fade-up */
+  if(!document.documentElement.classList.contains('js'))return;
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var fo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){fo.observe(e)});
+})();
+</script>
+<script src="../../assets/js/return.js" defer></script>
+</body>
+</html>

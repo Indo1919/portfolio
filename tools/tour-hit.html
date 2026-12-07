@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tour click test (tools/check.py)</title>
+<style>html,body{margin:0}iframe{position:absolute;left:0;top:0;border:0;display:block}pre{position:absolute;left:0;top:0;margin:0;opacity:0}</style>
+</head>
+<body>
+<pre id="out"></pre>
+<script>
+  /* For tools/check.py's script test. Walks mi's tour on the homepage (index.html?capture&tour=1, so every stop holds
+     still) in a frame the size of each window below, and asks the page what a click at the centre (and 85% across) of
+     the card's Back and Next/Done buttons would land on. Anything else there (mi's launcher once caught Done at
+     1440x900) means a real click misses the button, which keyboard or scripted clicks never notice.
+     Result: <pre id="out"> holds JSON {"sizes": {"1440x900": stops walked, ...}, "misses": [...]}. */
+  const SIZES = (new URLSearchParams(location.search).get("sizes") || "1440x900,1440x813,1024x768,951x543,390x844").split(",");
+  const WAIT = 1500; // a stop's spot is checked again 700 and 1400 ms after it's shown (mi.js settle())
+  const out = document.getElementById("out"), res = { sizes: {}, misses: [] };
+  const name = el => !el ? "nothing" : el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.classList.length ? "." + [...el.classList].join(".") : "");
+  function walk(k) {
+    if (k >= SIZES.length) { out.textContent = JSON.stringify(res); return; }
+    const size = SIZES[k], [w, h] = size.split("x").map(Number);
+    const f = document.createElement("iframe");
+    f.width = w; f.height = h;
+    f.src = `../index.html?capture&tour=1&size=${size}`;
+    res.sizes[size] = 0;
+    const done = () => { f.remove(); walk(k + 1); };
+    const step = n => {
+      let d, card;
+      try { d = f.contentDocument; card = d && d.querySelector(".tour-card"); } catch (e) { return done(); }
+      if (!card || !d.documentElement.classList.contains("is-touring")) return done();
+      res.sizes[size] = n;
+      const next = card.querySelector(".tour-next");
+      [...card.querySelectorAll(".tour-back, .tour-next")].filter(b => !b.hidden && b.getClientRects().length).forEach(b => {
+        const r = b.getBoundingClientRect();
+        [0.5, 0.85].forEach(at => {
+          const hit = d.elementFromPoint(r.left + r.width * at, r.top + r.height / 2);
+          if (!hit || !(hit === b || b.contains(hit))) res.misses.push({ size, stop: n, title: (card.querySelector(".tour-title") || {}).textContent || "", button: b.textContent.trim(), at, hit: name(hit) });
+        });
+      });
+      if (!next || next.textContent.trim() === "Done" || n >= 12) return done();
+      next.click();
+      setTimeout(() => step(n + 1), WAIT);
+    };
+    f.addEventListener("load", () => setTimeout(() => step(1), WAIT + 300), { once: true });
+    document.body.appendChild(f);
+  }
+  walk(0);
+</script>
+</body>
+</html>

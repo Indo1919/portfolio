@@ -794,8 +794,9 @@ p, dd, li { text-wrap: pretty; }
 .scene .project-media { margin: 0; }
 .scene .media-arriba, .scene .media-aiios { display: flex; justify-content: center; padding: 0; }
 .scene .andes { transform: scale(.82); }
-/* Arriba's phone moves right on wide screens, so its callouts sit in the gap between the words and the product */
-@media (min-width: 1101px) { #arriba .media-arriba { width: 64%; margin-left: auto; } }
+/* Arriba's phone moves left on wide screens (its product column is on the left), so its callouts sit in the gap
+   between the product and the words */
+@media (min-width: 1101px) { #arriba .media-arriba { width: 64%; margin-right: auto; } }
 /* stacked (tablets): room for the callouts beside Arriba's phone and around Scowtt's windows; phones show none */
 @media (min-width: 701px) and (max-width: 1100px) {
   #arriba .media-arriba { justify-content: flex-end; padding-right: clamp(0px, 7vw, 80px); }
@@ -2063,6 +2064,101 @@ img.is-missing { visibility: hidden; }
 .is-capture .seg-lead mark { background-size: 100% 76% !important; }
 .is-capture[data-capture-from] .nav { display: none; }
 .is-capture *, .is-capture *::before, .is-capture *::after { animation-play-state: paused !important; }
+
+/* ==========================================================================
+   v4 additions (2026-11-23): one identity, Offerboard, explicit ownership,
+   access, the system behind "systems-minded". Breakpoints for these sit with them.
+   ========================================================================== */
+/* hero: the supporting skills, quieter than the headline */
+.hero-also { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin-top: 22px; }
+.hero-also li { padding: 6px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 500; letter-spacing: -.005em; color: var(--text-2); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+
+/* Offerboard composition: the web board with the iPhone in front, like Halo's */
+.media-offerboard { position: relative; aspect-ratio: 16 / 11.4; }
+.ob-window { position: absolute; left: 0; top: 4%; width: 86%; }
+.ob-window img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.ob-phone { position: absolute; right: 0; bottom: 0; width: 27%; z-index: 2; }
+.ob-phone .iphone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* Apple's badge, unmodified: no motion, no recolor; a quarter of its height clear on every side */
+.appstore-badge { display: inline-flex; flex: none; margin: 0 2px; border-radius: 10px; line-height: 0; }
+.appstore-badge img { display: block; height: 50px; width: auto; }
+.appstore-badge:focus-visible { outline: 2px solid var(--accent-ink, #fff); outline-offset: 3px; }
+
+/* Offerboard Options: the two looks and the two ways to sign in */
+.ph-editorial { background: #e9dcc4; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); }
+.ph-editorial i { background: rgba(92, 64, 36, .42); }
+.ph-editorial i:first-child { height: 10px; width: 80%; border-radius: 2px; }
+.ph-editorial::before { content: ""; position: absolute; left: 50%; bottom: 12px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle, #c6b8ff, #7b5cff); box-shadow: 0 0 12px 4px rgba(150, 120, 255, .7); }
+.ph-pro { background: #fff; }
+.ph-pro i { background: rgba(0,0,0,.12); }
+.ph-pro i:first-child { width: 62%; background: #111; }
+.ph-pro::before { content: ""; position: absolute; left: 8px; bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #6253d0; }
+.ph-link i:nth-child(2) { width: 80%; }
+.ph-link i:last-child { margin-top: 10px; height: 4px; width: 85%; background: #4c8dff; }
+.ph-code { grid-template-columns: repeat(3, 1fr); align-content: center; gap: 4px; }
+.ph-code i { height: 14px; border-radius: 4px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); }
+
+/* bigger chips when the chips are the answer (Offerboard People) */
+.pv-chips-lg { margin-top: 12px; }
+.pv-chips-lg li { font-size: 14px; padding: 7px 13px; color: var(--text); }
+.pv-chips-lg li:last-child { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Arriba People: designed for access, one row each */
+.pv-access { display: grid; gap: 6px; margin-top: 16px; }
+.pv-access li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 13px; border-radius: 12px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.pv-access b { font-size: 13px; font-weight: 650; color: var(--accent-ink); }
+.pv-access span { font-size: 14px; line-height: 1.4; color: var(--text); }
+.pv-access strong { font-weight: 700; }
+
+/* Scowtt: who owned what, with whom, and when */
+.scene-own { display: grid; gap: 8px; margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.scene-own div { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.scene-own dt { font-size: 12.5px; font-weight: 650; color: var(--accent-ink); }
+.scene-own dd { font-size: 14px; line-height: 1.45; color: var(--text); }
+
+/* About: where industrial design shows up */
+.about-hf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+.about-hf li { display: grid; align-content: start; gap: 6px; padding: 16px 16px 18px; border-radius: var(--r-m); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); }
+.about-hf b { font-size: 15px; font-weight: 650; letter-spacing: -.012em; color: var(--text); }
+.about-hf b::before { content: ""; display: block; width: 8px; height: 8px; margin-bottom: 10px; border-radius: 50%; background: var(--grad); }
+.about-hf span { font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.facts { grid-template-columns: repeat(2, auto); }
+
+/* The system behind it (light section) */
+.sys { margin-top: clamp(64px, 8vw, 100px); }
+.sys-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.sys-card { display: grid; align-content: start; gap: 18px; padding: 24px 22px 22px; border-radius: var(--r-l); background: var(--l-card); box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .05); }
+.sys-n { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--l-text-2); }
+.sys-n span { font-size: clamp(40px, 4vw, 52px); line-height: 1; font-weight: 700; letter-spacing: -.045em; color: var(--l-text); }
+.sys-swatch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.sys-swatch li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--l-text); }
+.sys-swatch i { flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--c); }
+.sys-radii { display: flex; align-items: flex-end; gap: 6px; }
+.sys-radii li { width: 30px; height: 30px; border-radius: min(var(--r), 15px); background: #f0f0f3; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.14); }
+.sys-kit { display: flex; flex-wrap: wrap; gap: 6px; }
+.sys-kit li { padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--l-text); background: #f2f2f5; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.sys-kit .is-more { color: #fff; background: #1d1d1f; box-shadow: none; }
+.sys-grid-checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sys-grid-checks li { display: flex; align-items: baseline; justify-content: center; gap: 2px; padding: 10px 4px; border-radius: 10px; font-size: 11px; color: var(--l-text-2); background: #f2f2f5; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.sys-grid-checks b { font-size: 15px; font-weight: 650; color: var(--l-text); }
+.sys-grid-checks .is-dark { background: #1d1d1f; color: #a1a1a6; box-shadow: none; }
+.sys-grid-checks .is-dark b { color: #f5f5f7; }
+.sys-cap { font-size: 14.5px; line-height: 1.5; color: var(--l-text-2); }
+.sys-also { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--l-text-2); max-width: 760px; }
+
+.muse-msg.ai .p-offerboard { color: #3CCF7A; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .sys-grid { grid-template-columns: 1fr 1fr; }
+  .sys-grid .sys-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .about-hf, .sys-grid { grid-template-columns: 1fr; }
+  .sys-grid .sys-card:last-child { grid-column: auto; }
+  .ob-phone { width: 30%; }
+  .appstore-badge img { height: 46px; }
+}
 
 /* ==========================================================================
    Responsive

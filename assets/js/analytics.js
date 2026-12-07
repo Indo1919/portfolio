@@ -2,26 +2,25 @@
    Loaded by index.html, brand/, 404.html, and (through return.js) every case study.
 
    Accuracy:
-     - skips iframes, so the homepage's live phones and preview sheet don't count as visits
+     - skips iframes, so the homepage's live prototypes (Try it) don't count as visits
      - skips local previews (localhost, 127.0.0.1, files), including tools/check.py's browser test
      - skips your own devices: open https://matiasindacochea.com/?no-analytics once per browser
        (?analytics turns it back on). ?ga-debug sends events to Admin > DebugView instead of reports.
 
    Events (see CLAUDE.md for the GA setup that goes with them):
      resume_download     link_location            key event
-     contact_click       method, link_location    key event (email, email_copy, phone, linkedin)
-     case_study_open     project, link_location   opened a case study
-     project_jump        project, link_location   jumped to a project's summary on the homepage
-     project_preview     project                  hovered a project in "Four projects", once each
-     live_preview_open   project                  "Try it live" / "Open full screen"
-     prototype_tap       project                  tapped a live phone to use it
-     film_play           project                  Halo launch film
-     section_view        section                  scrolled to a section or project panel, once each
+     contact_click       method, link_location    key event (email, phone, linkedin)
+     case_study_open     project, link_location   opened a case study (View case study, a link in mi's answers)
+     project_jump        project, link_location   jumped to a product on the homepage (ring, shelf card, progress marks;
+                                                  a link to a screen inside a product, like #ob-change, counts as that product)
+     app_store_click     project, link_location   an App Store link (Offerboard's badge)
+     prototype_tap       project, link_location   opened a working prototype: Try it (Arriba Perú, AI Native iOS), Halo's Live demo
+     film_play           project, link_location   Halo's 36-second explainer
+     section_view        section                  scrolled to a homepage section or product (work:<id>), once each
      portfolio_bar_click action, project          the bar at the bottom of a case study
-     process_explore     action, project, move    "How I work": action = project | step | move | replay | next | back |
-                                                  next_route | restart
-     process_complete    project                  walked a route to its last step
-     project_segment     project, section         opened a part of a project scene: problem | research | people | market | options | learned */
+     ai_chat_open                                 opened mi, the chat (mi.js sends "mi:open")
+     ai_chat_ask         method                   asked mi something: suggestion | typed ("mi:ask"; never the text)
+     site_tour           action, method, section  mi's tour: start | complete | exit; bubble | suggestion | typed; the stop's data-id */
 (() => {
   const ID = "G-CXQW1Q5LL0";
 
@@ -51,34 +50,37 @@
 
   const send = (name, params) => gtag("event", name, params);
 
-  /* ---- which project and where on the page */
+  /* ---- which project and where on the page. A product on the homepage is an <article class="proj" id="…"> whose
+     "View case study" link names its folder in work/. */
+  const PANEL = "article.proj[id], article.project[id]";
   const slugFrom = v => ((/(?:^|\/)work\/([^/?#]+)/.exec(v || "") || [])[1]);
-  const slugFromAnchor = id => {
-    const panel = id && document.getElementById(id);
-    const card = panel && panel.matches("article.project") && panel.querySelector("[data-href]");
-    return card ? slugFrom(card.getAttribute("data-href")) : undefined;
+  const slugFromAnchor = id => { // a product, or a screen inside one (the ring's Job Search HQ tile goes to #ob-change)
+    const el = id && document.getElementById(id), panel = el && el.closest(PANEL);
+    const link = panel && panel.querySelector("[data-href], a[href*='work/']");
+    return link ? slugFrom(link.getAttribute("data-href") || link.getAttribute("href")) : undefined;
   };
   const projectOf = el => {
     for (let n = el; n && n.getAttribute; n = n.parentElement) {
-      for (const k of ["data-path", "data-live", "data-film", "data-href", "href"]) {
+      for (const k of ["data-path", "data-src", "data-href", "href"]) {
         const v = n.getAttribute(k);
         const s = slugFrom(v) || (k === "href" && v && v[0] === "#" ? slugFromAnchor(v.slice(1)) : undefined);
         if (s) return s;
       }
+      if (n.matches && n.matches(PANEL)) return slugFromAnchor(n.id) || caseStudy;
     }
     return caseStudy;
   };
   const areaOf = el => {
-    if (el.closest(".nav-pill")) return "nav";
-    if (el.closest(".footer")) return "footer";
-    const panel = el.closest("article.project[id]");
+    if (el.closest(".nav-pill") || (!caseStudy && el.closest("nav.nav"))) return "nav";
+    if (!caseStudy && el.closest("nav.prog")) return "progress";
+    if (el.closest(".footer") || (!caseStudy && el.closest("footer.foot"))) return "footer";
+    const panel = el.closest(PANEL);
     if (panel) return `work:${panel.id}`;
-    const section = el.closest("section[id]");
+    const section = el.closest(caseStudy ? "section[id]" : "section[id], header[id]");
     return section ? section.id : caseStudy ? "case_study" : "page";
   };
 
   /* ---- clicks (one delegated listener; composedPath reaches into the case-study bar's shadow DOM) */
-  const CARD_SKIP = "a, button, input, select, textarea, label, iframe, .device-live:not(.is-static), [data-no-card]";
   document.addEventListener("click", e => {
     const path = e.composedPath ? e.composedPath() : [e.target];
     const target = path.find(n => n instanceof Element) || e.target;
@@ -96,65 +98,30 @@
     }
 
     const el = target.closest("a, button");
-    if (!el) {
-      const card = target.closest(".project-card[data-href]");
-      if (card && !target.closest(CARD_SKIP) && !String(window.getSelection())) {
-        send("case_study_open", { project: slugFrom(card.dataset.href), link_location: "card" });
-      }
-      return;
-    }
+    if (!el) return;
     const href = el.getAttribute("href") || "";
     const where = areaOf(el);
 
-    // Matias's AI (the chat in the corner): count opens and questions, never what anyone types
-    if (el.closest("[data-muse]")) {
-      if (el.classList.contains("muse-launch")) return el.getAttribute("aria-expanded") === "true" ? send("ai_chat_open", {}) : undefined;
-      if (el.classList.contains("muse-chip")) return el.hasAttribute("data-tour") ? undefined : send("ai_chat_ask", { method: "suggestion" }); // the tour reports itself
-      if (el.classList.contains("muse-send")) return send("ai_chat_ask", { method: "typed" });
-      if (!href || href[0] === "#") return;
-    }
+    // mi (the chat in the corner) reports its own opens and questions ("mi:open", "mi:ask" below); its links fall through
+    if (el.closest("[data-muse]") && (!href || href[0] === "#")) return;
 
-    // "How I work" (About): which project, step or move people explore. Links inside it fall through.
-    const hiw = el.closest("[data-hiw]");
-    if (hiw && !href) {
-      const panelOf = tab => tab && document.getElementById(tab.getAttribute("aria-controls"));
-      const active = panelOf(hiw.querySelector('[role="tab"][aria-selected="true"]'));
-      const project = active ? active.dataset.project : undefined;
-      if (el.getAttribute("role") === "tab") { const p = panelOf(el); return send("process_explore", { action: "project", project: p ? p.dataset.project : undefined }); }
-      if (el.classList.contains("hiw-step")) return send("process_explore", { action: "step", project, move: el.dataset.move });
-      if (el.classList.contains("hiw-node")) return send("process_explore", { action: "move", project, move: el.dataset.move });
-      if (el.classList.contains("hiw-play")) return send("process_explore", { action: "replay", project });
-      const walkAction = ["hiw-next", "hiw-back", "hiw-nextroute", "hiw-restart"].find(c => el.classList.contains(c));
-      if (walkAction) return send("process_explore", { action: walkAction.slice(4).replace("nextroute", "next_route"), project });
-      return;
-    }
-
-    if (el.classList.contains("seg-tab")) return send("project_segment", { project: projectOf(el), section: (el.id.split("-seg-")[1] || "") });
     if (/Resume\.pdf/i.test(href)) return send("resume_download", { link_location: where });
     if (href.startsWith("mailto:")) return send("contact_click", { method: "email", link_location: where });
-    if (el.hasAttribute("data-copy")) return send("contact_click", { method: "email_copy", link_location: where });
     if (href.startsWith("tel:")) return send("contact_click", { method: "phone", link_location: where });
     if (/linkedin\.com/i.test(href)) return send("contact_click", { method: "linkedin", link_location: where });
-    if (el.hasAttribute("data-live")) return send("live_preview_open", { project: projectOf(el), link_location: where });
-    if (el.classList.contains("device-activate")) return send("prototype_tap", { project: projectOf(el), link_location: where });
+    if (/^https:\/\/apps\.apple\.com\//i.test(href)) return send("app_store_click", { project: projectOf(el), link_location: where });
     if (el.hasAttribute("data-film")) return send("film_play", { project: projectOf(el), link_location: where });
+    if (el.hasAttribute("data-prototype") || (el.classList.contains("tap") && el.hasAttribute("data-src"))) {
+      return send("prototype_tap", { project: projectOf(el), link_location: where });
+    }
     if (!caseStudy && slugFrom(href)) return send("case_study_open", { project: slugFrom(href), link_location: where });
     if (href[0] === "#" && slugFromAnchor(href.slice(1))) return send("project_jump", { project: slugFromAnchor(href.slice(1)), link_location: where });
   }, true);
 
-  /* ---- homepage: hovering a project in the list, and how far people scroll */
+  /* ---- homepage: how far people scroll */
   const onReady = fn => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn();
   onReady(() => {
-    if (caseStudy) return;
-    const previewed = new Set();
-    document.querySelectorAll(".stage-item").forEach(item => item.addEventListener("pointerenter", e => {
-      const project = projectOf(item);
-      if (e.pointerType !== "mouse" || !project || previewed.has(project)) return;
-      previewed.add(project);
-      send("project_preview", { project });
-    }));
-
-    if (!("IntersectionObserver" in window)) return;
+    if (caseStudy || !("IntersectionObserver" in window)) return;
     const seen = new Set();
     // a section counts once its top reaches the middle of the screen (works for sections taller than the screen)
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -162,11 +129,13 @@
       if (!entry.isIntersecting || seen.has(id)) return;
       seen.add(id);
       io.unobserve(entry.target);
-      send("section_view", { section: entry.target.matches("article.project") ? `work:${id}` : id });
+      send("section_view", { section: entry.target.matches(PANEL) ? `work:${id}` : id });
     }), { rootMargin: "0px 0px -50% 0px" });
-    document.querySelectorAll("main section[id], article.project[id], #how-i-work").forEach(s => io.observe(s));
+    document.querySelectorAll(`main section[id], ${PANEL}`).forEach(s => io.observe(s));
   });
-  document.addEventListener("hiw:complete", e => send("process_complete", { project: e.detail && e.detail.project }));
+  // mi: opening the chat and asking (suggestion | typed), never what anyone types
+  document.addEventListener("mi:open", () => send("ai_chat_open", {}));
+  document.addEventListener("mi:ask", e => send("ai_chat_ask", { method: (e.detail && e.detail.method) || "typed" }));
   // mi's tour: how it started (bubble | suggestion | typed), and whether people finished it or where they left
   document.addEventListener("tour:start", e => send("site_tour", { action: "start", method: e.detail && e.detail.method }));
   document.addEventListener("tour:end", e => {

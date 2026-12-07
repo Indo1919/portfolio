@@ -107,7 +107,7 @@ def point_legacy_links_home(html, hosts):
     for host in hosts:
         def fix(m):
             attrs = re.sub(r'\s(target="_blank"|rel="[^"]*")', "", m.group(1) + m.group(2))
-            return f'<a{attrs} href="../../#projects">'
+            return f'<a{attrs} href="../../#work">'  # the homepage's Selected work
         html = re.sub(r'<a\b([^>]*?)\shref="https?://%s[^"]*"([^>]*)>' % re.escape(host), fix, html)
         html = html.replace(f">{host}<", ">More work by Matias<")
     return html
@@ -247,14 +247,16 @@ def check_project(p, state, index_html, offline=False):
         gone = [n for n in emb["needs"] if n not in html]
         if gone:
             issues.append(("embed", f"{emb['what']}: {emb['page']} no longer contains " + ", ".join(gone) +
-                           ". The homepage falls back to a still image. Update the hook in index.html / site.js (see CLAUDE.md)."))
+                           ". The homepage falls back to a still image. Update the hook in index.html / assets/js/home.js (see CLAUDE.md)."))
         if emb.get("homepage") and emb["homepage"] not in index_html:
             issues.append(("embed", f"{emb['what']}: index.html is missing {emb['homepage']}"))
     if f'id="{p["anchor"]}"' not in index_html:
-        issues.append(("homepage", f'no case-study panel with id="{p["anchor"]}" in index.html'))
+        issues.append(("homepage", f'no product screens with id="{p["anchor"]}" in index.html'))
     home = f"work/{slug}/{p.get('page', '')}"  # "page": the case study when the folder opens on the app (Halo)
-    if f'data-path="{home}"' not in index_html:
-        issues.append(("homepage", f"not in the at-a-glance list in index.html (data-path=\"{home}\")"))
+    if f'href="{home}"' not in index_html:
+        issues.append(("homepage", f"no \"View case study\" link in index.html (href=\"{home}\")"))
+    if f'<a class="pc" href="#{p["anchor"]}"' not in index_html:
+        issues.append(("homepage", f"no card on the Selected work shelf in index.html (href=\"#{p['anchor']}\")"))
     for shot in p.get("shots", []):
         if not (IMG / shot["out"]).exists():
             issues.append(("homepage", f"missing screenshot assets/img/{shot['out']}. Run python3 tools/screenshots.py {slug}"))
@@ -324,7 +326,7 @@ def main():
             commit = state.get(p["slug"], {}).get("commit", "")[:7]
             lines.append(f"✓ {p['name']}: in sync ({commit}), homepage reviewed")
     # projects on the homepage that aren't in the registry
-    for slug in sorted(set(re.findall(r'data-path="work/([^/"]+)/[^"]*"', index_html)) - {p["slug"] for p in reg["projects"]}):
+    for slug in sorted(set(re.findall(r'href="work/([^/"]+)/[^"]*"', index_html)) - {p["slug"] for p in reg["projects"]}):
         attention = True
         lines.append(f"✗ work/{slug}/ is on the homepage but not in assets/data/projects.json")
     report(lines)

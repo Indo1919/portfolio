@@ -10,15 +10,19 @@ Options:
   --branch main          repo branch (default: main)
   --include index.html   files to mirror (repeatable; default: index.html)
   --no-fetch             don't sync or screenshot yet (e.g. offline)
+  --registry-only        steps 1 and 2 only; index.html is left alone (the homepage since 2026-12-04)
 
 What it does:
-  1. adds the project to assets/data/projects.json (the list, sync, screenshots and case-study bar read it)
-  2. mirrors the repo into work/<slug>/ and takes its homepage screenshot
-  3. adds its preview image, its row in "Four projects. Pick one." and its case-study panel to index.html,
-     with TODO placeholders for every line of copy
+  1. adds the project to assets/data/projects.json (sync, screenshots, the case-study bar and tools/check.py read it)
+  2. mirrors the repo into work/<slug>/ and takes its screenshot
+  3. adds its blocks to index.html, with TODO placeholders for every line of copy. This step only knows the
+     homepage before 2026-12-04 (the markers <!-- stage-images:end -->, <!-- stage-list:end -->,
+     <!-- projects:end -->). The current homepage has none of them, so without --registry-only the script stops
+     before changing anything and says what to add by hand (CLAUDE.md, "Add a project").
 
-tools/check.py fails while any TODO is left (and on counts like "Four projects"), so the new project can't go
-live half-written. Write the copy from the project's own page, résumé or notes. Never invent facts.
+tools/check.py fails while any TODO is left, while a project in projects.json has no shelf card, product screens or
+case-study link on the homepage, and on counts like "Five products", so a new project can't go live half-written.
+Write the copy from the project's own page, résumé or notes. Never invent facts.
 """
 
 import argparse
@@ -56,6 +60,7 @@ def main():
     ap.add_argument("--branch", default="main")
     ap.add_argument("--include", action="append")
     ap.add_argument("--no-fetch", action="store_true")
+    ap.add_argument("--registry-only", action="store_true")
     a = ap.parse_args()
 
     slug, name, anchor = a.slug.strip().lower(), a.name.strip(), (a.anchor or a.slug).strip().lower()
@@ -69,6 +74,20 @@ def main():
     html = INDEX.read_text(encoding="utf-8")
     if f'id="{anchor}"' in html:
         sys.exit(f'index.html already has id="{anchor}". Pick another --anchor.')
+    markers = ("<!-- stage-images:end -->", "<!-- stage-list:end -->", "<!-- projects:end -->")
+    if not a.registry_only and not all(m in html for m in markers):
+        sys.exit(f"""Nothing was changed.
+
+index.html is the homepage built on 2026-12-04, which this script can't write into: each product there is a
+hand-built screen with its own device and layout. Run it again with --registry-only to add {name} to
+assets/data/projects.json, mirror the repo and take its screenshot, then add these to index.html by hand
+(CLAUDE.md, "Add a project"):
+  - a card on the Selected work shelf:    <li><a class="pc" href="#{anchor}"> … in #work's <ol class="shelf">
+  - its screens:                          <article class="proj" id="{anchor}"> … with "View case study" href="work/{slug}/"
+  - a progress mark:                      <a href="#{anchor}" aria-label="…"> in <nav class="prog">
+  - a row in How it works (#how)          and, if it should be a stop, a step in mi's tour (<template id="tour-steps">)
+  - counts like "Five products"           (tools/check.py lists them)
+Then python3 tools/check.py must pass before publishing.""")
 
     # 1. registry
     hero = f"{slug}-hero.jpg"
@@ -87,7 +106,15 @@ def main():
         if r.returncode == 0:
             subprocess.run([sys.executable, str(ROOT / "tools/screenshots.py"), slug])
 
-    # 3. homepage blocks
+    if a.registry_only:
+        print(f"""
+Next (index.html wasn't changed):
+  1. Add {name}'s shelf card, product screens (id="{anchor}", "View case study" → work/{slug}/), progress mark and
+     How it works row to index.html (CLAUDE.md, "Add a project"). Copy from the project's own page; never invent facts.
+  2. python3 tools/check.py   → lists what's still missing; must pass before publishing""")
+        return
+
+    # 3. homepage blocks (the homepage before 2026-12-04)
     n = len(reg["projects"])
     accent, ink, tint = a.accent.upper(), mix(a.accent, "#FFFFFF", .45), mix(a.accent, "#000000", .88)
     html = insert_before(html, "<!-- stage-images:end -->",

@@ -1,40 +1,55 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Matias Indacochea · UI/UX & Product Designer</title>
-<meta name="description" content="Matias Indacochea is a UI/UX and product designer who takes products from the first research conversation to a working prototype. Four case studies, each one a working product: Halo, Arriba Perú, AI Native iOS and Scowtt.">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matias Indacochea · UI/UX &amp; product designer</title>
+<meta name="description" content="UI/UX &amp; product designer, available for full-time starting May 2027. Shipped Offerboard on the App Store; designed Scowtt for scale before its $12M Series A.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://matiasindacochea.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matiasindacochea.com/">
-<meta property="og:title" content="Matias Indacochea · UI/UX & Product Designer">
-<meta property="og:description" content="UI/UX and product designer. Research-led, systems-minded, AI-fluent. Four case studies, each one a working product you can open and use.">
-<meta property="og:image" content="https://matiasindacochea.com/assets/img/og-image.png">
+<meta property="og:title" content="Matias Indacochea · UI/UX &amp; product designer">
+<meta property="og:description" content="Shipped Offerboard on the App Store. Designed Scowtt for scale before its $12M Series A. Available for full-time starting May 2027.">
+<meta property="og:image" content="https://matiasindacochea.com/assets/img/og-image.png?v=20261204">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matias Indacochea, UI/UX and product designer. Available for full-time starting May 2027.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matias Indacochea · UI/UX &amp; product designer">
+<meta name="twitter:description" content="Shipped Offerboard on the App Store. Designed Scowtt for scale before its $12M Series A. Available for full-time starting May 2027.">
 
-<link rel="icon" href="assets/logo/mi-icon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="icon" href="assets/logo/mi-icon-home.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-home-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon-home.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
-<link rel="preload" as="image" href="assets/img/halo-home.jpg" imagesrcset="assets/img/halo-home-640.jpg 640w, assets/img/halo-home-1200.jpg 1200w, assets/img/halo-home.jpg 2000w" imagesizes="(max-width: 1100px) 92vw, 780px" fetchpriority="high">
 <script>
-  /* Safety nets that don't depend on site.js: show the intro after 3s even if the script fails,
-     and hide any image that fails to load instead of showing a broken icon. */
-  document.documentElement.classList.remove("no-js");
-  setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 3000);
-  addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "IMG") t.classList.add("is-missing"); }, true);
+  /* Safety nets that don't depend on home.js: html.js turns on the fade-ups and the turning ring (never with reduced
+     motion or in ?capture; html.snap adds scroll-snap); is-ready after 3s shows every fade-up even if home.js never
+     starts; an image that fails to load is marked is-missing and hidden instead of showing a broken icon; if home.js
+     can't load, mi isn't kept waiting for the splash to scroll away (body.at-top, which home.js normally manages). */
+  (function () {
+    var d = document.documentElement;
+    if (location.search.indexOf("capture") < 0) {
+      d.classList.add("snap");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("js");
+    }
+    setTimeout(function () { d.classList.add("is-ready"); }, 3000);
+    addEventListener("error", function (e) {
+      var t = e.target;
+      if (t && t.tagName === "IMG") t.classList.add("is-missing");
+      else if (t && t.tagName === "SCRIPT" && /assets\/js\/home\.js/.test(t.src)) document.body.classList.remove("at-top");
+    }, true);
+  })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261019c">
-<script src="assets/js/analytics.js?v=20261019d" async></script>
+<link rel="stylesheet" href="assets/css/home.css?v=20261204b">
+<link rel="stylesheet" href="assets/css/mi.css?v=20261204b">
+<script src="assets/js/analytics.js?v=20261204b" async></script>
 
 <script type="application/ld+json">
 {
@@ -42,6 +57,7 @@
   "@type": "Person",
   "name": "Matias Indacochea",
   "jobTitle": "UI/UX & Product Designer",
+  "description": "UI/UX and product designer. Shipped Offerboard on the App Store and designed Scowtt for scale before its $12M Series A. Available for full-time starting May 2027.",
   "url": "https://matiasindacochea.com/",
   "email": "mailto:matiasindacochea@outlook.com",
   "telephone": "+1-425-785-2519",
@@ -54,986 +70,418 @@
 }
 </script>
 </head>
-<body>
-
-<!-- Icon sprite -->
+<body class="at-top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="mi-dot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CECBF7"/><stop offset=".4" stop-color="#AEA6F0"/><stop offset=".72" stop-color="#8F81E5"/><stop offset="1" stop-color="#705DC8"/></linearGradient>
-    <filter id="lg-lens" x="0" y="0" width="68" height="68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68'%3E%3Cdefs%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='68' height='68' fill='url(%23x)'/%3E%3Crect width='68' height='68' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3Ccircle cx='34' cy='34' r='21' fill='%23808080' filter='url(%23b)'/%3E%3C/svg%3E" x="0" y="0" width="68" height="68" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="-26" xChannelSelector="R" yChannelSelector="G"/></filter><radialGradient id="mc-ball" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#E4E0FC"/><stop offset=".45" stop-color="#AEA6F0"/><stop offset=".8" stop-color="#8F81E5"/><stop offset="1" stop-color="#6A57C4"/></radialGradient>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10.2-6.5a.5.5 0 0 0 0-.84L8.77 5.08A.5.5 0 0 0 8 5.5z" fill="currentColor"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z"/></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.15L4.6 16.3a1.5 1.5 0 0 1 2.3-1.94L9 16.5V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></symbol>
-    <symbol id="i-make" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20.5h6M10.6 8.4v4.7l4-2.35z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-challenge" viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.4h5.8L10.4 21l8.1-10.9h-5.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-decide" viewBox="0 0 24 24"><path d="M12 3v18M12 5.5h6.2l2.1 2.4-2.1 2.4H12M12 12.5H5.8l-2.1 2.4 2.1 2.4H12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.8" fill="currentColor"/></symbol>
-    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6zM4.4 7.8 12 12l7.6-4.2M12 12v8.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5c.6 4 2.6 6 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.5 5.9-2.5 6.5-6.5zM18.5 15c.25 1.6 1 2.35 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.15 2.25-.9 2.5-2.5z" fill="currentColor"/></symbol>
-    <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1c.5-.1.9-.1 1.4-.1 5 0 8.5 4.5 9.5 6-.5.8-1.6 2.2-3.1 3.5M6.6 7.6C4.6 8.9 3.2 10.8 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.9-.4 4.1-1M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.9-1.6 4-3.6M13.5 9.6C14.6 8.1 15.9 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="mi" viewBox="0 -31.04 112.5 95.04"><path d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="103" cy="-21.54" r="9.5" fill="url(#mi-dot)"/></symbol>
-  </defs>
+  <symbol id="mi" viewBox="0 -31.04 112.5 95.04"><path d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="103" cy="-21.54" r="9.5" fill="#8F81E5"/></symbol>
+  <symbol id="tapi" viewBox="0 0 24 24"><path class="ico" d="M6.5 3.5v15l4-3.6 2.7 5.6 2.6-1.2-2.7-5.6H18.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect class="ico" x="9" y="3" width="6" height="11" rx="3"/><path class="ico" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path class="ico" d="M4 20l1-4.5L15.5 5a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19z"/><path class="ico" d="m13.5 7 3.5 3.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect class="ico" x="3" y="6" width="13" height="12" rx="2.5"/><path class="ico" d="m16 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path class="ico" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="ico" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path class="ico" d="M3.5 4.5h11v8H9l-3.5 3v-3h-2z"/><path class="ico" d="M17 8.5h3.5v8h-2v3l-3.5-3H11v-1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><rect class="ico" x="6" y="2.5" width="12" height="19" rx="2.8"/><circle cx="9.3" cy="12" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="14.7" cy="12" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path class="ico" d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-swatch" viewBox="0 0 24 24"><circle class="ico" cx="8.5" cy="8.5" r="4.5"/><circle class="ico" cx="15.5" cy="8.5" r="4.5"/><circle class="ico" cx="12" cy="15" r="4.5"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect class="ico" x="3" y="5" width="18" height="14" rx="2.2"/><path class="ico" d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-deck" viewBox="0 0 24 24"><rect class="ico" x="3" y="4" width="18" height="12" rx="1.8"/><path class="ico" d="M12 16v4M8.5 20h7M7 12l3-3 2.5 2L16 7.5"/></symbol>
 </svg>
 
-<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <a class="home" href="#top" aria-label="Matias Indacochea, home"><svg viewBox="0 0 112.5 95.04" aria-hidden="true"><use href="#mi"/></svg></a>
+  <a class="l" href="#work">Work</a><a class="l" href="#how">Process</a><a class="l" href="#system">System</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
+  <a class="cta" href="assets/docs/Matias-Indacochea-Resume.pdf">Resume</a>
+  <div class="sheet" id="sheet"><a href="#work">Work</a><a href="#how">Process</a><a href="#system">System</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</nav>
 
-<!-- ============ Floating navigation ============ -->
-<header class="nav" id="nav" data-tone="dark">
-  <nav class="nav-pill" aria-label="Primary">
-    <a class="nav-mark" href="#top" aria-label="Matias Indacochea, back to top">
-      <svg viewBox="0 0 112.5 95.04" aria-hidden="true"><use href="#mi"/></svg>
-    </a>
-    <div class="nav-links" id="nav-links">
-      <span class="nav-indicator" aria-hidden="true"></span>
-      <a href="#projects" data-section="work">Work</a>
-      <a href="#process" data-section="process">Process</a>
-      <a href="#about" data-section="about">About</a>
-      <a href="#experience" data-section="experience">Experience</a>
-      <a href="#contact" data-section="contact">Contact</a>
-    </div>
-    <span class="nav-current" aria-hidden="true">Home</span>
-    <a class="nav-cta" href="assets/docs/Matias-Indacochea-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
-    <span class="nav-progress" aria-hidden="true"></span>
-  </nav>
-</header>
+<nav class="prog" aria-label="Products">
+  <a href="#offerboard" aria-label="01 Offerboard"><i></i></a><a href="#halo" aria-label="02 Halo"><i></i></a><a href="#arriba" aria-label="03 Arriba Perú"><i></i></a><a href="#aiios" aria-label="04 AI Native iOS"><i></i></a><a href="#scowtt" aria-label="05 Scowtt"><i></i></a>
+  <span class="pn" aria-hidden="true"></span>
+</nav>
 
-<main id="main">
-
-<!-- ============ Hero ============ -->
-<section class="hero" id="top" data-tone="dark">
-  <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="hero-spot" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <p class="chip hero-chip reveal"><span class="pulse" aria-hidden="true"></span>Open to full-time UI/UX and product roles</p>
-    <h1 class="hero-title"><span class="word">Matias</span> <span class="word">Indacochea</span></h1>
-    <p class="hero-beats" aria-label="Research-led, systems-minded, AI-fluent"><span class="beat b1">Research-led.</span> <span class="beat b2">Systems-minded.</span> <span class="beat b3">AI-fluent.</span></p>
-    <p class="hero-lead reveal">UI/UX and product designer. I take products from the first research conversation to a working prototype.</p>
-    <div class="hero-cta reveal">
-      <a class="btn btn-light magnetic" href="#projects">View the work <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
-      <a class="btn btn-glass magnetic" href="#contact">Get in touch</a>
-    </div>
-  </div>
-
-</section>
-
-<!-- ============ The work at a glance ============ -->
-<section class="showcase" id="projects" data-tone="dark" aria-labelledby="showcase-title">
-  <div class="wrap showcase-head reveal">
-    <div>
-      <p class="eyebrow">Selected work</p>
-      <h2 class="showcase-title" id="showcase-title">Four projects. <span class="muted">Each one a working product.</span></h2>
-    </div>
-    <p class="showcase-hint"><span class="hint-fine">Hover a project to preview it, click to open it.</span><span class="hint-touch">Tap a project to open it.</span></p>
-  </div>
-
-  <div class="stage" id="stage">
-    <div class="stage-tilt">
-      <div class="stage-grid">
-        <div class="window stage-window">
-          <div class="window-bar">
-            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="window-url"><span class="url-text">work/halo</span></span>
-          </div>
-          <a class="stage-screen" href="work/halo/case-study.html" aria-label="Open the Halo case study">
-            <img class="is-active" src="assets/img/halo-home.jpg" srcset="assets/img/halo-home-640.jpg 640w, assets/img/halo-home-1200.jpg 1200w, assets/img/halo-home.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="The Halo dashboard: what Halo is saying about you, today’s digest, schedule and work in progress" width="2000" height="1250" fetchpriority="high">
-            <img src="assets/img/arriba-hero.jpg" srcset="assets/img/arriba-hero-640.jpg 640w, assets/img/arriba-hero-1200.jpg 1200w, assets/img/arriba-hero.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="Arriba Perú product page with the live app in a phone" width="2000" height="1250" loading="lazy" decoding="async">
-            <img src="assets/img/aiios-hero.jpg" srcset="assets/img/aiios-hero-640.jpg 640w, assets/img/aiios-hero-1200.jpg 1200w, assets/img/aiios-hero.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="AI Native iOS page: AI, under your thumb." width="2000" height="1250" loading="lazy" decoding="async">
-            <img src="assets/img/scowtt-product.jpg" srcset="assets/img/scowtt-product-640.jpg 640w, assets/img/scowtt-product-1200.jpg 1200w, assets/img/scowtt-product.jpg 2000w" sizes="(max-width: 1100px) 92vw, 780px" alt="Scowtt: my original wireframe beside the rebuilt app console" width="2000" height="1248" loading="lazy" decoding="async">
-            <!-- stage-images:end -->
-          </a>
-          <div class="stage-overlay">
-            <p class="so-text"><span class="so-name">Halo</span><span class="so-kicker">AI product · Web app · 2026</span></p>
-            <div class="so-actions">
-              <a class="btn btn-light btn-sm so-open" href="work/halo/case-study.html">View case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <button class="btn btn-glass btn-sm so-live" type="button" data-live="work/halo/" data-live-title="Halo">Try it live</button>
-            </div>
-          </div>
-        </div>
-
-        <ol class="stage-list" aria-label="All four projects">
-          <li><a class="stage-item is-active" href="#halo" style="--c:#FF5A1F" data-path="work/halo/case-study.html" data-preview="work/halo/" data-preview-device="" data-kicker="AI product · Web app · 2026">
-            <span class="si-num">01</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/halo-home.jpg" srcset="assets/img/halo-home-640.jpg 640w, assets/img/halo-home-1200.jpg 1200w, assets/img/halo-home.jpg 2000w" sizes="96px" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
-            <span class="si-body"><span class="si-name">Halo</span><span class="si-kind">AI product · Web app</span><span class="si-line">Your work, represented.</span></span>
-            <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
-            <span class="si-bar" aria-hidden="true"></span>
-          </a></li>
-          <li><a class="stage-item" href="#arriba" style="--c:#E0483F" data-path="work/arriba-peru/" data-preview="work/arriba-peru/prototype.html" data-preview-device="phone" data-preview-embed="android-app" data-kicker="Mobile app · Co-designed · 2025–26">
-            <span class="si-num">02</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/arriba-hero.jpg" srcset="assets/img/arriba-hero-640.jpg 640w, assets/img/arriba-hero-1200.jpg 1200w, assets/img/arriba-hero.jpg 2000w" sizes="96px" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
-            <span class="si-body"><span class="si-name">Arriba Perú</span><span class="si-kind">Mobile app · Co-designed</span><span class="si-line">Safer work. Clearer rights.</span></span>
-            <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
-            <span class="si-bar" aria-hidden="true"></span>
-          </a></li>
-          <li><a class="stage-item" href="#aiios" style="--c:#4C8DFF" data-path="work/ai-native-ios/" data-preview="work/ai-native-ios/#prototype" data-preview-device="" data-kicker="Concept · iOS · 2025">
-            <span class="si-num">03</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/aiios-hero.jpg" srcset="assets/img/aiios-hero-640.jpg 640w, assets/img/aiios-hero-1200.jpg 1200w, assets/img/aiios-hero.jpg 2000w" sizes="96px" alt="" width="2000" height="1250" loading="lazy" decoding="async"></span>
-            <span class="si-body"><span class="si-name">AI Native iOS</span><span class="si-kind">iOS concept</span><span class="si-line">AI, under your thumb.</span></span>
-            <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
-            <span class="si-bar" aria-hidden="true"></span>
-          </a></li>
-          <li><a class="stage-item" href="#scowtt" style="--c:#8F86FF" data-path="work/scowtt/" data-preview="work/scowtt/#product" data-preview-device="" data-kicker="Brand &amp; product · AI startup · 2024–25">
-            <span class="si-num">04</span>
-            <span class="si-thumb" aria-hidden="true"><img src="assets/img/scowtt-product.jpg" srcset="assets/img/scowtt-product-640.jpg 640w, assets/img/scowtt-product-1200.jpg 1200w, assets/img/scowtt-product.jpg 2000w" sizes="96px" alt="" width="2000" height="1248" loading="lazy" decoding="async"></span>
-            <span class="si-body"><span class="si-name">Scowtt</span><span class="si-kind">Brand &amp; product · AI startup</span><span class="si-line">Finds the best leads, books the meeting.</span></span>
-            <svg class="si-go ic" aria-hidden="true"><use href="#i-arrow"/></svg>
-            <span class="si-bar" aria-hidden="true"></span>
-          </a></li>
-          <!-- stage-list:end -->
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Proof strip ============ -->
-<section class="proof" aria-label="Where I’ve designed and studied" data-tone="dark">
-  <div class="wrap proof-inner reveal">
-    <div class="proof-group">
-      <p class="proof-label">Designed for</p>
-      <ul class="proof-list"><li>Greenopia</li><li>DzynLit</li><li>Jetzy</li><li>Scowtt</li></ul>
-    </div>
-    <span class="proof-sep" aria-hidden="true"></span>
-    <div class="proof-group">
-      <p class="proof-label">Trained at</p>
-      <ul class="proof-list"><li>Parsons</li><li>Stanford</li><li>Syracuse</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Work ============ -->
-<section class="work" id="work" data-tone="dark">
-  <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">Case studies</p>
-      <h2 class="section-title">The thinking, in a minute.<br><span class="muted">The product, one click away.</span></h2>
-    </header>
-  </div>
-
-  <!-- 01 Halo -->
-  <article class="project scene" id="halo" style="--accent:#FF5A1F;--accent-ink:#FF7A45;--tint:#1a0d07">
-    <div class="project-card" data-href="work/halo/case-study.html">
-      <div class="project-glow" aria-hidden="true"></div>
-      <div class="scene-grid">
-        <div class="scene-visual">
-          <div class="project-media media-film" data-explainer>
-            <div class="window film-window">
-              <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-url"><span>Halo, in 36 seconds</span></span><button class="film-toggle" type="button" aria-label="Pause the video" data-no-card><svg class="ic ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg></button></div>
-              <div class="film-stage">
-                <video class="film-video" src="work/halo/film/halo-explainer-loop.mp4" poster="work/halo/film/halo-explainer-poster.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Halo explained in 36 seconds: it reads the work you already do, writes your update in your voice, sizes it for each reader, holds sensitive updates for your approval, answers colleagues for you and drafts the plan when a meeting ends."></video>
-                <div class="co-layer" aria-hidden="true">
-                  <div class="co" data-from="9.9" data-to="13" data-r=".495 .597 .66 .637" data-at=".82 .86"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>01</i>Private topics stay out</span></span></div>
-                  <div class="co" data-from="19.5" data-to="23.25" data-r=".07 .638 .318 .724" data-at=".25 .4"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>02</i>You decide what it shares</span></span></div>
-                  <div class="co" data-from="31.85" data-to="35.4" data-r=".505 .243 .718 .28" data-at=".25 .29"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>03</i>The ticket writes itself</span></span></div>
-                </div>
-              </div>
-            </div>
-            <div class="film-steps" role="group" aria-label="Jump to a step" data-no-card>
-              <button type="button" class="film-step" data-t="0"><span class="film-n">01</span><span class="film-l">Reads</span><i aria-hidden="true"></i></button>
-              <button type="button" class="film-step" data-t="5.8"><span class="film-n">02</span><span class="film-l">Writes</span><i aria-hidden="true"></i></button>
-              <button type="button" class="film-step" data-t="11.6"><span class="film-n">03</span><span class="film-l">Sizes</span><i aria-hidden="true"></i></button>
-              <button type="button" class="film-step" data-t="17.4"><span class="film-n">04</span><span class="film-l">Waits</span><i aria-hidden="true"></i></button>
-              <button type="button" class="film-step" data-t="23.8"><span class="film-n">05</span><span class="film-l">Answers</span><i aria-hidden="true"></i></button>
-              <button type="button" class="film-step" data-t="29.8"><span class="film-n">06</span><span class="film-l">Plans</span><i aria-hidden="true"></i></button>
-            </div>
-          </div>
-        </div>
-        <div class="scene-copy">
-          <div class="project-titles">
-            <p class="project-kicker"><span class="num">01</span>AI product · Web app · 2026</p>
-            <h3 class="project-title">Halo</h3>
-            <p class="project-tagline">Your work, represented.</p>
-            <p class="scene-meta"><span>Sole designer and product lead</span><span>A working web app with live AI</span></p>
-          </div>
-          <div class="scene-segs reveal">
-            <div class="seg-tabs" role="tablist" aria-label="Halo, step by step">
-              <button type="button" role="tab" class="seg-tab is-on" id="halo-seg-problem" aria-controls="halo-seg-problem-p" aria-selected="true">Problem</button>
-              <button type="button" role="tab" class="seg-tab" id="halo-seg-research" aria-controls="halo-seg-research-p" aria-selected="false" tabindex="-1">Research</button>
-              <button type="button" role="tab" class="seg-tab" id="halo-seg-people" aria-controls="halo-seg-people-p" aria-selected="false" tabindex="-1">People</button>
-              <button type="button" role="tab" class="seg-tab" id="halo-seg-market" aria-controls="halo-seg-market-p" aria-selected="false" tabindex="-1">Market</button>
-              <button type="button" role="tab" class="seg-tab" id="halo-seg-options" aria-controls="halo-seg-options-p" aria-selected="false" tabindex="-1">Options</button>
-              <button type="button" role="tab" class="seg-tab" id="halo-seg-learned" aria-controls="halo-seg-learned-p" aria-selected="false" tabindex="-1">Learned</button>
-            </div>
-            <div class="seg-panels" data-no-card>
-              <div class="seg-panel is-on" id="halo-seg-problem-p" role="tabpanel" aria-labelledby="halo-seg-problem">
-                <p class="seg-lead">Status updates <mark>eat hours every week</mark>, and the tools for them only work if people update them by hand.</p>
-                <p class="seg-note"><b>Why</b>At the startups I worked at, status work kept eating into the real work, mine included. I saw the gap, started asking colleagues, and Halo grew from there.</p>
-              </div>
-              <div class="seg-panel" id="halo-seg-research-p" role="tabpanel" aria-labelledby="halo-seg-research">
-                <div class="pv-stats">
-                  <p class="pv-stat"><b>3</b><span>roles interviewed: contributor, manager, freelancer</span></p>
-                  <p class="pv-stat"><b>45</b><span>minutes per interview</span></p>
-                  <p class="pv-stat"><b>10</b><span>hard objections tested</span></p>
-                </div>
-                <p class="pv-find"><b>What I found</b>People wanted to review an update before anyone else saw it.</p>
-              </div>
-              <div class="seg-panel" id="halo-seg-people-p" role="tabpanel" aria-labelledby="halo-seg-people">
-                <div class="pv-relay">
-                  <p class="pv-you"><span class="pv-av"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg></span><b>You</b><span>the person doing the work</span></p>
-                  <ul class="pv-readers">
-                    <li><b>Teammate</b><span>gets the technical detail</span></li>
-                    <li><b>Manager</b><span>gets the outcomes</span></li>
-                    <li><b>Executive</b><span>gets two sentences</span></li>
-                  </ul>
-                </div>
-                <p class="pv-cap">It speaks for you, never about you.</p>
-              </div>
-              <div class="seg-panel" id="halo-seg-market-p" role="tabpanel" aria-labelledby="halo-seg-market">
-                <ul class="pv-rows">
-                  <li><b>Ticket tools<small>Jira, Linear, Asana</small></b><span>Only as current as the last update someone typed.</span></li>
-                  <li><b>Note-takers<small>Fireflies, Otter</small></b><span>Capture the meeting, not the rest of the week.</span></li>
-                  <li class="is-this"><b>Halo</b><span>Drafts from meetings, code, design and tickets, in your voice.</span></li>
-                </ul>
-              </div>
-              <div class="seg-panel" id="halo-seg-options-p" role="tabpanel" aria-labelledby="halo-seg-options">
-                <div class="pv-modes">
-                  <p class="pv-mode"><b>Curated</b><span class="pv-big">12</span><span>to review. You approve everything.</span></p>
-                  <p class="pv-mode is-this"><b>Balanced <em>Default</em></b><span class="pv-big">4</span><span>to review. Routine shares itself.</span></p>
-                  <p class="pv-mode"><b>Ambient</b><span class="pv-big">0</span><span>to review. Halo shares, you correct.</span></p>
-                </div>
-                <p class="pv-cap">I didn’t pick one answer. I built a dial people can turn.</p>
-              </div>
-              <div class="seg-panel" id="halo-seg-learned-p" role="tabpanel" aria-labelledby="halo-seg-learned">
-                <p class="seg-lead">Trust works best as a control people can turn, not a promise.</p>
-                <p class="seg-note"><b>Where I struggled</b>Automation versus control. Testers wanted to see updates first, so I added an approval digest.</p>
-                <p class="seg-note"><b>What I’d do differently</b>Test both versions in random order, so novelty can’t skew the results.</p>
-              </div>
-            </div>
-          </div>
-          <div class="project-cta">
-            <a class="btn btn-light magnetic" href="work/halo/case-study.html">View case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <button class="btn btn-glass magnetic" type="button" data-live="work/halo/" data-live-title="Halo">Try it live</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 02 Arriba Perú -->
-  <article class="project scene" id="arriba" style="--accent:#C2302B;--accent-ink:#FF8A7A;--tint:#1c0908">
-    <div class="project-card" data-href="work/arriba-peru/">
-      <div class="project-glow" aria-hidden="true"></div>
-      <div class="scene-grid">
-        <div class="scene-visual">
-          <div class="project-media media-arriba">
-            <div class="andes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div class="device-live" data-live-embed>
-              <div class="device-frame android">
-                <span class="android-btn ab-power" aria-hidden="true"></span><span class="android-btn ab-volume" aria-hidden="true"></span>
-                <div class="device-screen">
-                  <iframe title="Arriba Perú, live prototype" data-src="work/arriba-peru/prototype.html?start=home" data-embed="android-app" tabindex="-1" loading="lazy"></iframe>
-                  <img class="device-poster" src="assets/img/arriba-phone.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                  <button class="device-activate" type="button" aria-label="Use the live Arriba Perú app"><span class="da-chip"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg>Tap to use the app</span></button>
-                </div>
-              </div>
-              <button class="device-release chip" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Done, back to scrolling</button>
-              <p class="device-note"><span class="live-dot"></span>Live prototype. Tap the screen to use it.</p>
-            </div>
-          </div>
-          <div class="co-layer" aria-hidden="true">
-            <div class="co" data-target=".device-poster" data-hd="assets/img/arriba-phone-hd.jpg" data-r=".085 .225 .462 .261" data-at="-.56 .24"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>01</i>Flags unpaid wages</span></span></div>
-            <div class="co" data-target=".device-poster" data-hd="assets/img/arriba-phone-hd.jpg" data-r=".03 .748 .352 .825" data-at="-.56 .79"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>02</i>Rights, read out loud</span></span></div>
-          </div>
-        </div>
-        <div class="scene-copy">
-          <div class="project-titles">
-            <p class="project-kicker"><span class="num">02</span>Mobile app · Co-designed · 2025–26</p>
-            <h3 class="project-title">Arriba Perú</h3>
-            <p class="project-tagline">Safer work. Clearer rights. In the phone they already have.</p>
-            <p class="scene-meta"><span>Sole designer and researcher</span><span>Co-designed with 15 domestic workers</span></p>
-          </div>
-          <div class="scene-segs reveal">
-            <div class="seg-tabs" role="tablist" aria-label="Arriba Perú, step by step">
-              <button type="button" role="tab" class="seg-tab is-on" id="arriba-seg-problem" aria-controls="arriba-seg-problem-p" aria-selected="true">Problem</button>
-              <button type="button" role="tab" class="seg-tab" id="arriba-seg-research" aria-controls="arriba-seg-research-p" aria-selected="false" tabindex="-1">Research</button>
-              <button type="button" role="tab" class="seg-tab" id="arriba-seg-people" aria-controls="arriba-seg-people-p" aria-selected="false" tabindex="-1">People</button>
-              <button type="button" role="tab" class="seg-tab" id="arriba-seg-market" aria-controls="arriba-seg-market-p" aria-selected="false" tabindex="-1">Market</button>
-              <button type="button" role="tab" class="seg-tab" id="arriba-seg-options" aria-controls="arriba-seg-options-p" aria-selected="false" tabindex="-1">Options</button>
-              <button type="button" role="tab" class="seg-tab" id="arriba-seg-learned" aria-controls="arriba-seg-learned-p" aria-selected="false" tabindex="-1">Learned</button>
-            </div>
-            <div class="seg-panels" data-no-card>
-              <div class="seg-panel is-on" id="arriba-seg-problem-p" role="tabpanel" aria-labelledby="arriba-seg-problem">
-                <p class="seg-lead">Peru’s domestic workers have rights by law, written in legal language for employers. <mark>The gap isn’t information. It’s access.</mark></p>
-                <p class="seg-note"><b>Why</b>Domestic workers hold Peruvian homes together, yet the tools built for work leave them out. I wanted to design with them, not for them.</p>
-              </div>
-              <div class="seg-panel" id="arriba-seg-research-p" role="tabpanel" aria-labelledby="arriba-seg-research">
-                <div class="pv-stats">
-                  <p class="pv-stat"><b>15</b><span>domestic workers in Lima</span></p>
-                  <p class="pv-stat"><b>6</b><span>weeks, all remote, over WhatsApp video</span></p>
-                </div>
-                <ul class="pv-chips"><li>Voice-note diaries</li><li>Anthropologist’s guidance</li><li>Sketches back by video</li></ul>
-                <p class="pv-find"><b>What I found</b>Safety isn’t built into the system. It’s built into relationships.</p>
-              </div>
-              <div class="seg-panel" id="arriba-seg-people-p" role="tabpanel" aria-labelledby="arriba-seg-people">
-                <div class="pv-stats">
-                  <p class="pv-stat"><b>420K–500K</b><span>domestic workers in Peru, most of them women</span></p>
-                </div>
-                <div class="pv-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <p class="pv-cap"><b>70–80%</b> own or regularly use a phone. So the app lives there.</p>
-              </div>
-              <div class="seg-panel" id="arriba-seg-market-p" role="tabpanel" aria-labelledby="arriba-seg-market">
-                <div class="pv-vs">
-                  <p class="pv-vs-h"><span>Gig apps assume</span><span>Arriba builds on</span></p>
-                  <p class="pv-vs-r"><s>Smartphone fluency</s><b>Voice first, every screen read aloud</b></p>
-                  <p class="pv-vs-r"><s>A bank account</s><b>Yape and cash, in one place</b></p>
-                  <p class="pv-vs-r"><s>A job feed first</s><b>The worker’s own profile first</b></p>
-                </div>
-              </div>
-              <div class="seg-panel" id="arriba-seg-options-p" role="tabpanel" aria-labelledby="arriba-seg-options">
-                <div class="pv-pairs">
-                  <div class="pv-pair">
-                    <p class="pv-opt"><span class="pv-ph ph-feed" aria-hidden="true"><i></i><i></i><i></i></span>Job feed first</p>
-                    <p class="pv-opt is-this"><span class="pv-ph ph-profile" aria-hidden="true"><i></i><i></i><i></i></span>Profile first</p>
-                  </div>
-                  <div class="pv-pair">
-                    <p class="pv-opt"><span class="pv-ph ph-type" aria-hidden="true"><i></i><i></i><i></i></span>Typed sign-up</p>
-                    <p class="pv-opt is-this"><span class="pv-ph ph-voice" aria-hidden="true"><i></i><i></i><i></i></span>Voice sign-up</p>
-                  </div>
-                </div>
-                <p class="pv-cap">Workers chose identity first. Text felt like a school test; voice felt like storytelling.</p>
-              </div>
-              <div class="seg-panel" id="arriba-seg-learned-p" role="tabpanel" aria-labelledby="arriba-seg-learned">
-                <p class="seg-lead">How I ran the research was a design decision in itself.</p>
-                <p class="seg-note"><b>Where I struggled</b>No budget to travel to Lima, so I ran six weeks of research remotely.</p>
-                <p class="seg-note"><b>What I’d do differently</b>Partner with an NGO from day one, and print an explainer for people without smartphones.</p>
-              </div>
-            </div>
-          </div>
-          <div class="project-cta">
-            <a class="btn btn-light magnetic" href="work/arriba-peru/">View case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <button class="btn btn-glass magnetic" type="button" data-live="work/arriba-peru/prototype.html" data-live-title="Arriba Perú" data-live-device="phone" data-embed="android-app">Open full screen</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 03 AI Native iOS -->
-  <article class="project scene" id="aiios" style="--accent:#2F7BFF;--accent-ink:#7FB0FF;--tint:#060b1a">
-    <div class="project-card" data-href="work/ai-native-ios/">
-      <div class="project-glow" aria-hidden="true"></div>
-      <div class="scene-grid">
-        <div class="scene-visual">
-          <div class="project-media media-aiios">
-            <div class="device-live crop-live aiios-live" data-live-embed data-crop="#heroMount .phone">
-              <div class="device-screen">
-                <iframe title="AI Native iOS, live prototype" data-src="work/ai-native-ios/" data-viewport="1440x900" data-embed="lock-scroll" tabindex="-1" loading="lazy"></iframe>
-                <img class="device-poster" src="assets/img/aiios-phone.jpg" alt="The AI Native iOS prototype: an ask bar in the dock above the keyboard, with suggested questions on the home screen" width="663" height="1404" loading="lazy" decoding="async">
-                <button class="device-activate" type="button" aria-label="Use the live AI Native iOS prototype"><span class="da-chip"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg>Tap to try the prototype</span></button>
-              </div>
-              <button class="device-release chip" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Done, back to scrolling</button>
-              <p class="device-note"><span class="live-dot"></span>Live prototype. Tap the screen to use it.</p>
-            </div>
-          </div>
-        </div>
-        <div class="scene-copy">
-          <div class="project-titles">
-            <p class="project-kicker"><span class="num">03</span>Concept · iOS · 2025</p>
-            <h3 class="project-title">AI Native iOS</h3>
-            <p class="project-tagline">AI, under your thumb.</p>
-            <p class="scene-meta"><span>Sole designer, both versions</span><span>A working prototype with nine flows</span></p>
-          </div>
-          <div class="scene-segs reveal">
-            <div class="seg-tabs" role="tablist" aria-label="AI Native iOS, step by step">
-              <button type="button" role="tab" class="seg-tab is-on" id="aiios-seg-problem" aria-controls="aiios-seg-problem-p" aria-selected="true">Problem</button>
-              <button type="button" role="tab" class="seg-tab" id="aiios-seg-research" aria-controls="aiios-seg-research-p" aria-selected="false" tabindex="-1">Research</button>
-              <button type="button" role="tab" class="seg-tab" id="aiios-seg-people" aria-controls="aiios-seg-people-p" aria-selected="false" tabindex="-1">People</button>
-              <button type="button" role="tab" class="seg-tab" id="aiios-seg-market" aria-controls="aiios-seg-market-p" aria-selected="false" tabindex="-1">Market</button>
-              <button type="button" role="tab" class="seg-tab" id="aiios-seg-options" aria-controls="aiios-seg-options-p" aria-selected="false" tabindex="-1">Options</button>
-              <button type="button" role="tab" class="seg-tab" id="aiios-seg-learned" aria-controls="aiios-seg-learned-p" aria-selected="false" tabindex="-1">Learned</button>
-            </div>
-            <div class="seg-panels" data-no-card>
-              <div class="seg-panel is-on" id="aiios-seg-problem-p" role="tabpanel" aria-labelledby="aiios-seg-problem">
-                <p class="seg-lead"><mark>AI on iPhone still lives apart</mark>, at the top of the screen, with its history in another app.</p>
-                <p class="seg-note"><b>Why</b>Every era of iOS made the phone more personal, yet AI still arrives as a separate app. I wanted to show what built in could feel like.</p>
-              </div>
-              <div class="seg-panel" id="aiios-seg-research-p" role="tabpanel" aria-labelledby="aiios-seg-research">
-                <p class="pv-h">Five sources on iOS 26, sorted into seven themes</p>
-                <div class="pv-sent">
-                  <p><span class="pv-sl">Praised</span><span class="t-up">Polish</span><span class="t-up">Ecosystem</span><span class="t-up">Customization</span></p>
-                  <p><span class="pv-sl">Split</span><span class="t-split">AI and Siri</span><span class="t-split">Stability</span></p>
-                  <p><span class="pv-sl">Criticized</span><span class="t-down">Updates</span><span class="t-down">Cost</span></p>
-                </div>
-                <p class="pv-find"><b>What I found</b>AI split people: excited by the features, frustrated by lag.</p>
-              </div>
-              <div class="seg-panel" id="aiios-seg-people-p" role="tabpanel" aria-labelledby="aiios-seg-people">
-                <div class="pv-reach">
-                  <span class="pv-phone ph-heat" aria-hidden="true"><i class="ph-ask"></i></span>
-                  <ul class="pv-legend"><li class="l-hard">Hard one-handed</li><li class="l-mid">A stretch</li><li class="l-easy">Easy to reach</li></ul>
-                </div>
-                <p class="pv-cap">Small, everyday questions. So ask where the thumb already rests.</p>
-              </div>
-              <div class="seg-panel" id="aiios-seg-market-p" role="tabpanel" aria-labelledby="aiios-seg-market">
-                <div class="pv-compare2">
-                  <p class="pv-c"><span class="pv-phone ph-top" aria-hidden="true"><i class="ph-ask"></i></span><b>iOS 27 today</b><span>Ask from the top. Past chats in a separate app.</span></p>
-                  <p class="pv-c is-this"><span class="pv-phone ph-heat" aria-hidden="true"><i class="ph-ask"></i></span><b>This concept</b><span>Ask from the dock. History one swipe up.</span></p>
-                </div>
-              </div>
-              <div class="seg-panel" id="aiios-seg-options-p" role="tabpanel" aria-labelledby="aiios-seg-options">
-                <div class="pv-matrix" role="table" aria-label="Four places the assistant could live, compared">
-                  <p role="row"><span role="columnheader"></span><span role="columnheader">Own app</span><span role="columnheader">Top</span><span role="columnheader">Floating</span><span role="columnheader" class="is-this">Dock</span></p>
-                  <p role="row"><span role="rowheader">Easy one-handed</span><i role="cell" class="h1" aria-label="Partial"></i><i role="cell" class="h0" aria-label="Weak"></i><i role="cell" class="h2" aria-label="Strong"></i><i role="cell" class="h2 is-this" aria-label="Strong"></i></p>
-                  <p role="row"><span role="rowheader">Home screen stays</span><i role="cell" class="h0" aria-label="Weak"></i><i role="cell" class="h2" aria-label="Strong"></i><i role="cell" class="h1" aria-label="Partial"></i><i role="cell" class="h2 is-this" aria-label="Strong"></i></p>
-                  <p role="row"><span role="rowheader">Always visible</span><i role="cell" class="h0" aria-label="Weak"></i><i role="cell" class="h0" aria-label="Weak"></i><i role="cell" class="h2" aria-label="Strong"></i><i role="cell" class="h2 is-this" aria-label="Strong"></i></p>
-                </div>
-                <p class="pv-key"><span class="k-h2">Strong</span><span class="k-h1">Partial</span><span class="k-h0">Weak</span></p>
-                <p class="pv-cap">The dock costs one slot, so only one app there can change.</p>
-              </div>
-              <div class="seg-panel" id="aiios-seg-learned-p" role="tabpanel" aria-labelledby="aiios-seg-learned">
-                <p class="seg-lead">When the platform answers half your question, the work is in the other half.</p>
-                <p class="seg-note"><b>Where I struggled</b>When iOS 27 shipped, I had to critique my own version 1 and rebuild it.</p>
-                <p class="seg-note"><b>What I’d do differently</b>A week-long diary study, to see if people rely on the moving slot.</p>
-              </div>
-            </div>
-          </div>
-          <div class="project-cta">
-            <a class="btn btn-light magnetic" href="work/ai-native-ios/">View case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <button class="btn btn-glass magnetic" type="button" data-live="work/ai-native-ios/#prototype" data-live-title="AI Native iOS">Try the prototype</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 04 Scowtt -->
-  <article class="project scene" id="scowtt" style="--accent:#9C8B7E;--accent-ink:#C9B9AC;--tint:#100e0d">
-    <div class="project-card" data-href="work/scowtt/">
-      <div class="project-glow" aria-hidden="true"></div>
-      <div class="scene-grid">
-        <div class="scene-visual">
-          <div class="project-media media-scowtt">
-            <div class="window scowtt-back parallax" data-speed="0.05">
-              <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-url"><span>The original website</span></span></div>
-              <img src="assets/img/scowtt-website.jpg" srcset="assets/img/scowtt-website-640.jpg 640w, assets/img/scowtt-website-1200.jpg 1200w, assets/img/scowtt-website.jpg 2000w" sizes="(max-width: 1100px) 92vw, 720px" alt="The original Scowtt homepage, rebuilt from my screens: AI SDR that drives outcomes" width="2000" height="1166" loading="lazy" decoding="async">
-            </div>
-            <div class="window scowtt-front parallax" data-speed="-0.04">
-              <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-url"><span>From wireframes to a working app</span></span></div>
-              <img src="assets/img/scowtt-product.jpg" srcset="assets/img/scowtt-product-640.jpg 640w, assets/img/scowtt-product-1200.jpg 1200w, assets/img/scowtt-product.jpg 2000w" sizes="(max-width: 1100px) 92vw, 720px" alt="My original Scowtt wireframe beside the rebuilt app console, split by a comparison slider" width="2000" height="1248" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <div class="co-layer" aria-hidden="true">
-            <div class="co" data-target=".scowtt-front img" data-hd="assets/img/scowtt-product.jpg" data-r=".713 .508 .888 .568" data-at=".72 -.3" data-z="2.3"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>01</i>The AI books the meeting</span></span></div>
-            <div class="co" data-target=".scowtt-front img" data-hd="assets/img/scowtt-product.jpg" data-r=".641 .238 .76 .318" data-at=".66 -.3" data-z="2.6"><span class="co-frame"></span><svg class="co-line"><path/></svg><span class="co-card"><span class="co-lens"></span><span class="co-cap"><i>02</i>Reps only see real leads</span></span></div>
-          </div>
-        </div>
-        <div class="scene-copy">
-          <div class="project-titles">
-            <p class="project-kicker"><span class="num">04</span>Brand &amp; product · AI startup · 2024–25</p>
-            <h3 class="project-title">Scowtt</h3>
-            <p class="project-tagline">AI that finds a company’s best leads and books the meeting.</p>
-            <p class="scene-meta"><span>Design intern to Head of Design</span><span>Through the $12M Series A</span></p>
-          </div>
-          <div class="scene-segs reveal">
-            <div class="seg-tabs" role="tablist" aria-label="Scowtt, step by step">
-              <button type="button" role="tab" class="seg-tab is-on" id="scowtt-seg-problem" aria-controls="scowtt-seg-problem-p" aria-selected="true">Problem</button>
-              <button type="button" role="tab" class="seg-tab" id="scowtt-seg-research" aria-controls="scowtt-seg-research-p" aria-selected="false" tabindex="-1">Research</button>
-              <button type="button" role="tab" class="seg-tab" id="scowtt-seg-people" aria-controls="scowtt-seg-people-p" aria-selected="false" tabindex="-1">People</button>
-              <button type="button" role="tab" class="seg-tab" id="scowtt-seg-market" aria-controls="scowtt-seg-market-p" aria-selected="false" tabindex="-1">Market</button>
-              <button type="button" role="tab" class="seg-tab" id="scowtt-seg-options" aria-controls="scowtt-seg-options-p" aria-selected="false" tabindex="-1">Options</button>
-              <button type="button" role="tab" class="seg-tab" id="scowtt-seg-learned" aria-controls="scowtt-seg-learned-p" aria-selected="false" tabindex="-1">Learned</button>
-            </div>
-            <div class="seg-panels" data-no-card>
-              <div class="seg-panel is-on" id="scowtt-seg-problem-p" role="tabpanel" aria-labelledby="scowtt-seg-problem">
-                <p class="seg-lead">The product works <mark>where nobody can see it</mark>, in a category so new its name explained nothing.</p>
-                <p class="seg-note"><b>Why</b>Companies were letting software talk to their future customers. The design had to earn that trust.</p>
-              </div>
-              <div class="seg-panel" id="scowtt-seg-research-p" role="tabpanel" aria-labelledby="scowtt-seg-research">
-                <p class="pv-h">What it was up against</p>
-                <ul class="pv-tiles">
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg><b>Invisible</b><span>It works inside a CRM and an inbox.</span></li>
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><b>New</b><span>“AI SDR” explained nothing yet.</span></li>
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Asks for trust</b><span>Software talks to future customers.</span></li>
-                  <li><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg><b>Kept moving</b><span>An early pitch that kept changing.</span></li>
-                </ul>
-              </div>
-              <div class="seg-panel" id="scowtt-seg-people-p" role="tabpanel" aria-labelledby="scowtt-seg-people">
-                <p class="pv-h">A busy sales leader, deciding in one scroll</p>
-                <ol class="pv-path">
-                  <li><b>What is it?</b><span>Five words: AI SDR that drives outcomes.</span></li>
-                  <li><b>How does it work?</b><span>Two rows: qualify, then follow up.</span></li>
-                  <li><b>Why trust it?</b><span>The mission comes before the product.</span></li>
-                  <li><b>What next?</b><span>One button: Get started.</span></li>
-                </ol>
-              </div>
-              <div class="seg-panel" id="scowtt-seg-market-p" role="tabpanel" aria-labelledby="scowtt-seg-market">
-                <p class="pv-h">“AI SDR” was a brand-new term</p>
-                <ol class="pv-flow4">
-                  <li><b>New lead</b><span>From a form, an ad or the CRM</span></li>
-                  <li class="is-this"><b>Qualification</b><span>Fakes removed, the rest scored</span></li>
-                  <li class="is-this"><b>Sales development</b><span>An AI agent follows up</span></li>
-                  <li><b>Result</b><span>A meeting, or a lead to nurture</span></li>
-                </ol>
-                <p class="pv-cap">So I explained it in the order it works.</p>
-              </div>
-              <div class="seg-panel" id="scowtt-seg-options-p" role="tabpanel" aria-labelledby="scowtt-seg-options">
-                <ul class="pv-logos">
-                  <li><img src="assets/img/scowtt-logo-1.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><span>The scout</span></li>
-                  <li><img src="assets/img/scowtt-logo-2.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><span>The faceted S</span></li>
-                  <li><img src="assets/img/scowtt-logo-3.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><span>Find and lead</span></li>
-                  <li><img src="assets/img/scowtt-logo-4.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><span>The folded S</span></li>
-                </ul>
-                <p class="pv-cap">My four logo directions, from sketches. A design team made the final logo later.</p>
-              </div>
-              <div class="seg-panel" id="scowtt-seg-learned-p" role="tabpanel" aria-labelledby="scowtt-seg-learned">
-                <p class="seg-lead">When the pitch keeps changing, anchor the story on how the product works.</p>
-                <p class="seg-note"><b>Where I struggled</b>The story kept changing while I designed it.</p>
-                <p class="seg-note"><b>What I’d do differently</b>Check every contrast pairing, design with real words sooner, and show why each lead ranks.</p>
-              </div>
-            </div>
-          </div>
-          <div class="project-cta">
-            <a class="btn btn-light magnetic" href="work/scowtt/">View case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <button class="btn btn-glass magnetic" type="button" data-live="work/scowtt/#product" data-live-title="Scowtt">Try the product</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
-  <!-- projects:end -->
-
-  <figure class="testimonial reveal" aria-label="Recommendation from Samantha Ly">
-    <blockquote>
-      <p class="t-quote">“He is the type of designer who elevates both the quality of the work and the people around him.”</p>
-    </blockquote>
-    <figcaption>
-      <span class="t-avatar" aria-hidden="true">SL</span>
-      <span class="t-who"><b>Samantha Ly</b><span>Product Strategist · worked with me on the same team</span></span>
-      <a class="link t-link" href="https://www.linkedin.com/in/matias-indacochea-104a54250/details/recommendations/" target="_blank" rel="noopener">Full recommendation on LinkedIn <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </figcaption>
-  </figure>
-</section>
-
-<!-- ============ Process: how I work ============ -->
-<section class="process light" id="process" data-tone="light">
-  <div class="wrap">
-    <!-- How I work: six moves on a ring, and the real route each project took around it.
-         All copy lives here (routes, steps, moves); site.js ("how-i-work") draws, animates and explains it.
-         Every step must come from that project's case study or repo, the resume or the archive notes. -->
-    <div class="hiw" id="how-i-work" data-hiw>
-      <header class="hiw-head reveal">
-        <p class="eyebrow">How I work</p>
-        <h2 class="section-title">Not a straight line.</h2>
-        <p class="section-lead">Six moves, in whatever order the problem needs. I lead every one, and AI follows: Claude first, ChatGPT second, always the latest models.</p>
-      </header>
-
-      <div class="hiw-card reveal">
-        <div class="hiw-bar">
-          <div class="hiw-tabs" role="tablist" aria-label="Pick a route">
-          <button type="button" role="tab" id="hiw-tab-me" aria-controls="hiw-route-me" aria-selected="true">My approach</button>
-          <button type="button" role="tab" id="hiw-tab-aiios" aria-controls="hiw-route-aiios" aria-selected="false" tabindex="-1">AI Native iOS</button>
-          <button type="button" role="tab" id="hiw-tab-arriba" aria-controls="hiw-route-arriba" aria-selected="false" tabindex="-1">Arriba Perú</button>
-          <button type="button" role="tab" id="hiw-tab-halo" aria-controls="hiw-route-halo" aria-selected="false" tabindex="-1">Halo</button>
-          <button type="button" role="tab" id="hiw-tab-scowtt" aria-controls="hiw-route-scowtt" aria-selected="false" tabindex="-1">Scowtt</button>
-          </div>
-          <div class="hiw-controls">
-            <button type="button" class="btn btn-glass btn-sm hiw-play"><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg><span>Replay</span></button>
-          </div>
-        </div>
-        <p class="hiw-headline" aria-hidden="true">My attack: find the real question, build it for real, try to break it, ship the whole package.</p>
-
-        <div class="hiw-body">
-          <div class="hiw-stage">
-            <div class="hiw-map">
-              <svg class="hiw-lines" aria-hidden="true" focusable="false"></svg>
-              <div class="hiw-center" aria-hidden="true"></div>
-              <button class="hiw-node" type="button" data-move="listen" aria-expanded="false" aria-controls="hiw-detail"><span class="hiw-orb"><svg class="hiw-ic" aria-hidden="true"><use href="#i-listen"/></svg></span><span class="hiw-name">Listen</span><span class="hiw-tag" aria-hidden="true"></span></button>
-              <button class="hiw-node" type="button" data-move="frame" aria-expanded="false" aria-controls="hiw-detail"><span class="hiw-orb"><svg class="hiw-ic" aria-hidden="true"><use href="#i-frame"/></svg></span><span class="hiw-name">Frame</span><span class="hiw-tag" aria-hidden="true"></span></button>
-              <button class="hiw-node" type="button" data-move="build" aria-expanded="false" aria-controls="hiw-detail"><span class="hiw-orb"><svg class="hiw-ic" aria-hidden="true"><use href="#i-make"/></svg></span><span class="hiw-name">Build</span><span class="hiw-tag" aria-hidden="true"></span></button>
-              <button class="hiw-node" type="button" data-move="test" aria-expanded="false" aria-controls="hiw-detail"><span class="hiw-orb"><svg class="hiw-ic" aria-hidden="true"><use href="#i-challenge"/></svg></span><span class="hiw-name">Stress-test</span><span class="hiw-tag" aria-hidden="true"></span></button>
-              <button class="hiw-node" type="button" data-move="decide" aria-expanded="false" aria-controls="hiw-detail"><span class="hiw-orb"><svg class="hiw-ic" aria-hidden="true"><use href="#i-decide"/></svg></span><span class="hiw-name">Decide</span><span class="hiw-tag" aria-hidden="true"></span></button>
-              <button class="hiw-node" type="button" data-move="ship" aria-expanded="false" aria-controls="hiw-detail"><span class="hiw-orb"><svg class="hiw-ic" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="hiw-name">Ship</span><span class="hiw-tag" aria-hidden="true"></span></button>
-            </div>
-            <div class="hiw-legend" aria-hidden="true">
-              <span class="hiw-key"><i class="hiw-key-line"></i>Me, leading</span>
-              <span class="hiw-key"><i class="hiw-key-line is-ai"></i>AI, following</span>
-              <span class="hiw-key"><i class="hiw-key-line is-back"></i>Loop back</span>
-            </div>
-          </div>
-          <div class="hiw-detail" id="hiw-detail"></div>
-        </div>
-
-        <div class="hiw-routes">
-        <section class="hiw-route" id="hiw-route-me" role="tabpanel" aria-labelledby="hiw-tab-me" data-project="approach" data-kind="approach" data-name="my approach" data-lead="I lead every move: who to ask, what’s true and what ships." data-follow="Claude first, ChatGPT second, always the latest models. I use AI to see more, never to skip a step.">
-          <h4 class="hiw-route-title">My attack: find the real question, build it for real, try to break it, ship the whole package.</h4>
-          <ol class="hiw-steps">
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">Go where people are</span><span class="hiw-step-text">Start with people, on the tools they already trust.</span><span class="hiw-step-why">Why: Methods that fit people get honest answers: no typing, no scheduled calls, no literacy barrier.</span><span class="hiw-step-ai">AI: Claude sorts everything I collect into patterns for me to check.</span><span class="hiw-step-out">Output: WhatsApp video · Voice-note diaries · Interview guides</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Find the real question</span><span class="hiw-step-text">Sort every note by theme until the pattern becomes one question.</span><span class="hiw-step-why">Why: For iOS, polish was praised everywhere and AI split people. The gap wasn’t visual.</span><span class="hiw-step-ai">AI: Claude and ChatGPT draft other ways to word the question.</span><span class="hiw-step-me">Me: I pick the one that’s true to the evidence.</span><span class="hiw-step-out">Output: One “how might we” question</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Build it for real</span><span class="hiw-step-text">Make a working version early, in code, so people react to the real thing.</span><span class="hiw-step-ai">AI: AI-assisted code, mostly with Claude, turns my designs into working builds.</span><span class="hiw-step-me">Me: I own every layout, interaction and state.</span><span class="hiw-step-out">Output: Working prototype · Live link</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Attack my own work</span><span class="hiw-step-text">Hard objections, real reactions, and an honest critique of my own first version.</span><span class="hiw-step-ai">AI: Claude critiques my early concepts, one more point of view before people see them.</span><span class="hiw-step-me">Me: Real people’s reactions decide what survives.</span><span class="hiw-step-out">Output: Ten objections · Keep-or-fix critique · Contrast checks</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Go back on evidence</span><span class="hiw-step-turn">Went back</span><span class="hiw-step-text">When evidence breaks an assumption, I go back to the question, not just the pixels.</span><span class="hiw-step-why">Why: Every project here went back at least once.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Decide with receipts</span><span class="hiw-step-text">Make the call, and trace it to a research note or a critique.</span><span class="hiw-step-why">Why: So a team can follow the reasoning, and challenge it.</span><span class="hiw-step-out">Output: Decision log</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="ship"><span class="hiw-step-label">Ship the whole package</span><span class="hiw-step-text">Hand over working code, tokens, guidelines and a written handover, ready for engineers.</span><span class="hiw-step-ai">AI: Scripts I build with Claude render charts, documents and film frames.</span><span class="hiw-step-me">Me: I set the system they follow, and check every file.</span><span class="hiw-step-out" data-eng>Output: Working code · Design tokens · Guidelines · Handover doc</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">Stay curious</span><span class="hiw-step-text">Then it starts again. I move to the newest, best models the day they ship, and rebuild when the platform changes.</span><span class="hiw-step-why">Why: When iOS 27 shipped, I rebuilt my iOS concept around it.</span><span class="hiw-step-ai">AI: Always the latest and best models: Claude first, ChatGPT second.</span></button></li>
-          </ol>
-          <p class="hiw-route-foot"><span class="hiw-sum"></span><a class="link" href="#work">See it in the case studies <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </section>
-        <section class="hiw-route" id="hiw-route-aiios" role="tabpanel" aria-labelledby="hiw-tab-aiios" data-project="ai-native-ios" data-lead="Every layout, interaction and component is my design, in both versions." data-follow="ChatGPT summarized the research, AI critiqued my early concepts, and AI-assisted code rebuilt it for iOS 27.">
-          <h4 class="hiw-route-title">Apple shipped iOS 27, so I went back to version 1.</h4>
-          <ol class="hiw-steps">
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">Five sources</span><span class="hiw-step-text">Gathered what people said about iOS 26: reviews, Reddit, social, in person and my own testing.</span><span class="hiw-step-ai">AI: ChatGPT summarized how iOS had changed and where the market was heading.</span><span class="hiw-step-out">Output: Research table</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Found the gap</span><span class="hiw-step-text">Polish was praised everywhere; AI split people. The gap wasn’t visual: AI lived in separate apps.</span><span class="hiw-step-out">Output: How might AI feel like part of the home screen?</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Version 1</span><span class="hiw-step-text">Moodboards, sketches, then a Figma prototype: ChatGPT in the search bar, eight suggested apps in the dock.</span><span class="hiw-step-ai">AI: AI helped me generate and critique early concepts.</span><span class="hiw-step-me">Me: Every layout, interaction and component designed by me in Figma.</span><span class="hiw-step-out">Output: Figma prototype · Four-step flow</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">iOS 27 shipped</span><span class="hiw-step-text">Apple put Siri AI at the top of the screen. That answered half my question.</span><span class="hiw-step-why">Why: It left the other half open: where should it sit, and what should it be allowed to do for you?</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Critiqued version 1</span><span class="hiw-step-turn">Went back</span><span class="hiw-step-text">Marked up my own version 1: keep the low bar and in-place answers; fix the moving dock, the dead-end answers and the hidden data flow.</span><span class="hiw-step-out">Output: Two keeps · Three fixes</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Where should it live?</span><span class="hiw-step-text">Compared four homes for the assistant: its own app, the top of the screen, a floating button, the dock.</span><span class="hiw-step-out">Output: Comparison matrix · Reach map</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Five decisions</span><span class="hiw-step-text">Answers land in place, it shows before it acts, you see where it thinks, one dock slot moves, history is one swipe up.</span><span class="hiw-step-why">Why: Each traces to the research or a fix, like Fix #2: version 1 let all eight dock apps change.</span><span class="hiw-step-out">Output: Decision log</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Version 2, working</span><span class="hiw-step-text">Rebuilt it as a working iOS 27 prototype: nine flows, settings and a film.</span><span class="hiw-step-ai">AI: I rebuilt the prototype in HTML with AI-assisted code.</span><span class="hiw-step-me">Me: Every layout, interaction and component is my design.</span><span class="hiw-step-out">Output: Working prototype · Nine flows · Film</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">What I’d test next</span><span class="hiw-step-text">A week-long diary study: does the moving slot help, does anyone read the chip, is a preview too slow for close friends?</span><span class="hiw-step-out">Output: Test plan</span></button></li>
-          </ol>
-          <p class="hiw-route-foot"><span class="hiw-sum"></span><a class="link" href="work/ai-native-ios/">Read the AI Native iOS case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </section>
-        <section class="hiw-route" id="hiw-route-arriba" role="tabpanel" aria-labelledby="hiw-tab-arriba" data-project="arriba-peru" data-lead="I led the research and design, with 15 domestic workers in Lima as co-designers." data-follow="No AI here. Fifteen co-designers gave the perspectives.">
-          <h4 class="hiw-route-title">The people I designed with changed my priorities.</h4>
-          <ol class="hiw-steps">
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Can’t get to Lima</span><span class="hiw-step-text">No budget to travel to Lima, so how I ran the research became a design decision.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">15 co-designers</span><span class="hiw-step-text">Six weeks of WhatsApp video calls, voice-note diaries and shadow sessions by a local collaborator.</span><span class="hiw-step-why">Why: Voice notes remove typing, scheduled calls and literacy barriers, and keep the tone people speak in.</span><span class="hiw-step-out">Output: Remote ethnography · Six weeks</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Safety is relational</span><span class="hiw-step-turn">Reframed</span><span class="hiw-step-text">Dr. María Amalia Pesantes: safety here is built into relationships, not the system. The app should extend those networks.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">First sketches</span><span class="hiw-step-text">Sketched the first screens of the platform.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Back to participants</span><span class="hiw-step-text">Took the sketches back to participants over video. Iterated with them, not for them.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Rights next to pay</span><span class="hiw-step-turn">Changed course</span><span class="hiw-step-text">Participants insisted rights sit at the same level as payments. Their decision, not mine.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Identity first</span><span class="hiw-step-text">Home is the worker’s own profile, not a job feed. Every other gig app does the opposite.</span><span class="hiw-step-why">Why: Workers wanted to control how they’re presented before employers see them.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Voice-first onboarding</span><span class="hiw-step-text">Text felt like a school test. Voice felt like storytelling.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="ship"><span class="hiw-step-label">Written, not translated</span><span class="hiw-step-text">Spanish first, English second. Icons and color carry the meaning before the words.</span><span class="hiw-step-why">Why: Peruvian Spanish carries a formality that translation loses.</span><span class="hiw-step-out">Output: Spanish edition · Icon system</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Four tools at launch</span><span class="hiw-step-text">On purpose, so people who distrust new apps aren’t overwhelmed. More arrives once trust is there.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="ship"><span class="hiw-step-label">The whole package</span><span class="hiw-step-text">A bilingual Android-first app that runs full screen on a phone, legal content per Ley N.° 31047, and a 135-page pitch deck.</span><span class="hiw-step-out">Output: Working app · Legal content · Brand system · Pitch deck</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">What I’d change</span><span class="hiw-step-text">A formal NGO partnership from day one, and a printable explainer for people without smartphones.</span></button></li>
-          </ol>
-          <p class="hiw-route-foot"><span class="hiw-sum"></span><a class="link" href="work/arriba-peru/">Read the Arriba Perú case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </section>
-        <section class="hiw-route" id="hiw-route-halo" role="tabpanel" aria-labelledby="hiw-tab-halo" data-project="halo" data-lead="I designed every screen, state and fallback, and rejected my own first brand." data-follow="AI-assisted code built it, and Claude runs its live answers.">
-          <h4 class="hiw-route-title">Feedback turned trust into the product.</h4>
-          <ol class="hiw-steps">
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Status, not surveillance</span><span class="hiw-step-text">Status updates eat hours every week. Halo does that work on one rule: it speaks for you, never about you.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">Three roles, 45 minutes</span><span class="hiw-step-text">Interviewed colleagues in three roles: individual contributor, manager and freelancer. Then mapped the tools that already try, from Jira to Otter.</span><span class="hiw-step-out">Output: Interview guides · Market map</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Ten hard objections</span><span class="hiw-step-text">Stress-tested the concept: surveillance, misrepresentation, the quiet worker, legal exposure of an audit trail.</span><span class="hiw-step-out">Output: Concept stress test</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Wizard of Oz, then hi-fi</span><span class="hiw-step-text">A low-fi Wizard of Oz prototype first, then a 13-screen working version.</span><span class="hiw-step-ai">AI: AI-assisted code turned my designs into an interactive HTML build.</span><span class="hiw-step-out">Output: Wizard of Oz · 13-screen prototype</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Tested, honestly</span><span class="hiw-step-text">Tested both, and flagged my own limitation: version 1 always came first, so novelty could skew it.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">Review before sharing</span><span class="hiw-step-turn">Went back</span><span class="hiw-step-text">Feedback: people wanted to review what gets shared before anyone sees it.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Daily digest</span><span class="hiw-step-text">Added a once-a-day approval digest for anything sensitive.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Trust is a dial</span><span class="hiw-step-text">Reframed control as one dial: Curated, Balanced, Ambient. Turning it changes the whole screen.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Brand v1</span><span class="hiw-step-text">A first identity: warm paper tones, an amber glow and a serif.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Too manuscript</span><span class="hiw-step-turn">Rejected</span><span class="hiw-step-text">It read as religious, like a manuscript. I rejected it.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Brand v2</span><span class="hiw-step-text">Rebuilt it clean and precise: Signal Orange, Geist, a ring with one segment.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="ship"><span class="hiw-step-label">The whole package</span><span class="hiw-step-text">A full web app with live AI, design tokens in W3C format, 24-page guidelines, an 84-second film and WCAG 2.2 AA contrast.</span><span class="hiw-step-ai">AI: Live answers run on Claude through a small proxy that keeps the API key off the browser.</span><span class="hiw-step-me">Me: I designed every screen, state and fallback, down to demo answers that work offline.</span><span class="hiw-step-out" data-eng>Output: Working app · W3C tokens · 24-page guidelines · Launch film · AI proxy</span></button></li>
-          </ol>
-          <p class="hiw-route-foot"><span class="hiw-sum"></span><a class="link" href="work/halo/case-study.html">Read the Halo case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </section>
-        <section class="hiw-route" id="hiw-route-scowtt" role="tabpanel" aria-labelledby="hiw-tab-scowtt" data-project="scowtt" data-lead="I created the palette, the original website and the product UI, through the Series A." data-follow="No AI in my process here. The product itself is AI.">
-          <h4 class="hiw-route-title">The pitch kept moving, so I anchored the story.</h4>
-          <ol class="hiw-steps">
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Explain the invisible</span><span class="hiw-step-text">Scowtt works inside a CRM and an inbox. A sales leader had to understand “AI SDR”, and trust it, in one scroll.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="listen"><span class="hiw-step-label">Brand research</span><span class="hiw-step-text">Defined the attributes the brand had to carry before drawing anything.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Four logo directions</span><span class="hiw-step-text">My sketches, taken digital: four directions to build from.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="ship"><span class="hiw-step-label">8 colors, 1 action</span><span class="hiw-step-text">A palette with clear jobs, one taupe saved for the action that matters, and a message ladder from mission to button.</span><span class="hiw-step-out">Output: Palette · Message ladder</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">The website</span><span class="hiw-step-text">A homepage that answers four questions in order: what is it, how does it work, why trust it, what next.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">The pitch kept moving</span><span class="hiw-step-text">An early product with an early pitch. The design had to hold up as the story changed.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="frame"><span class="hiw-step-label">Two steps, one story</span><span class="hiw-step-turn">Went back</span><span class="hiw-step-text">Anchored everything on how it works: qualify every lead, then an AI agent follows up.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="build"><span class="hiw-step-label">Wireframes to app</span><span class="hiw-step-text">Designed where things live, what each screen asks of you, and how a team manages its AI agents.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="ship"><span class="hiw-step-label">Handed to engineering</span><span class="hiw-step-text">A UI system for web and mobile in Figma, refined with product and engineering, carried through the $12M Series A.</span><span class="hiw-step-out" data-eng>Output: Figma UI framework · App screens</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="test"><span class="hiw-step-label">Honest critique</span><span class="hiw-step-text">Looking back: white on my taupe button is 3.3 to 1, my wireframes used grey bars, and no screen showed why a lead was ranked.</span></button></li>
-            <li><button type="button" class="hiw-step" data-move="decide"><span class="hiw-step-label">Fixed in the rebuild</span><span class="hiw-step-text">A black label keeps the color and passes; the rebuild shows the reason behind every score.</span></button></li>
-          </ol>
-          <p class="hiw-route-foot"><span class="hiw-sum"></span><a class="link" href="work/scowtt/">Read the Scowtt case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-        </section>
-        </div>
-
-        <div class="hiw-moves" hidden>
-        <article data-move="listen" data-ai="true"><p class="hiw-m-lead">Go where people already are.</p><p class="hiw-m-body">I pick research methods that fit the people: WhatsApp video and voice-note diaries in Lima, 45-minute interviews across three roles for Halo, five sources for iOS.</p><p class="hiw-m-ai">Claude summarizes and sorts what I collect, so patterns show up sooner.</p><p class="hiw-m-me">I choose who to ask, how to ask, and what counts as evidence.</p></article>
-        <article data-move="frame" data-ai="true"><p class="hiw-m-lead">Find the real question.</p><p class="hiw-m-body">I sort every note by theme until the pattern turns into one question a team can design against.</p><p class="hiw-m-ai">Claude and ChatGPT widen my options for wording and framing.</p><p class="hiw-m-me">I decide which question is true to the evidence.</p></article>
-        <article data-move="build" data-ai="true"><p class="hiw-m-lead">Make it real, early.</p><p class="hiw-m-body">Every project on this site is a working product: a nine-flow iOS prototype, an Android-first app, a full web app with live AI.</p><p class="hiw-m-ai">AI-assisted code, mostly with Claude, turns my Figma designs into working builds, fast.</p><p class="hiw-m-me">I own the layout, the interaction, the motion and every state.</p></article>
-        <article data-move="test" data-ai="true"><p class="hiw-m-lead">Attack my own work before anyone else does.</p><p class="hiw-m-body">Ten hard objections for Halo, sketches back to participants in Lima, a keep-or-fix critique of my own version 1, contrast checked on every pairing.</p><p class="hiw-m-ai">Claude helps me generate and critique early concepts.</p><p class="hiw-m-me">Real people’s reactions decide what survives.</p></article>
-        <article data-move="decide" data-ai="false"><p class="hiw-m-lead">Decide with receipts.</p><p class="hiw-m-body">Every decision traces back to a research note or a critique, so a team can follow the reasoning, and challenge it.</p><p class="hiw-m-ai">AI never makes the call.</p><p class="hiw-m-me">Layout, interaction and trust are my judgment.</p></article>
-        <article data-move="ship" data-ai="true"><p class="hiw-m-lead">Hand over the whole package.</p><p class="hiw-m-body">Engineers get working code, design tokens and guidelines, not just mockups. Founders get decks and films. My handovers are written for someone who never met me.</p><p class="hiw-m-ai">Claude is built into how I produce deliverables: scripts render charts, documents and film frames.</p><p class="hiw-m-me">I set the system they follow, and check every file.</p></article>
-        </div>
-      </div>
-      <p class="hiw-note reveal">Every project here went back at least once, and the decision that defined it came after.</p>
-
-      <div class="hiw-beyond">
-        <h3 class="sub-title reveal">Beyond UI/UX. <span class="muted">What a team gets.</span></h3>
-        <ul class="hiw-xs">
-        <li class="hiw-x reveal"><span class="hiw-x-ic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><b>Front-end builds</b><span>Every project here is a working product, built with AI-assisted code.</span></li>
-        <li class="hiw-x reveal"><span class="hiw-x-ic"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><b>AI integration</b><span>Halo answers live with Claude, through a proxy that keeps the API key off the browser.</span></li>
-        <li class="hiw-x reveal"><span class="hiw-x-ic"><svg class="ic" aria-hidden="true"><use href="#i-decide"/></svg></span><b>Technical scoping</b><span>At Jetzy, I mapped an API to the data model and ranked three build options by cost.</span></li>
-        <li class="hiw-x reveal"><span class="hiw-x-ic"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><b>Brand systems</b><span>Marks, palettes, tokens and guidelines for Scowtt, Greenopia, Halo and Arriba Perú.</span></li>
-        <li class="hiw-x reveal"><span class="hiw-x-ic"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><b>Motion and film</b><span>Halo’s 84-second launch film and a 15-second vertical cut, rendered from code.</span></li>
-        <li class="hiw-x reveal"><span class="hiw-x-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><b>Investor storytelling</b><span>Greenopia’s 24-slide investor deck, with on-brand charts generated in Python.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <dl class="numbers">
-      <div class="reveal"><dt><span class="count" data-to="4" data-count="projects">4</span></dt><dd>case studies, each one a working product</dd></div>
-      <div class="reveal" style="--n:linear-gradient(100deg,#FF6B5E,#E0483F)"><dt><span class="count" data-to="15">15</span></dt><dd>domestic workers in Lima co&#8209;designed Arriba Perú</dd></div>
-      <div class="reveal" style="--n:linear-gradient(100deg,#9C8B7E,#6F6054)"><dt>$<span class="count" data-to="12">12</span>M</dt><dd>Series A Scowtt raised while I led its design</dd></div>
-      <div class="reveal" style="--n:linear-gradient(100deg,#7FB0FF,#2F7BFF)"><dt><span class="count" data-to="9">9</span></dt><dd>working flows in the AI Native iOS prototype</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ============ About ============ -->
-<section class="about" id="about" data-tone="dark">
-  <div class="wrap about-grid">
-    <div class="about-copy">
-      <p class="eyebrow reveal">About</p>
-      <h2 class="section-title reveal">Behind the work.</h2>
-      <p class="about-lead reveal">I think in systems and human factors, <span class="muted">not just screens.</span></p>
-      <div class="about-body">
-        <p class="reveal">I trained in Industrial and Interaction Design at Syracuse, studied UX Design for AI Products at Stanford, and I’m now earning a Master’s in Communication Design at Parsons.</p>
-        <p class="reveal">I’ve owned design end to end, from a startup’s first logo to a product carried through its Series A. I ship with engineers, and I test new AI models the day they ship.</p>
-      </div>
-      <ul class="facts reveal">
-        <li><span>Based in</span>New York</li>
-        <li><span>Languages</span>English, Spanish</li>
-        <li><span>Member</span>Design Management Institute</li>
+<main>
+<!-- 1. SPLASH: mainly him. Availability, one identity, schools with the master's and industrial design, and his real marks -->
+<header class="screen splash" id="top">
+  <div class="wrap g12 splash-g">
+    <div class="me">
+      <p class="avail">Available for full‑time starting May&nbsp;2027</p>
+      <h1><span>Matias</span> <span>Indacochea</span></h1>
+      <p class="role">UI/UX &amp; product designer.</p>
+      <ul class="schools" aria-label="Education">
+        <li><b>Parsons</b><span>Master’s in UI/UX design</span></li>
+        <li><b>Syracuse</b><span>Industrial design</span></li>
+        <li><b>Stanford</b><span>UX Design for AI Products</span></li>
       </ul>
     </div>
-
-    <aside class="mark-card reveal" aria-labelledby="mark-title">
-      <div class="mark-stage" data-construct>
-        <svg class="mark-guides" viewBox="-12 -36 137 112" aria-hidden="true">
-          <g class="g-lines">
-            <line x1="-12" y1="0" x2="125" y2="0"/><line x1="-12" y1="64" x2="125" y2="64"/>
-            <line x1="7" y1="-36" x2="7" y2="76"/><line x1="39" y1="-36" x2="39" y2="76"/><line x1="71" y1="-36" x2="71" y2="76"/><line x1="103" y1="-36" x2="103" y2="76"/>
-          </g>
-          <g class="g-circles"><circle cx="23" cy="23" r="16"/><circle cx="55" cy="23" r="16"/><circle cx="103" cy="-21.54" r="9.5"/></g>
-          <g class="g-labels"><text x="-10" y="-3">x-height</text><text x="-10" y="73">baseline</text></g>
-        </svg>
-        <svg class="mark-big" viewBox="-12 -36 137 112" role="img" aria-label="The mi mark">
-          <path class="mk-path" d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14" pathLength="1"/>
-          <circle class="mk-dot" cx="103" cy="-21.54" r="9.5" fill="url(#mi-dot)"/>
-        </svg>
+    <div class="orb-wrap">
+      <div class="orb" role="group" aria-label="Selected products">
+        <i class="path" aria-hidden="true"></i>
+        <div class="orbit">
+          <div class="slot front" style="--a:90deg;--p:.25"><a class="ot" href="#offerboard" aria-label="Offerboard"><span class="face"><img src="assets/img/home/ob-appicon.png" alt="" width="256" height="256"></span><span class="lbl" aria-hidden="true">Offerboard</span></a></div>
+          <div class="slot" style="--a:150deg;--p:.4167"><a class="ot" href="#halo" aria-label="Halo"><span class="face"><img src="assets/img/home/halo-icon.svg" alt="" width="256" height="256"></span><span class="lbl" aria-hidden="true">Halo</span></a></div>
+          <div class="slot" style="--a:210deg;--p:.5833"><a class="ot" href="#arriba" aria-label="Arriba Perú"><span class="face arr"><img src="assets/img/home/arriba-mark.svg" alt="" width="192" height="192"></span><span class="lbl" aria-hidden="true">Arriba Perú</span></a></div>
+          <div class="slot" style="--a:270deg;--p:.75"><a class="ot" href="#aiios" aria-label="AI Native iOS, its home screen"><span class="face thp"><span><img src="assets/img/home/aiios-home-402.jpg" alt="" width="402" height="874"></span></span><span class="lbl" aria-hidden="true">AI Native iOS</span></a></div>
+          <div class="slot" style="--a:330deg;--p:.9167"><a class="ot" href="#scowtt" aria-label="Scowtt"><span class="face"><img src="assets/img/home/scowtt-icon.png" alt="" width="256" height="256"></span><span class="lbl" aria-hidden="true">Scowtt</span></a></div>
+          <div class="slot" style="--a:30deg;--p:.0833"><a class="ot" href="#ob-change" aria-label="Job Search HQ, the personal dashboard behind Offerboard, with the mi mark"><span class="face mi-f"><img src="assets/img/home/mi-mark.svg" alt="" width="113" height="95"></span><span class="lbl" aria-hidden="true">Job Search HQ</span></a></div>
+        </div>
       </div>
-      <div class="mark-copy">
-        <h3 id="mark-title">Inside the mark</h3>
-        <p><b>mi</b> is my initials on a strict 32&#8209;unit grid. The dot carries the only color.</p>
-        <div class="mark-actions"><button class="btn btn-glass btn-sm" type="button" data-construct-toggle aria-pressed="false">Show construction</button><a class="link" href="brand/">See the full identity <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </div>
-    </aside>
+    </div>
   </div>
+  <a class="cue" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
 
+<!-- 2. STATEMENT + INDEX -->
+<section class="screen" id="work" aria-labelledby="t-work">
+  <div class="wrap">
+    <p class="label rv">Selected work</p>
+    <h2 class="proof rv" id="t-work">Shipped Offerboard on the App Store. Designed Scowtt for scale before its $12M Series&nbsp;A.</h2>
+    <ol class="shelf">
+      <li class="rv" style="--i:0"><a class="pc" href="#offerboard"><span class="pc-top"><img class="pc-ic" src="assets/img/home/ob-appicon.png" alt="" width="256" height="256" loading="lazy" decoding="async"><b>Offerboard</b><small>Job search app, on the App Store</small></span><span class="pc-dev"><span class="iphone"><img src="assets/img/home/ob-1-today.jpg" alt="" width="804" height="1747" loading="lazy" decoding="async"></span></span></a></li>
+      <li class="rv" style="--i:1"><a class="pc" href="#halo"><span class="pc-top"><img class="pc-ic" src="assets/img/home/halo-icon.svg" alt="" width="256" height="256" loading="lazy" decoding="async"><b>Halo</b><small>AI-written status updates</small></span><span class="pc-dev web dark center"><span class="wbar"><i></i><i></i><i></i></span><img src="assets/img/home/halo-card.jpg" alt="" width="1280" height="1120" loading="lazy" decoding="async"></span></a></li>
+      <li class="rv" style="--i:2"><a class="pc" href="#arriba"><span class="pc-top"><img class="pc-ic" src="assets/img/home/arriba-mark.svg" alt="" style="background:#8E1E1C" width="256" height="256" loading="lazy" decoding="async"><b>Arriba Perú</b><small>Rights app for domestic workers</small></span><span class="pc-dev"><span class="android"><img src="assets/img/home/arriba-home-1080.jpg" srcset="assets/img/home/arriba-home-720.jpg 720w, assets/img/home/arriba-home-1080.jpg 1080w" sizes="(max-width:860px) 260px, 300px" alt="" width="1080" height="2424" loading="lazy" decoding="async"><img class="bz" src="assets/img/home/pixel10-obsidian.png" alt="" width="900" height="1893" decoding="async" loading="lazy"></span></span></a></li>
+      <li class="rv" style="--i:3"><a class="pc" href="#aiios"><span class="pc-top"><img class="pc-ic" src="assets/img/home/aiios-mark.svg" alt="" width="256" height="256" loading="lazy" decoding="async"><b>AI Native iOS</b><small>Concept: AI in the iPhone dock</small></span><span class="pc-dev"><span class="aiphone"><img src="assets/img/home/aiios-home-402.jpg" alt="" width="402" height="874" loading="lazy" decoding="async"></span></span></a></li>
+      <li class="rv" style="--i:4"><a class="pc" href="#scowtt"><span class="pc-top"><img class="pc-ic" src="assets/img/home/scowtt-icon.png" alt="" width="256" height="256" loading="lazy" decoding="async"><b>Scowtt</b><small>2024 console, rebuilt in 2026</small></span><span class="pc-dev web"><span class="wbar"><i></i><i></i><i></i></span><img src="assets/img/home/scowtt-card.jpg" alt="" width="860" height="1000" loading="lazy" decoding="async"></span></a></li>
+    </ol>
+  </div>
 </section>
 
-<!-- ============ Experience ============ -->
-<section class="experience light" id="experience" data-tone="light">
-  <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">Experience</p>
-      <h2 class="section-title">Across product, brand and AI.</h2>
-    </header>
-
-    <ol class="roles">
-      <li class="role reveal">
-        <button class="role-head" type="button" aria-expanded="false">
-          <span class="role-co">DzynLit</span>
-          <span class="role-title">Part-Time UX/UI Designer</span>
-          <span class="role-when">Aug – Oct 2026 · Remote</span>
-          <span class="role-plus" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
-        </button>
-        <div class="role-body"><div>
-          <ul>
-            <li>Prototype functional, interactive demos with AI tools, moving clients from concept to a testable product efficiently.</li>
-            <li>Integrate AI into the design workflow for research synthesis, copy exploration and deliverable production.</li>
-          </ul>
-        </div></div>
-      </li>
-      <li class="role reveal">
-        <button class="role-head" type="button" aria-expanded="false">
-          <span class="role-co">Greenopia</span>
-          <span class="role-title">Part-Time UX/UI Designer</span>
-          <span class="role-when">Jun 2026 – Present · Remote</span>
-          <span class="role-plus" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
-        </button>
-        <div class="role-body"><div>
-          <ul>
-            <li>Lead design across product, brand and marketing for a sustainability data platform, shipping investor-facing deliverables that supported funding milestones.</li>
-            <li>Developed the brand system now used across product UI, the marketing site and investor decks, cutting design turnaround and keeping everything consistent.</li>
-            <li>Partner directly with the founding team to ship product UI, campaigns and data visualization.</li>
-          </ul>
-        </div></div>
-      </li>
-      <li class="role reveal">
-        <button class="role-head" type="button" aria-expanded="false">
-          <span class="role-co">Jetzy</span>
-          <span class="role-title">UX/UI Design Intern</span>
-          <span class="role-when">Sep 2025 – Jan 2026 · New York</span>
-          <span class="role-plus" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
-        </button>
-        <div class="role-body"><div>
-          <ul>
-            <li>Collaborated with the product team on a new homepage that elevates the platform’s travel-focused brand and improves engagement.</li>
-            <li>Created wireframes and high-fidelity mockups that balance visual appeal with intuitive navigation.</li>
-            <li>Applied user-centered design principles for a cohesive experience across web and mobile.</li>
-          </ul>
-        </div></div>
-      </li>
-      <li class="role reveal">
-        <button class="role-head" type="button" aria-expanded="false">
-          <span class="role-co">Scowtt</span>
-          <span class="role-title">UX/UI Design Intern, then Head of Design</span>
-          <span class="role-when">May 2024 – Aug 2025 · Kirkland, WA</span>
-          <span class="role-plus" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
-        </button>
-        <div class="role-body"><div>
-          <ul>
-            <li>Built a complete brand identity system that reflects the company’s mission and visual direction.</li>
-            <li>Designed the full user interface for the company website, translating brand standards into an intuitive digital experience.</li>
-            <li>Delivered a cohesive visual language and guidelines to keep print and digital touchpoints consistent.</li>
-          </ul>
-          <a class="link" href="work/scowtt/">Read the Scowtt case study <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div></div>
-      </li>
-    </ol>
-
-    <div class="edu-head reveal"><h3 class="sub-title">Education</h3></div>
-    <div class="edu">
-      <article class="edu-card reveal">
-        <p class="edu-when">Aug 2026 – May 2027</p>
-        <h4>Parsons School of Design</h4>
-        <p class="edu-school">The New School, New York</p>
-        <p class="edu-what">Master’s in Communication Design (MPS)</p>
-      </article>
-      <article class="edu-card reveal">
-        <p class="edu-when">Jun – Aug 2026</p>
-        <h4>Stanford University</h4>
-        <p class="edu-school">Online</p>
-        <p class="edu-what">UX Design for AI Products</p>
-      </article>
-      <article class="edu-card reveal">
-        <p class="edu-when">May 2026</p>
-        <h4>Syracuse University</h4>
-        <p class="edu-school">Syracuse, NY</p>
-        <p class="edu-what">Bachelor of Industrial + Interaction Design, Minor in Sustainability</p>
-      </article>
+<!-- 01 OFFERBOARD -->
+<article class="proj" id="offerboard" style="--c:#1F7A45" aria-labelledby="t-ob">
+  <section class="screen gray" aria-label="Offerboard">
+    <div class="wrap g12 pg">
+      <div class="intro">
+        <img class="mark rv" src="assets/img/home/ob-appicon.png" alt="Offerboard’s app icon: a ring O whose purple dot is the full stop." width="256" height="256" loading="lazy" decoding="async">
+        <p class="kicker rv">01</p>
+        <h2 class="p-title rv" id="t-ob">Offerboard</h2>
+        <p class="p-line rv">Your whole job search, on one board.</p>
+        <p class="credit rv">Designer and builder · Nov&nbsp;2026</p>
+        <p class="judg rv"><b>Not built</b>AI that sends or applies. Sites that bar bots stay link&#8209;only.</p>
+        <div class="acts"><a class="btn rv" href="work/offerboard/">View case study</a><a class="badge" href="https://apps.apple.com/us/app/offerboard/id6832630415" aria-label="Download Offerboard on the App Store"><img src="assets/img/app-store-badge.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></a></div>
+      </div>
+      <div class="visual">
+        <div class="trio rv" role="group" aria-label="Offerboard on iPhone 18 and on iPhone Duo’s cover screen">
+          <div class="iphone"><img src="assets/img/home/ob-3-role.jpg" alt="A sample Product Designer role at Tallyway at the Offer stage: its track runs Saved, Applied, Interviewing, Offer, then the next step and the offer details." width="804" height="1747" loading="lazy" decoding="async"></div>
+          <div class="iphone mid"><img src="assets/img/home/ob-4-discover.jpg" alt="Discover on iPhone: roles read from companies’ own career sites, two marked new." width="804" height="1747" loading="lazy" decoding="async"></div>
+          <div class="duo-c"><img class="scr" src="assets/img/home/duo-closed-home.jpg" alt="Offerboard on iPhone Duo’s cover screen: the sample board, with its tabs moved to the side beside the camera." width="640" height="931" loading="lazy" decoding="async"><img class="bz" src="assets/img/home/duo-closed-star-white.png" alt="" width="700" height="975" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
     </div>
+  </section>
+  <section class="screen" id="ob-change" aria-label="Offerboard: what changed">
+    <div class="wrap">
+      <p class="tp rv">Turning point</p>
+      <figure class="ba rv">
+        <p class="k b"><img src="assets/img/home/ob-icon-first.svg" alt="" width="64" height="64" loading="lazy" decoding="async">Before</p>
+        <div class="pic shot b"><img src="assets/img/home/ob-before.jpg" alt="Offerboard’s early look, November 5: cream paper, a serif headline with finally in purple italics, mono labels, a glossy purple dot and a gradient app tile." width="1280" height="760" loading="lazy" decoding="async"></div>
+        <p class="t b">Built with AI</p>
+        <div class="why"><q>“Read as an AI&nbsp;template.”</q><i class="arr" aria-hidden="true"></i><span class="ev">Overruled AI</span></div>
+        <p class="k a"><img src="assets/img/home/ob-icon-after.svg" alt="" width="64" height="64" loading="lazy" decoding="async">After, same day</p>
+        <div class="pic shot a"><img src="assets/img/home/ob-after.jpg" alt="The same page later that day: one sans-serif typeface, neutral surfaces, ink buttons, no glowing dot, and the Offerboard wordmark with a plain full stop." width="1280" height="595" loading="lazy" decoding="async"></div>
+        <p class="t a">AI wrote the code; never chose the&nbsp;look</p>
+      </figure>
+      <ol class="origin rv" aria-label="Where Offerboard came from">
+        <li><i class="o-dot" aria-hidden="true"></i><b>Personal tool</b><span>Job Search HQ, about 2 months</span></li>
+        <li><i class="o-dot" aria-hidden="true"></i><b>Class demo</b><span>People wanted their&nbsp;own.</span></li>
+        <li><i class="o-dot" aria-hidden="true"></i><b>Everyone</b><span>Offerboard, on their own account</span></li>
+        <li><i class="o-dot" aria-hidden="true"></i><b>App Store</b><span>Daily users; updates follow their&nbsp;needs</span></li>
+      </ol>
+    </div>
+  </section>
+</article>
 
-    <div class="kit reveal">
-      <div>
-        <h3 class="sub-title">Toolkit</h3>
-        <ul class="pills">
-          <li>Figma</li><li>Adobe Creative Suite</li><li>Illustrator</li><li>Photoshop</li><li>Procreate</li><li>Vizcom</li><li>HTML/CSS</li><li>AI-assisted prototyping</li><li>Claude</li><li>ChatGPT</li>
+<!-- 02 HALO -->
+<article class="proj" id="halo" style="--c:#C2410C" aria-labelledby="t-halo">
+  <section class="screen gray" aria-label="Halo">
+    <div class="wrap g12 pg">
+      <div class="intro">
+        <img class="mark rv" src="assets/img/home/halo-icon.svg" alt="Halo’s app icon: a black ring with one orange segment." width="256" height="256" loading="lazy" decoding="async">
+        <p class="kicker rv">02</p>
+        <h2 class="p-title rv" id="t-halo">Halo</h2>
+        <p class="p-line rv">AI-written status updates, in your voice.</p>
+        <p class="credit rv">Designer and product lead · <span class="nb">Summer&nbsp;2026</span></p>
+        <p class="judg rv"><b>AI rule</b>Routine updates share themselves. One naming a teammate waits (Balanced). Undo, Retract, Correct fix&nbsp;misses.</p>
+        <div class="acts rv"><a class="btn" href="work/halo/case-study.html">View case study</a><a class="link ink" href="work/halo/index.html" data-prototype>Live demo</a></div>
+      </div>
+      <div class="visual rv">
+        <a class="film" href="work/halo/film/halo-explainer-loop.mp4" data-film aria-label="Watch Halo’s 36-second explainer (video)"><span class="crop"><img src="assets/img/home/halo-film-frame.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span><span class="crop2"><span class="c-h"><img src="assets/img/home/halo-film-frame.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span><span class="c-c"><img src="assets/img/home/halo-film-frame.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span></span><span class="play"><i aria-hidden="true"></i><b>36-second explainer</b></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="screen" aria-label="Halo: what changed">
+    <div class="wrap">
+      <p class="tp rv">Turning point</p>
+      <figure class="ba rv">
+        <p class="k b">Without a check (drawn)</p>
+        <div class="pic dia hxw b" role="img" aria-label="Diagram: Halo’s draft update goes straight to your team, with no step for you in between."><div class="hx"><span class="hx-doc"><i></i><i></i><i></i></span><span class="hx-arr"></span><span class="hx-team"><svg viewBox="0 0 60 36"><g fill="#fff" stroke="#86868b" stroke-width="1.5"><circle cx="14" cy="10" r="6"/><path d="M3 32a11 11 0 0 1 22 0"/><circle cx="30" cy="10" r="6"/><path d="M19 32a11 11 0 0 1 22 0"/><circle cx="46" cy="10" r="6"/><path d="M35 32a11 11 0 0 1 22 0"/></g></svg></span></div><div class="hx-l" aria-hidden="true"><span>Draft</span><span>Team</span></div></div>
+        <p class="t b">Shared on its&nbsp;own</p>
+        <div class="why"><q>Review before anything is&nbsp;shared.</q><i class="arr" aria-hidden="true"></i><span class="ev">Testers asked</span></div>
+        <p class="k a">After</p>
+        <div class="pic shot a"><img src="assets/img/home/halo-after.jpg" alt="Halo’s digest on sample data: 4 updates need you, 8 were shared automatically, the trust dial set to Balanced between Curated and Ambient, and an update that changes a date your manager tracks waiting for Approve, Edit or Hold." width="1200" height="748" loading="lazy" decoding="async"></div>
+        <p class="t a">You approve first; a dial sets how&nbsp;much<small>Every screen and state designed; <span class="nb">AI-assisted</span> code</small></p>
+      </figure>
+    </div>
+  </section>
+</article>
+
+<!-- 03 ARRIBA PERÚ -->
+<article class="proj" id="arriba" style="--c:#B42318" aria-labelledby="t-arriba">
+  <section class="screen gray" aria-label="Arriba Perú">
+    <div class="wrap g12 pg">
+      <div class="intro">
+        <img class="mark rv" style="background:#8E1E1C" src="assets/img/home/arriba-mark.svg" alt="Arriba Perú’s logo: a white condor on a burgundy textile tile." width="192" height="192" loading="lazy" decoding="async">
+        <p class="kicker rv">03</p>
+        <h2 class="p-title rv" id="t-arriba">Arriba Perú</h2>
+        <p class="p-line rv">Rights and safety for Peru’s domestic workers.</p>
+        <p class="credit rv">Designer and researcher · <span class="nb">2025–26</span></p>
+        <div class="acts rv"><a class="btn" href="work/arriba-peru/">View case study</a></div>
+      </div>
+      <div class="visual center rv">
+        <div class="live">
+          <div class="android"><img src="assets/img/home/arriba-home-1080.jpg" srcset="assets/img/home/arriba-home-720.jpg 720w, assets/img/home/arriba-home-1080.jpg 1080w" sizes="(max-width:860px) 260px, 300px" alt="Arriba Perú on Android with a sample worker, Rosa: what she earned this week and money owed to her, then a What is fair pay? rights card with an audio version, on the same home screen." width="1080" height="2424" loading="lazy" decoding="async"><img class="bz" src="assets/img/home/pixel10-obsidian.png" alt="" width="900" height="1893" decoding="async" loading="lazy"></div>
+          <button class="tap" type="button" data-src="work/arriba-peru/prototype.html?start=home" data-embed="android-app" data-title="Arriba Perú, live prototype"><svg aria-hidden="true"><use href="#tapi"/></svg>Try it</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" aria-label="Arriba Perú: what changed">
+    <div class="wrap g12 cg">
+      <div class="main">
+        <p class="tp rv">Turning point</p>
+        <figure class="ba ph rv">
+          <p class="k b">Not chosen</p>
+          <div class="pic b"><div class="sk-and" role="img" aria-label="Diagram: an Android home screen led by pay, with rights only as a small footer link at the bottom."><i class="sk-pay" aria-hidden="true">Pay</i><i class="sk-ln"></i><i class="sk-ln s"></i><i class="sk-ln"></i><i class="sk-ln s"></i><i class="sk-ft" aria-hidden="true"><span>Rights</span></i></div></div>
+          <p class="t b">Rights in a footer</p>
+          <div class="why"><q>Rights level with&nbsp;pay.</q><i class="arr" aria-hidden="true"></i><span class="ev">Workers insisted</span></div>
+          <p class="k a">With workers</p>
+          <div class="pic a"><div class="android"><img src="assets/img/home/arriba-home-1080.jpg" srcset="assets/img/home/arriba-home-720.jpg 720w, assets/img/home/arriba-home-1080.jpg 1080w" sizes="(max-width:860px) 260px, 300px" alt="The shipped home screen: pay first, then the What is fair pay? rights card, circled, on the same screen." width="1080" height="2424" loading="lazy" decoding="async"><img class="bz" src="assets/img/home/pixel10-obsidian.png" alt="" width="900" height="1893" decoding="async" loading="lazy"><i class="ring" style="left:8.38%;top:55.22%;width:54.39%;height:20.16%" aria-hidden="true"></i></div></div>
+          <p class="t a">Rights beside pay, on home</p>
+        </figure>
+      </div>
+      <div class="side rv">
+        <p class="label">6 weeks, remote, with 15 workers</p>
+        <ul class="list">
+          <li><svg aria-hidden="true"><use href="#i-video"/></svg>WhatsApp video interviews</li>
+          <li><svg aria-hidden="true"><use href="#i-mic"/></svg>Voice-note diaries</li>
+          <li><svg aria-hidden="true"><use href="#i-speaker"/></svg>Reads screens aloud</li>
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg>PIN for shared phones</li>
         </ul>
       </div>
-      <div>
-        <h3 class="sub-title">Affiliations</h3>
-        <p class="kit-note"><b>DMI</b>, Design Management Institute<br>Member since September 2025<br>Closing panelist, New Voices 2026, Washington,&nbsp;DC</p>
-        <a class="btn btn-dark btn-sm" href="assets/docs/Matias-Indacochea-Resume.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Full resume (PDF)</a>
+    </div>
+  </section>
+</article>
+
+<!-- 04 AI NATIVE iOS -->
+<article class="proj" id="aiios" style="--c:#1F5FD1" aria-labelledby="t-aiios">
+  <section class="screen gray" aria-label="AI Native iOS">
+    <div class="wrap g12 pg">
+      <div class="intro">
+        <p class="kicker rv">04</p>
+        <h2 class="p-title rv" id="t-aiios">AI Native iOS</h2>
+        <p class="p-line rv">AI on iPhone, under your thumb.</p>
+        <p class="credit rv">Designer · 2025, rebuilt 2026</p>
+        <div class="acts rv"><a class="btn" href="work/ai-native-ios/">View case study</a></div>
+      </div>
+      <div class="visual center rv">
+        <div class="live">
+          <div class="aiphone"><img src="assets/img/home/aiios-home.jpg" alt="Version 2: the AI Native iOS home screen, with Ask or search in the dock above Phone, Messages, Mail and Notes." width="804" height="1748" loading="lazy" decoding="async"></div>
+          <button class="tap" type="button" data-src="work/ai-native-ios/" data-crop="#heroMount .ph-screen" data-title="AI Native iOS, live prototype"><svg aria-hidden="true"><use href="#tapi"/></svg>Try it</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" aria-label="AI Native iOS: what changed">
+    <div class="wrap g12 cg">
+      <div class="main">
+        <p class="tp rv">Turning point</p>
+        <figure class="ba ph rv">
+          <p class="k b">Version 1, 2025</p>
+          <div class="pic b"><div class="sk-ios" role="img" aria-label="Diagram of version 1: an app grid, an AI search bar above the dock, and a dock of eight suggested apps, all of which can change."><span class="sk-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sk-bar"><i></i></span><span class="sk-dock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+          <p class="t b">Eight changing dock apps<small>AI generated and critiqued ideas; layouts on paper, then&nbsp;Figma</small></p>
+          <div class="why"><q>“Nothing stays where your thumb expects&nbsp;it.”</q><i class="arr" aria-hidden="true"></i><span class="ev">Self-critique</span></div>
+          <p class="k a">After iOS&nbsp;27</p>
+          <div class="pic a"><div class="aiphone"><img src="assets/img/home/aiios-home.jpg" alt="Version 2: Phone, Messages and Mail stay put; the fourth slot, Notes, is circled: the only one that changes." width="804" height="1748" loading="lazy" decoding="async"><i class="ring sq" style="left:72.4%;top:87.1%;width:16.5%;height:8.05%" aria-hidden="true"></i></div></div>
+          <p class="t a">Only the circled slot changes</p>
+        </figure>
+      </div>
+      <div class="side rv">
+        <p class="label">Reach map: a large phone in one hand</p>
+        <figure class="reach">
+          <svg viewBox="0 0 90 193" role="img" aria-label="A simplified reach map: on a large phone held in one hand, the bottom of the screen near the thumb is easy to reach, the middle is a stretch and the top is hard. The Ask or search bar sits in the dock, in the easy zone.">
+            <defs><clipPath id="rc"><rect width="90" height="193" rx="15"/></clipPath></defs>
+            <g clip-path="url(#rc)"><rect width="90" height="193" fill="#FDE4E1"/><circle cx="68.4" cy="198.8" r="130" fill="#FFF2C6"/><circle cx="68.4" cy="198.8" r="76" fill="#DDF3E4"/></g>
+            <g fill="none" stroke="#86868b" stroke-width="1.2"><rect x="12" y="30" width="12" height="12" rx="3"/><rect x="30" y="30" width="12" height="12" rx="3"/><rect x="48" y="30" width="12" height="12" rx="3"/><rect x="66" y="30" width="12" height="12" rx="3"/><rect x="12" y="52" width="12" height="12" rx="3"/><rect x="30" y="52" width="12" height="12" rx="3"/><rect x="48" y="52" width="12" height="12" rx="3"/><rect x="66" y="52" width="12" height="12" rx="3"/><rect x="12" y="74" width="12" height="12" rx="3"/><rect x="30" y="74" width="12" height="12" rx="3"/><rect x="48" y="74" width="12" height="12" rx="3"/><rect x="66" y="74" width="12" height="12" rx="3"/></g>
+            <rect x="8" y="166" width="74" height="12" rx="6" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
+            <rect x=".9" y=".9" width="88.2" height="191.2" rx="14.3" fill="none" stroke="#86868b" stroke-width="1.8"/>
+          </svg>
+          <ul>
+            <li style="--z:#DDF3E4">Easy to reach</li>
+            <li style="--z:#FFF2C6">A stretch</li>
+            <li style="--z:#FDE4E1">Hard one-handed</li>
+          </ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- 05 SCOWTT -->
+<article class="proj" id="scowtt" style="--c:#6F6054;--ct:#54473C" aria-labelledby="t-scowtt">
+  <section class="screen gray" aria-label="Scowtt">
+    <div class="wrap g12 pg">
+      <div class="intro">
+        <img class="mark rv" src="assets/img/home/scowtt-icon.png" alt="Scowtt’s current app icon, a white S on dark gray, shown only to identify the company; not part of this work." width="256" height="256" loading="lazy" decoding="async">
+        <p class="kicker rv">05</p>
+        <h2 class="p-title rv" id="t-scowtt">Scowtt</h2>
+        <p class="p-line rv">An AI lead-scoring startup, now a predictive ad&nbsp;platform.</p>
+        <p class="credit rv">Intern → Head of Design · <span class="nb">May 2024 – Aug&nbsp;2025</span></p>
+        <div class="acts rv"><a class="btn" href="work/scowtt/">View case study</a></div>
+      </div>
+      <div class="visual rv">
+        <div class="win console"><div class="bar"><i></i><i></i><i></i><span>2026 rebuild</span></div><div class="cimg"><img src="assets/img/home/scowtt-rebuild-console.jpg" srcset="assets/img/home/scowtt-rebuild-console-1000.jpg 1000w, assets/img/home/scowtt-rebuild-console-1400.jpg 1400w, assets/img/home/scowtt-rebuild-console.jpg 2508w" sizes="(min-width:861px) 60vw, 92vw" alt="A 2026 rebuild of the 2024 Scowtt console wireframes: this week’s numbers first, what needs you with a button on each alert, meetings booked by agents, tasks and agents. Demo data is fictional." width="2508" height="1600" loading="lazy" decoding="async"><i class="pin" style="left:19.9%;top:22.2%" aria-hidden="true">1</i><i class="pin" style="left:62.6%;top:53.6%" aria-hidden="true">2</i><i class="pin" style="left:64.1%;top:43.8%" aria-hidden="true">3</i></div></div>
+        <ol class="pins"><li><i class="pin" aria-hidden="true">1</i>Numbers first</li><li><i class="pin" aria-hidden="true">2</i>Every alert says what to do</li><li><i class="pin" aria-hidden="true">3</i>Meetings agents booked</li></ol>
+        <p class="fict">2026 exploration, not Scowtt’s product. Demo data is&nbsp;fictional.</p>
+      </div>
+    </div>
+  </section>
+  <section class="screen" aria-label="Scowtt: what changed">
+    <div class="wrap">
+      <p class="tp rv">Turning point</p>
+      <figure class="ba rv">
+        <p class="k b">2024 wireframe</p>
+        <div class="pic shot b"><img src="assets/img/home/scowtt-wf-data.jpg" alt="The 2024 Data Manager wireframe: HubSpot and Google Calendar under Connected Products, four featured products to connect, and a custom product with an API key." width="1690" height="1202" loading="lazy" decoding="async"></div>
+        <p class="t b">Data Manager: connected and featured&nbsp;products</p>
+        <div class="why"><q>“Data” became “Integrations”. Connected tools stay&nbsp;first.</q><i class="arr" aria-hidden="true"></i><span class="ev">2026 changes</span></div>
+        <p class="k a">2026 rebuild</p>
+        <div class="pic shot a"><img src="assets/img/home/scowtt-rebuild-ints.jpg" alt="The 2026 rebuild of that screen, renamed Integrations: HubSpot and Google Calendar connected, four tools to connect in one click, and a custom connection with an API key. Demo data is fictional." width="1600" height="863" loading="lazy" decoding="async"></div>
+        <p class="t a">Integrations: add a tool in one&nbsp;click<small>2026 exploration, not Scowtt’s product</small></p>
+      </figure>
+      <ol class="origin rv" aria-label="Scowtt work, and after">
+        <li><i class="o-dot" aria-hidden="true"></i><b>2024 · Brand</b><span>Designed Scowtt’s 2024 logo and&nbsp;site</span></li>
+        <li><i class="o-dot" aria-hidden="true"></i><b>Oct–Nov 2024</b><span>Console wireframes</span></li>
+        <li><i class="o-dot" aria-hidden="true"></i><b>Dec 2025</b><span>Scowtt’s $12M Series A, after this&nbsp;role</span></li>
+        <li><i class="o-dot" aria-hidden="true"></i><b>Nov 2026</b><span>Rebuild, fictional&nbsp;data</span></li>
+      </ol>
+    </div>
+  </section>
+</article>
+
+<!-- PROCESS -->
+<section class="screen gray" id="how" aria-labelledby="t-how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Process</p>
+      <h2 class="headline rv" id="t-how">Every project changed&nbsp;course.</h2>
+    </div>
+    <table class="mx rv">
+      <thead><tr><td></td><th scope="col">Others’ input</th><th scope="col">Context changed</th><th scope="col">Self-critique</th><th scope="col">Overruled AI</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Offerboard</th><td></td><td></td><td data-c="Self-critique"><p>Bland first iPhone build</p></td><td data-c="Overruled AI"><p>Threw out the <span class="nb">AI-built</span> look</p></td></tr>
+        <tr><th scope="row">Halo</th><td data-c="Others’ input"><p>Testers wanted approval</p></td><td></td><td></td><td data-c="Overruled AI"><p>Dropped Claude’s topic</p></td></tr>
+        <tr><th scope="row">Arriba Perú</th><td data-c="Others’ input"><p>Rights beside pay</p></td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">AI Native iOS</th><td></td><td data-c="Context changed"><p>iOS 27 put Siri on top</p></td><td data-c="Self-critique"><p>Eight dock apps moved</p></td><td></td></tr>
+        <tr><th scope="row">Scowtt</th><td></td><td></td><td data-c="Self-critique"><p>Button contrast</p></td><td></td></tr>
+        <tr><th scope="row">Greenopia</th><td></td><td></td><td></td><td data-c="Overruled AI"><p>Caught <span class="nb">AI-invented</span> numbers</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section class="screen" id="system" aria-labelledby="t-sys">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">Design system</p>
+      <h2 class="headline rv" id="t-sys">One system feeds both Offerboard&nbsp;apps.</h2>
+    </div>
+    <div class="sys rv">
+      <div class="num tok"><b>194</b><span>design tokens</span></div>
+      <div class="feeds"><i class="ar" aria-hidden="true"></i>
+        <figure><span class="th web"><img src="assets/img/home/ob-web-home-light.jpg" alt="" width="1800" height="1125" loading="lazy" decoding="async"></span><b>Web app</b></figure>
+        <figure><span class="th ph"><img src="assets/img/home/ob-1-today.jpg" alt="" width="804" height="1747" loading="lazy" decoding="async"></span><b>iPhone app</b></figure>
+      </div>
+      <div class="num cmp"><b>23</b><span>components</span></div>
+      <div class="num chk"><b>360</b><span>accessibility checks, <i>some issues still open</i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="screen gray" id="about" aria-labelledby="t-about">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv">About</p>
+      <h2 class="headline rv" id="t-about">Industrial design first. <span class="soft">Now UI/UX.</span></h2>
+    </div>
+    <div class="about-g">
+      <div class="tl rv" role="group" aria-label="Work and study, 2024 to 2027">
+        <div class="axis"><span></span><div class="yrs"><span style="left:0">2024</span><span style="left:28.6%">2025</span><span style="left:57.1%">2026</span><span style="left:85.7%">2027</span></div></div>
+        <div class="grid" aria-hidden="true"><i style="left:0"></i><i style="left:28.6%"></i><i style="left:57.1%"></i><i style="left:85.7%"></i></div>
+        <div class="nowl"><span>Now</span></div>
+        <div class="grp"><p class="label">Work</p>
+          <div class="row"><div><b>Scowtt</b><small>Intern → Head of Design</small></div><div class="track"><i class="bar" style="--a:9.5%;--b:45.3%"></i></div></div>
+          <div class="row"><div><b>Jetzy</b><small>Intern</small></div><div class="track"><i class="bar" style="--a:47.6%;--b:59.5%"></i></div></div>
+          <div class="row"><div><b>Greenopia</b><small>Designer</small></div><div class="track"><i class="bar now" style="--a:69%;--b:83.3%"></i></div></div>
+        </div>
+        <div class="grp"><p class="label">Study</p>
+          <div class="row"><div><b>Syracuse</b><small>Industrial &amp; Interaction Design</small></div><div class="track"><i class="bar st open-l" style="--a:0%;--b:69%"></i></div></div>
+          <div class="row"><div><b>Stanford, online</b><small>UX Design for AI Products</small></div><div class="track"><i class="bar st" style="--a:69%;--b:76.2%"></i></div></div>
+          <div class="row"><div><b>Parsons</b><small>Master’s in UI/UX design</small></div><div class="track"><i class="bar st" style="--a:73.8%;--b:97.6%"></i></div></div>
+        </div>
+      </div>
+      <div class="skl rv">
+        <p class="label">Supporting skills</p>
+        <ul class="list" style="margin-top:16px">
+          <li><svg aria-hidden="true"><use href="#i-code"/></svg><span class="nb">Front-end</span></li>
+          <li><svg aria-hidden="true"><use href="#i-swatch"/></svg>Branding</li>
+          <li><svg aria-hidden="true"><use href="#i-film"/></svg>Motion</li>
+          <li><svg aria-hidden="true"><use href="#i-deck"/></svg>Pitch decks</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Contact ============ -->
-<section class="contact" id="contact" data-tone="dark">
-  <div class="contact-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap contact-inner">
-    <p class="eyebrow reveal">Contact</p>
-    <h2 class="contact-title reveal">Let’s build <span class="grad">what’s next.</span></h2>
-    <p class="section-lead reveal">I’m looking for a full-time UI/UX or product design role. Tell me what you’re building.</p>
-    <div class="contact-actions reveal">
-      <div class="email-pill">
-        <a class="email-link" href="mailto:matiasindacochea@outlook.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>matiasindacochea@outlook.com</span></a>
-        <button class="email-copy" type="button" data-copy="matiasindacochea@outlook.com" aria-label="Copy email address"><svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic ic-done" aria-hidden="true"><use href="#i-check"/></svg></button>
-      </div>
-      <a class="btn btn-glass magnetic" href="tel:+14257852519" aria-label="Call or text (425) 785-2519"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(425) 785-2519</a>
-      <a class="btn btn-glass magnetic" href="https://www.linkedin.com/in/matias-indacochea-104a54250/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      <a class="btn btn-glass magnetic" href="assets/docs/Matias-Indacochea-Resume.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Resume</a>
-    </div>
-    <p class="contact-note reveal">I reply within a day, usually the same one.</p>
+<!-- CONTACT -->
+<section class="screen contact" id="contact" aria-labelledby="t-contact">
+  <div class="wrap">
+    <p class="label rv">Contact</p>
+    <h2 class="headline rv" id="t-contact"><span>Available for <span class="nb">full-time</span></span> <span class="soft">starting May&nbsp;2027.</span></h2>
+    <p class="lead rv">Based in New York, open to relocating.</p>
+    <div class="acts rv"><a class="btn" href="mailto:matiasindacochea@outlook.com">Email</a><a class="link" href="https://www.linkedin.com/in/matias-indacochea-104a54250">LinkedIn</a></div>
   </div>
 </section>
-
 </main>
 
-<footer class="footer" data-tone="dark">
-  <div class="wrap footer-inner">
-    <a class="footer-brand" href="#top" aria-label="Back to top">
-      <svg viewBox="0 0 112.5 95.04" aria-hidden="true"><use href="#mi"/></svg>
-      <span>Matias Indacochea</span>
-    </a>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="#work">Work</a>
-      <a href="https://www.linkedin.com/in/matias-indacochea-104a54250/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Indo1919" target="_blank" rel="noopener">GitHub</a>
-      <a href="brand/">Identity</a>
-      <a href="assets/docs/Matias-Indacochea-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-    <p class="footer-fine"><span>© 2026 Matias Indacochea. AI Native iOS is an independent concept and isn’t affiliated with or endorsed by Apple. Scowtt’s current logo and website were made later by a design team and aren’t shown here. Names and data inside the prototypes are fictional.</span></p>
-  </div>
+<footer class="wrap foot">
+  <div class="foot-links"><a href="#top">Matias Indacochea</a><a href="assets/docs/Matias-Indacochea-Resume.pdf">Resume</a><a href="mailto:matiasindacochea@outlook.com">Email</a><a href="tel:+14257852519">(425) 785-2519</a><a href="https://www.linkedin.com/in/matias-indacochea-104a54250">LinkedIn</a></div>
+  <p class="legal" data-nocount>© 2026 Matias Indacochea. Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. AI Native iOS is an independent concept, not affiliated with or endorsed by Apple. Names and data in the screenshots and prototypes are fictional.</p>
 </footer>
 
-<!-- ============ Live preview sheet ============ -->
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
-  <div class="sheet-backdrop" data-close></div>
-  <div class="sheet-panel">
-    <div class="sheet-bar">
-      <span class="lights"><button type="button" class="light-close" data-close aria-label="Close preview"></button><i></i><i></i></span>
-      <p class="sheet-title" id="sheet-title">Halo</p>
-      <span class="sheet-url"></span>
-      <div class="sheet-actions">
-        <a class="btn btn-glass btn-sm sheet-open" href="#" target="_blank" rel="noopener"><span>Open in new tab</span> <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
-        <button class="sheet-x" type="button" data-close aria-label="Close preview"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-    </div>
-    <div class="sheet-body">
-      <div class="sheet-loading" aria-hidden="true"><span class="spinner"></span><span class="sheet-loading-text">Loading the live build</span></div>
-      <div class="sheet-frame"><iframe title="Live project preview"></iframe></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ Film player ============ -->
-<div class="sheet film" id="film" role="dialog" aria-modal="true" aria-label="Halo launch film" hidden>
-  <div class="sheet-backdrop" data-close></div>
-  <div class="film-panel">
-    <video controls playsinline preload="none"></video>
-    <button class="sheet-x film-x" type="button" data-close aria-label="Close film"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
-  </div>
-</div>
-
-<!-- ============ Matias's AI: the character and chat (feature "muse" in site.js, server in worker/) ============ -->
-<div class="muse" data-muse data-endpoint="https://matias-ai.matiasindacochea2004.workers.dev/chat" data-no-card>
-  <button class="muse-launch" type="button" aria-expanded="false" aria-controls="muse-panel" aria-label="Chat with mi, Matias's AI">
+<!-- ============ mi, Matias's AI: the character and chat (mi.js "muse", server in worker/), ported from the old homepage ============ -->
+<aside class="muse" aria-label="mi, Matias’s AI" data-muse data-endpoint="https://matias-ai.matiasindacochea2004.workers.dev/chat" data-base="" data-nocount>
+  <button class="muse-launch" type="button" aria-expanded="false" aria-controls="muse-panel" aria-label="Chat with mi, Matias’s AI">
     <span class="muse-status" aria-hidden="true"><span class="muse-status-text">Hi! I’m <span class="mi-name">mi</span>, Matias’s AI</span></span>
-    <span class="muse-orb"><svg class="muse-char" viewBox="-44 -88 200 200" aria-hidden="true" focusable="false"><path class="mc-mark" d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><g class="mc-orbit"><g class="mc-reach"><g class="mc-dot"><g class="mc-ball"><circle cx="103" cy="-21.54" r="9.5" fill="url(#mc-ball)"/><ellipse cx="99.6" cy="-25.4" rx="3.4" ry="2.4" fill="#fff" opacity=".5"/></g><path class="mc-spark" d="M103-37.5C104.6-27 106.3-25.2 117-21.54 106.3-17.9 104.6-16.1 103-5.5 101.4-16.1 99.7-17.9 89-21.54 99.7-25.2 101.4-27 103-37.5z" fill="url(#mc-ball)"/></g></g></g></svg></span>
+    <span class="muse-orb"><svg class="muse-char" viewBox="-77 -121 266 266" aria-hidden="true" focusable="false"><path class="mc-mark" d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><g class="mc-orbit"><g class="mc-reach"><g class="mc-dot"><g class="mc-ball"><circle cx="103" cy="-21.54" r="9.5" fill="#8F81E5"/></g><path class="mc-spark" d="M103-37.5C104.6-27 106.3-25.2 117-21.54 106.3-17.9 104.6-16.1 103-5.5 101.4-16.1 99.7-17.9 89-21.54 99.7-25.2 101.4-27 103-37.5z" fill="#8F81E5"/></g></g></g></svg></span>
   </button>
   <section class="muse-panel" id="muse-panel" role="dialog" aria-labelledby="muse-name" hidden>
     <header class="muse-head">
       <span class="muse-orb muse-orb-sm"></span>
       <div class="muse-title"><p class="muse-name" id="muse-name"><span class="mi-name">mi</span></p><p class="muse-sub">Matias’s AI · my work and how I think</p></div>
-      <button class="muse-x" type="button" aria-label="Close the chat"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button class="muse-x" type="button" aria-label="Close the chat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </header>
     <div class="muse-log" role="log" aria-live="polite">
       <div class="muse-msg ai"><p>Hi, I’m <span class="mi-name">mi</span>, Matias’s AI. Ask me how I work, how I think as a designer, or about my projects.</p></div>
       <div class="muse-msg ai"><p>Want a quick tour of my portfolio? My dot will show you the parts you can play with, like the working prototypes.</p></div>
     </div>
     <div class="muse-chips">
-      <button type="button" class="muse-chip muse-chip-tour" data-tour><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Give me a tour</button>
+      <button type="button" class="muse-chip muse-chip-tour" data-tour><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10.2-6.5a.5.5 0 0 0 0-.84L8.77 5.08A.5.5 0 0 0 8 5.5z" fill="currentColor"/></svg>Give me a tour</button>
       <button type="button" class="muse-chip">Tell me about yourself</button>
       <button type="button" class="muse-chip">Walk me through your process</button>
       <button type="button" class="muse-chip">Walk me through a project</button>
       <button type="button" class="muse-chip">How do you work with cross-functional teams?</button>
       <button type="button" class="muse-chip">How do you work with AI?</button>
+      <button type="button" class="muse-chip">When should AI act?</button>
+      <button type="button" class="muse-chip">What did you choose not to build?</button>
       <button type="button" class="muse-chip">How do you prototype?</button>
       <button type="button" class="muse-chip">How do you do user research?</button>
       <button type="button" class="muse-chip">How do you handle feedback?</button>
@@ -1046,31 +494,32 @@
       <button type="button" class="muse-chip">What kind of designer are you?</button>
     </div>
     <form class="muse-form" autocomplete="off">
-      <label class="sr" for="muse-in">Ask mi a question</label>
+      <label class="vh" for="muse-in">Ask mi a question</label>
       <input id="muse-in" class="muse-in" type="text" maxlength="600" placeholder="Ask me anything" enterkeyhint="send">
-      <button class="muse-send" type="submit" aria-label="Send"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="muse-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
     <p class="muse-foot">An AI version of me, so it can get things wrong. <a href="mailto:matiasindacochea@outlook.com">Email the real me</a>.</p>
   </section>
-</div>
+</aside>
 
-<!-- mi's tour (site.js "tour"): six stops down the page, each one something you can do (preview, jump, read, try, tap, pick),
-     offered by mi in the chat, never by default. One stop per item, in order: data-target gets the spotlight, data-dot is
-     where mi's dot lands (default: the target), data-id names the stop for analytics, the text is mine (first person,
-     facts from the page). "A || B": B when A doesn't fit on screen with the card. data-align="end": a stop taller than
-     the screen keeps its bottom in view. hint-fine / hint-touch pick words for a mouse or a finger; tour-wide shows only
-     over 700px (where callouts appear). A stop whose target is missing or hidden is skipped; check.py fails on it. -->
+<!-- mi's tour (mi.js "tour"): seven stops down this page, each one something to do (pick, click, download, watch, try,
+     try, read), offered by mi in the chat, never by default. One stop per item, in order: data-target gets the spotlight,
+     data-dot is where mi's dot lands (default: the target), data-id names the stop, the text is mi's (first person, facts
+     from the page). "A || B": B when A doesn't fit on screen with the card. data-align="end": a stop taller than the
+     screen keeps its bottom in view. hint-fine / hint-touch pick words for a mouse or a finger; tour-wide shows only over
+     700px. A stop whose target is missing or hidden is skipped. -->
 <ol class="tour-steps" data-tour-steps hidden>
-  <li data-target="#stage || #stage .stage-list" data-dot="#stage .stage-list" data-id="work" data-title="Four working products">Each project here is a working product. <span class="hint-fine">Hover one to preview it, click to open its case study.</span><span class="hint-touch">Tap one to open its case study.</span></li>
-  <li data-target="#halo .scene-visual" data-dot="#halo .film-steps" data-align="end" data-id="film" data-title="The product comes first">Every project leads with the product. Halo explains itself in a 36-second film. Pick a step under it to jump to that part.</li>
-  <li data-target="#halo .scene-segs" data-dot="#halo .seg-tabs" data-id="story" data-title="The story, in six tabs">Problem, Research, People, Market, Options and Learned. Each tab is a picture and a sentence, so a project reads in a minute.</li>
-  <li data-target="#halo .project-cta" data-id="live-app" data-title="Read it, or try it">“View case study” opens the full write-up. “Try it live” opens the working Halo app in a window, right on this page.</li>
-  <li data-target="#arriba .device-live .device-frame" data-id="prototype" data-title="Play with the prototype">This phone is the real Arriba Perú prototype. Tap the screen to use it. The AI Native iOS phone works the same way.<span class="tour-wide"> The numbered cards beside it zoom in on the details.</span></li>
-  <li data-target="#how-i-work .hiw-card" data-dot="#how-i-work .hiw-tabs" data-id="process" data-title="My process, as a map">Pick a project to watch the real route it took, loops included. My line leads, AI’s dotted line follows.</li>
+  <li data-target="#top .orb-wrap" data-id="ring" data-title="The work, on one ring">These are the products I’ve worked on, turning slowly on a ring. <span class="hint-fine">Hover a tile to pause it and see its name; click it to jump to that project.</span><span class="hint-touch">Tap a tile to jump to that project.</span></li>
+  <li data-target="#work .shelf" data-id="shelf" data-title="Five products, one shelf">Each card shows the work itself: Offerboard, Halo, Arriba Perú, AI Native iOS and my 2024 Scowtt console, rebuilt in 2026. <span class="hint-fine">Click one to go straight to it.</span><span class="hint-touch">Swipe through them and tap one to go straight to it.</span></li>
+  <li data-target="#offerboard .intro || #offerboard .acts" data-dot="#offerboard .badge" data-id="offerboard" data-title="Live on the App Store">Offerboard began as my own job search tool. Now it’s on the App Store with daily users. Get it from the badge, or open the case study to see how it got there.</li>
+  <li data-target="#halo .film || #halo .film .play" data-id="halo" data-title="Halo in 36 seconds">Halo writes your status updates in your voice, and one that names a teammate waits for you. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> the film to watch the 36-second explainer.<span class="tour-wide"> The Live demo beside it is the working app.</span></li>
+  <li data-target="#arriba .live" data-dot="#arriba .tap" data-align="end" data-id="arriba" data-title="Try the real prototype">I designed Arriba Perú with 15 domestic workers in Peru. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> Try it and the working prototype runs right inside this phone.</li>
+  <li data-target="#aiios .live" data-dot="#aiios .tap" data-align="end" data-id="aiios" data-title="AI under your thumb">AI Native iOS puts Ask or search in the iPhone dock, where your thumb already is. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> Try it to use the live concept on this phone.</li>
+  <li data-target="#scowtt .win || #scowtt .pins" data-id="scowtt" data-title="Scowtt, rebuilt">At Scowtt I went from intern to Head of Design. This 2026 rebuild of my 2024 console uses fictional data; its pins mark numbers first, an action on every alert and the meetings agents booked. Open View case study for the whole story.</li>
 </ol>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/mi.js?v=20261204c" defer></script>
+<script src="assets/js/home.js?v=20261207b" defer></script>
 
-<script src="assets/js/site.js?v=20261019f" defer></script>
 </body>
 </html>

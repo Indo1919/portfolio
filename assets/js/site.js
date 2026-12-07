@@ -1821,7 +1821,7 @@
     // my AI’s name in my violet wherever it introduces itself (only after "I’m" or "called", so Spanish "mi" stays plain)
     const nameMi = html => html.replace(/(I(?:&#39;|’|')m|called) mi\b/g, '$1 <span class="mi-name">mi</span>');
     // project names wear their project’s color in answers (styled only in my bubbles), so the reader never loses the thread
-    const PROJECT_TAGS = [["AI Native iOS", "p-aiios"], ["Arriba Perú", "p-arriba"], ["Arriba Peru", "p-arriba"], ["Halo", "p-halo"], ["Scowtt", "p-scowtt"]]
+    const PROJECT_TAGS = [["Offerboard", "p-offerboard"], ["AI Native iOS", "p-aiios"], ["Arriba Perú", "p-arriba"], ["Arriba Peru", "p-arriba"], ["Halo", "p-halo"], ["Scowtt", "p-scowtt"]]
       .map(([name, cls]) => [new RegExp(`\\b${name}(?![\\wà-ÿ])`, "g"), `<span class="${cls}">${name}</span>`]);
     const tagProjects = html => PROJECT_TAGS.reduce((h, [re, tag]) => h.replace(re, tag), html);
     let d = 0, doingTimer = 0, swapTimer = 0;
@@ -1844,13 +1844,13 @@
     let msgs = [];
     try { msgs = JSON.parse(sessionStorage.getItem("mi-ai-chat") || "[]").filter(m => m && m.role && m.content).slice(-12); } catch { msgs = []; }
     const save = () => { try { sessionStorage.setItem("mi-ai-chat", JSON.stringify(msgs.slice(-12))); } catch { /* private mode */ } };
-    const LABELS = { "work/halo/case-study.html": "the Halo case study", "work/arriba-peru/": "the Arriba Perú case study",
+    const LABELS = { "work/offerboard/": "the Offerboard case study", "work/halo/case-study.html": "the Halo case study", "work/arriba-peru/": "the Arriba Perú case study",
       "work/ai-native-ios/": "the AI Native iOS case study", "work/scowtt/": "the Scowtt case study",
       "assets/docs/Matias-Indacochea-Resume.pdf": "my resume" };
     const escapeHtml = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const linkify = t => escapeHtml(t)
       .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-      .replace(/\b(?:https?:\/\/(?:www\.)?matiasindacochea\.com\/)?(work\/(?:halo\/case-study\.html|arriba-peru\/|ai-native-ios\/|scowtt\/)|assets\/docs\/Matias-Indacochea-Resume\.pdf)/g,
+      .replace(/\b(?:https?:\/\/(?:www\.)?matiasindacochea\.com\/)?(work\/(?:offerboard\/|halo\/case-study\.html|arriba-peru\/|ai-native-ios\/|scowtt\/)|assets\/docs\/Matias-Indacochea-Resume\.pdf)/g,
         (m, path) => `<a href="${path}">${LABELS[path] || path}</a>`)
       .replace(/(^|[\s(])#(contact|work|about|process)\b/g, (m, pre, id) => `${pre}<a href="#${id}">${id === "contact" ? "contact" : id}</a>`)
       .replace(/\b([\w.+-]+@[\w-]+\.[\w.-]+\w)\b/g, '<a href="mailto:$1">$1</a>')

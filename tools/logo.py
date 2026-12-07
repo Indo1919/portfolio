@@ -66,9 +66,10 @@ def mark_svg(size="text", ink="currentColor", dot_fill=None, gid="mi-dot", pad=0
     )
 
 
-def icon_svg(size=512, light=False, rounded=True):
+def icon_svg(size=512, light=False, rounded=True, flat=False):
     """App icon / favicon: continuous-corner tile, Small optical size.
-    rounded=False gives a full-bleed square for iOS, which applies its own mask."""
+    rounded=False gives a full-bleed square for iOS, which applies its own mask.
+    flat=True: a plain white tile and a solid violet dot, the homepage's look since 2026-12-04."""
     s = SIZES["small"]
     g = geometry(s["stroke"], s["dot"])
     x, y, w, h = g["box"]
@@ -78,6 +79,14 @@ def icon_svg(size=512, light=False, rounded=True):
     ty = (size - h * scale) / 2 - y * scale + size * 0.02
     bg_top, bg_bot, ink = ("#FFFFFF", "#ECECEF", "#1D1D1F") if light else ("#2A2A2E", "#050505", "#FFFFFF")
     r = size * 0.225 if rounded else 0
+    if flat:
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">'
+            f'<rect width="{size}" height="{size}" rx="{r:g}" fill="#FFFFFF"/>'
+            f'<g transform="translate({tx:.2f} {ty:.2f}) scale({scale:.4f})">'
+            f'<path d="{g["d"]}" fill="none" stroke="#1D1D1F" stroke-width="{s["stroke"]:g}"/>'
+            f'<circle cx="{g["xi"]:g}" cy="{g["dcy"]:g}" r="{s["dot"]:g}" fill="#8F81E5"/></g></svg>'
+        )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">'
         f"<defs>{gradient('mi-dot')}"
@@ -104,6 +113,7 @@ def main():
         "mi-icon.svg": icon_svg(512),
         "mi-icon-light.svg": icon_svg(512, light=True),
         "mi-icon-fullbleed.svg": icon_svg(512, rounded=False),
+        "mi-icon-home.svg": icon_svg(512, flat=True),  # the homepage's favicon
     }
     for name, svg in files.items():
         (out / name).write_text(svg + "\n")

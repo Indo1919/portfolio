@@ -33,11 +33,18 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class _Server(socketserver.ThreadingTCPServer):
+    # socketserver's default listen queue is 5: with five Chromes loading pages at once, connections past it can be
+    # dropped and a deferred script (mi.js) never arrives, which reads like a broken page
+    request_queue_size = 128
+    daemon_threads = True
+    allow_reuse_address = True
+
+
 def serve(directory=ROOT):
     """Serve a folder on a free localhost port. Returns (server, port); call server.shutdown() when done."""
     handler = functools.partial(_Quiet, directory=str(directory))
-    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
-    httpd.daemon_threads = True
+    httpd = _Server(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, httpd.server_address[1]
 

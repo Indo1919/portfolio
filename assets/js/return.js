@@ -13,7 +13,7 @@
 
   const ga = document.createElement("script"); // Google Analytics, same as the homepage
   ga.async = true;
-  ga.src = new URL("assets/js/analytics.js?v=20261019d", base).href;
+  ga.src = new URL("assets/js/analytics.js?v=20261204b", base).href;
   document.head.appendChild(ga);
 
   const MARK = '<svg class="mark" viewBox="0 -31.04 112.5 95.04" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CECBF7"/><stop offset=".4" stop-color="#AEA6F0"/><stop offset=".72" stop-color="#8F81E5"/><stop offset="1" stop-color="#705DC8"/></linearGradient></defs><path d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="103" cy="-21.54" r="9.5" fill="url(#g)"/></svg>';
@@ -95,7 +95,7 @@
   @media print { .bar { display: none; } }
 </style>
 <nav class="bar" aria-label="Portfolio">
-  <a class="home hint" href="${base.href}#projects">${MARK}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Back to <span class="label-long">portfolio</span><span class="label-short">work</span></span></a>
+  <a class="home hint" href="${base.href}#work">${MARK}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Back to <span class="label-long">portfolio</span><span class="label-short">work</span></span></a>
 </nav>`;
   document.body.appendChild(host);
   const bar = root.querySelector(".bar");
@@ -128,7 +128,7 @@
           <div class="menu" role="menu">
             <p>All projects</p>
             ${projects.map((p, j) => `<a role="menuitem" href="${url(p)}" style="--c:${p.accent}"${j === i ? ' aria-current="page"' : ""}><span class="n">0${j + 1}</span>${p.name}</a>`).join("")}
-            <a role="menuitem" class="all" href="${base.href}#projects">${ICON.back}Back to the portfolio</a>
+            <a role="menuitem" class="all" href="${base.href}#work">${ICON.back}Back to the portfolio</a>
           </div>
         </span>
         ${step(next, "next")}`);

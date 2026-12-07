@@ -3,7 +3,7 @@
 A Cloudflare Worker that answers as Matias. Who he is and how he talks is a file in the site,
 `assets/data/persona.txt` (facts only from the site, the resume and Matias himself, plus the rules for answering).
 The worker reads it on each request (cached five minutes), so editing the voice is a normal push to GitHub.
-The homepage's chat (feature "muse" in `assets/js/site.js`) posts the conversation to `/chat` and streams the reply.
+The homepage's chat (feature "muse" in `assets/js/mi.js`) posts the conversation to `/chat` and streams the reply.
 Live at `https://matias-ai.matiasindacochea2004.workers.dev` (Cloudflare account of matiasindacochea2004@gmail.com).
 This folder is not published with the site.
 

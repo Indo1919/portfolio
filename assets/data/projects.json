@@ -3,6 +3,20 @@
   "site": "https://matiasindacochea.com/",
   "projects": [
     {
+      "slug": "offerboard",
+      "name": "Offerboard",
+      "anchor": "offerboard",
+      "accent": "#1F9D55",
+      "repo": "Indo1919/Offerboard",
+      "branch": "main",
+      "include": ["index.html", "assets/**", "cs/**"],
+      "inject": ["index.html"],
+      "shots": [
+        { "from_repo": "docs/screenshots/web-board.png", "out": "offerboard-hero.jpg", "smaller": [1200, 640] },
+        { "from_repo": "docs/screenshots/phone-today.png", "out": "offerboard-phone.jpg", "max": 1960 }
+      ]
+    },
+    {
       "slug": "halo",
       "name": "Halo",
       "anchor": "halo",
@@ -20,7 +34,8 @@
         "film/*.mp4",
         "film/*.jpg",
         "case-study.html",
-        "case-study/*.jpg"
+        "case-study/*.jpg",
+        "cs/**"
       ],
       "inject": ["index.html", "case-study.html"],
       "page": "case-study.html",
@@ -37,17 +52,17 @@
       "accent": "#E0483F",
       "repo": "Indo1919/Arriba-Peru",
       "branch": "main",
-      "include": ["index.html", "prototype.html"],
+      "include": ["index.html", "prototype.html", "cs/**"],
       "inject": ["index.html"],
       "embeds": [
         {
-          "what": "Android status bar inside the homepage phone (EMBED_CSS \"android-app\" in site.js)",
+          "what": "Android status bar inside the homepage phone when Try it loads the prototype (the data-embed=\"android-app\" CSS in assets/js/home.js)",
           "page": "prototype.html",
           "needs": ["innerWidth<=560", "header class=\"top\"", "id=\"devWrap\"", "class=\"sbar\"", "class=\"cam\"", "class=\"gest\"", "body.frameless .tb"],
           "homepage": "data-embed=\"android-app\""
         },
         {
-          "what": "the homepage phone opens on Home, which its callouts point at (?start=home in prototype.html)",
+          "what": "Try it opens the prototype on Home, the same screen as the homepage phone's still image (?start=home in prototype.html)",
           "page": "prototype.html",
           "needs": ["get('start')==='home'"],
           "homepage": "prototype.html?start=home"
@@ -72,19 +87,19 @@
       "accent": "#4C8DFF",
       "repo": "Indo1919/AI-Native-IOS",
       "branch": "main",
-      "include": ["index.html"],
+      "include": ["index.html", "cs/**"],
       "inject": ["index.html"],
       "embeds": [
         {
-          "what": "live phone on the homepage, cropped from this page's hero (data-crop in index.html)",
+          "what": "Try it on the homepage shows only this page's live phone screen (data-crop in index.html, read by assets/js/home.js)",
           "page": "index.html",
-          "needs": ["id=\"heroMount\"", "<div class=\"phone\">"],
-          "homepage": "data-crop=\"#heroMount .phone\""
+          "needs": ["id=\"heroMount\"", "class=\"ph-screen\""],
+          "homepage": "data-crop=\"#heroMount .ph-screen\""
         }
       ],
       "shots": [
         { "page": "index.html", "out": "aiios-hero.jpg", "smaller": [1200, 640], "wait": 5000 },
-        { "page": "index.html", "out": "aiios-phone.jpg", "wait": 5000, "crop": [1832, 320, 600, 1260] }
+        { "page": "index.html", "out": "aiios-phone.jpg", "wait": 5000, "crop": [1306, 284, 616, 1296] }
       ]
     },
     {
@@ -94,18 +109,18 @@
       "accent": "#8F86FF",
       "repo": "Indo1919/Scowtt",
       "branch": "main",
-      "include": ["index.html"],
+      "include": ["index.html", "cs/**"],
       "inject": ["index.html"],
       "shots": [
         {
           "page": "index.html", "out": "scowtt-product.jpg", "smaller": [1200, 640], "section": "product",
-          "css": "header.nav{display:none!important} #product .sh,#product .cmp-tabs{display:none!important} #product{padding-top:40px!important}",
-          "crop": [320, 80, 2240, 1398]
+          "css": ".nav{display:none!important} .rv{opacity:1!important;transform:none!important;transition:none!important} #product>.screen:first-child,#product .ch-head,#product .heads,#product .pair:not([data-k=home]),#product .pair figcaption,#product .pair .wf-fr{display:none!important} #product .screen{min-height:0!important;padding:40px 0 0!important} #product .pairs{display:block!important;max-width:none!important} #product .pair .pp{display:block!important;width:1000px!important;margin:0!important} #product .pair .fr{border-radius:0!important;box-shadow:none!important}",
+          "crop": [130, 177, 2000, 1248]
         },
         {
           "page": "index.html", "out": "scowtt-website.jpg", "smaller": [1200, 640], "section": "website",
-          "css": "header.nav{display:none!important} #website .sh,#website .qs{display:none!important} #website{padding-top:40px!important}",
-          "crop": [902, 342, 1591, 928]
+          "css": ".nav{display:none!important} .rv{opacity:1!important;transform:none!important;transition:none!important} #website .ch-head,#website .side{display:none!important} #website{min-height:0!important;padding:40px 0 0!important} #website .site{grid-column:1/-1!important} #website .site-desk{max-width:none!important;width:1000px!important} #website .browser{border-radius:0!important;box-shadow:none!important}",
+          "crop": [130, 264, 2000, 1166]
         }
       ]
     }

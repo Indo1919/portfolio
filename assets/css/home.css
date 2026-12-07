@@ -1,0 +1,629 @@
+/* ==========================================================================
+   Matias Indacochea · homepage (v5, light, one idea per screen)
+   Built from the approved v5 mock (2026-12-04).
+   The page's scripts are assets/js/home.js; mi (the chat and the tour) is assets/css/mi.css + assets/js/mi.js.
+   brand/ still loads the old assets/css/site.css; nothing here touches it.
+   ========================================================================== */
+/* ============ v5: one idea per screen. Tokens from the v2 refined system; v4 layout (1440, fluid gutters, 12 columns) ============ */
+:root{
+  --bg:#fff; --bg-2:#f5f5f7; --bg-3:#e8e8ed;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --dot:#86868b;
+  --violet:#8F81E5; --violet-ink:#5C4AAC;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --lift:0 30px 60px -30px rgba(0,0,0,.25);
+  --w:1440px; --gut:clamp(20px,4.5vw,72px); --gap:24px;
+  --spin:54s;
+}
+@media (min-width:1440px){:root{--gap:32px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%}
+html.js{scroll-behavior:smooth}
+html.snap{scroll-snap-type:y proximity}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:19px;line-height:1.5;letter-spacing:-.011em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance;font-weight:700}
+p,li,dd{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--violet-ink);outline-offset:2px;border-radius:8px}
+.wrap{width:min(var(--w),100% - 2*var(--gut));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.g12 > *{grid-column:1/-1}
+.nb{white-space:nowrap}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ screens: each one fills the viewport and settles (scroll-snap proximity); taller content just grows ============ */
+.screen{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:112px 0 80px;scroll-snap-align:start}
+.screen > .wrap{width:min(var(--w),100% - 2*var(--gut))}
+.gray{background:var(--bg-2)}
+@media (max-width:860px){.screen{padding:124px 0 72px}}
+@media (min-width:861px) and (max-height:760px){.screen{padding:84px 0 48px}}
+/* phones: room at the bottom so the floating mi button never sits on a screen's last line */
+@media (max-width:734px){.screen{padding-bottom:96px}}
+
+/* ============ type: per screen a title plus at most two sizes ============ */
+.label{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink-2)}
+.headline{font-size:clamp(36px,4.4vw,64px);line-height:1.06;letter-spacing:-.035em}
+.headline .soft{color:var(--ink-3)}
+.lead{font-size:24px;line-height:1.35;font-weight:500;color:var(--ink-2);letter-spacing:-.017em}
+@media (max-width:734px){.lead{font-size:19px}.label{font-size:14px}}
+
+/* ============ buttons and links ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.btn:hover{background:#000}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:17px;font-weight:600;color:var(--violet-ink);white-space:nowrap}
+.link::after{content:"›";font-size:19px;line-height:1;transform:translateY(-1px)}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link.ink{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+/* Apple's App Store badge: the official SVG, unmodified, 48px tall, with clear space around it, never animated */
+.badge,.badge img{transition:none;animation:none}
+.badge{display:inline-flex;padding:4px 0}
+.badge img{height:48px;width:auto}
+
+/* ============ nav ============ */
+.nav{position:fixed;top:16px;left:max(var(--gut),(100% - var(--w))/2);right:max(var(--gut),(100% - var(--w))/2);z-index:30;display:flex;align-items:center;padding:4px 4px 4px 16px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line)}
+.nav .home{display:flex;align-items:center;height:44px;padding-right:12px}
+.nav .home svg{height:20px;width:auto;color:var(--ink)}
+.nav .home + a.l{margin-left:auto}
+.nav a.l{display:inline-flex;white-space:nowrap;align-items:center;height:44px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.nav a.l:hover,.nav a.l.on{color:var(--ink)}
+.nav .cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:4px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.nav .menu{display:none;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600}
+.nav .menu svg{width:16px;height:16px}
+.nav .sheet{display:none}
+@media (max-width:860px){
+  .nav a.l{display:none}
+  .nav .menu{display:inline-flex;margin-left:auto}
+  .nav.open{border-radius:24px;flex-wrap:wrap;padding-bottom:8px;background:rgba(255,255,255,.96)}
+  .nav.open .sheet{display:grid;width:100%;padding:4px 12px 0 0}
+  .nav .sheet a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:600;border-top:1px solid var(--line)}
+}
+
+/* ============ product progress: five slim marks under the nav, shown only while a product is on screen ============ */
+.prog{position:fixed;top:76px;left:max(var(--gut),(100% - var(--w))/2);z-index:29;display:flex;align-items:center;gap:2px;padding:0 12px 0 10px;height:32px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.prog.vis{opacity:1;visibility:visible}
+.prog a{display:grid;place-items:center;width:24px;height:32px}
+.prog a i{display:block;width:16px;height:2px;border-radius:1px;background:var(--line-2);transition:background .3s,width .3s}
+.prog a[aria-current] i{width:22px;background:var(--ink)}
+.prog .pn{margin-left:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+/* from 861 the marks sit inside the nav pill, right after the mi mark, so they never cover a screen's content */
+@media (min-width:861px){.prog{top:26px;left:calc(max(var(--gut),(100% - var(--w))/2) + 60px);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:31}}
+@media (max-width:860px){.prog .pn{display:none}.prog{padding:0 6px}}
+
+/* ============ 1. SPLASH: mainly him, beside a slow orbit of his real product marks ============ */
+.splash{padding-bottom:96px}
+@media (max-width:860px){.splash{padding-top:100px}}
+.splash-g{align-items:center;row-gap:40px}
+.avail{font-size:17px;line-height:1.4;font-weight:600}
+.splash h1{margin-top:16px;font-size:min(15.5vw,72px);line-height:.98;letter-spacing:-.05em}
+.splash h1 span{display:block}
+.role{margin-top:16px;font-size:min(7.6vw,34px);line-height:1.1;font-weight:700;letter-spacing:-.035em}
+/* the schools: three short stacked lines at every width (one line never fits beside the orbit) */
+.schools{display:flex;flex-direction:column;gap:6px;margin-top:32px;font-size:17px;line-height:1.35}
+.schools li{white-space:nowrap}
+.schools b{font-weight:600;margin-right:6px}
+.schools span{color:var(--ink-2)}
+@media (max-width:734px){.schools{margin-top:24px}}
+@media (min-width:861px){
+  .me{grid-column:1/7}
+  .orb-wrap{grid-column:7/13}
+  .splash h1{font-size:min(7.4vw,13svh)}
+  .role{font-size:min(3.4vw,6svh)}
+}
+@media (min-width:1069px){
+  .me{grid-column:1/8}
+  .orb-wrap{grid-column:8/13}
+  .splash h1{font-size:min(9.2vw,15svh,148px)}
+  .role{font-size:min(3.4vw,6svh,52px)}
+  .schools{margin-top:min(44px,5svh)}
+}
+/* short phone screens (iPhone Duo cover in Safari is 382 x 580): tighter type and a smaller orbit, so the splash stays one screen */
+@media (max-width:860px) and (max-height:720px){
+  .splash{padding-top:84px;padding-bottom:52px}
+  .splash-g{row-gap:4px}
+  .splash h1{margin-top:12px;font-size:min(13vw,56px)}
+  .role{margin-top:12px;font-size:min(6.6vw,30px)}
+  .schools{margin-top:16px;gap:2px}
+}
+/* the scroll cue: a quiet round control at the bottom left */
+.cue{position:absolute;left:max(var(--gut),(100% - var(--w))/2);bottom:28px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink-2)}
+.cue svg{width:16px;height:16px}
+.cue:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.js .cue svg{animation:nudge 2.4s var(--ease) 1.2s 3}
+@keyframes nudge{50%{transform:translateY(4px)}}
+
+/* the orbit: five equal tiles on a tilted ring (rotateX 50deg) that turns once every 54s around an empty centre; every tile
+   counter-rotates so it always faces you. At 72deg apart the tiles never touch: the closest a pair can come on screen is
+   .30d centre to centre against .21d of tile. The ring line is a static sibling (a circle looks the same at every angle),
+   so nothing square turns. The front tile names itself (its label fades in as it comes round); any tile names itself on
+   hover or focus. It pauses on hover or focus, and stands still with reduced motion and in ?capture (html.js only) */
+.orb-wrap{display:flex;justify-content:center;overflow:clip;overflow-clip-margin:32px}
+.orb{--d:min(100vw - 2*var(--gut),52svh,420px);--tilt:50deg;--r:calc(var(--d)*.4);--s:calc(var(--d)*.17);--cy:calc(var(--d)*.34);position:relative;width:var(--d);height:calc(var(--d)*.76 + 28px);perspective:calc(var(--d)*3);perspective-origin:50% var(--cy)}
+@media (min-width:861px){.orb{--d:min(40vw,60svh)}}
+@media (min-width:1069px){.orb{--d:min(36vw,60svh,540px)}}
+/* short phone screens (iPhone Duo cover in Safari is 382 x 580): a smaller orbit, so the splash stays one screen */
+@media (max-width:860px) and (max-height:720px){.orb{--d:min(100vw - 2*var(--gut),34svh)}}
+.path{position:absolute;left:50%;top:var(--cy);width:calc(2*var(--r));height:calc(2*var(--r));margin:calc(-1*var(--r)) 0 0 calc(-1*var(--r));border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2);transform:rotateX(var(--tilt))}
+.orbit{position:absolute;left:50%;top:var(--cy);width:0;height:0;transform-style:preserve-3d;transform:rotateX(var(--tilt)) rotateZ(0deg)}
+.slot{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateZ(var(--a)) translateX(var(--r)) rotateZ(calc(-1*var(--a)))}
+.ot{position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);transform:rotateZ(0deg) rotateX(calc(-1*var(--tilt)));border-radius:22.37%}
+.ot .face{display:block;width:100%;height:100%;overflow:hidden;border-radius:22.37%;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 18px 30px -18px rgba(0,0,0,.35)}
+.ot .face img{width:100%;height:100%;object-fit:cover}
+/* tile faces: Arriba's burgundy fills the corners its rounder mask leaves; mi sits on white; AI Native iOS is a whole-phone thumbnail */
+.face.arr{background:#8E1E1C !important}
+.face.mi-f{display:grid !important;place-items:center;color:var(--ink)}
+.face.mi-f img{width:50% !important;height:auto !important;object-fit:contain !important}
+.face.thp{display:grid !important;place-items:center;background:var(--bg-2) !important}
+.face.thp > span{position:relative;display:block;height:84%;aspect-ratio:1350/2760}
+.face.thp img{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-fit:cover;object-position:top;border-radius:13.9%/6.4%}
+.face.thp > span::after{content:"";position:absolute;inset:0;background:url(../img/home/iphone18-silver.png) 0 0/100% 100% no-repeat}
+.ot .lbl{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink);opacity:0;transition:opacity .2s}
+.slot.front .lbl{opacity:1}
+.ot:hover .lbl,.ot:focus-visible .lbl{opacity:1 !important}
+.ot:focus-visible{outline-offset:4px;border-radius:24%}
+.js .orbit{animation:orbit var(--spin) linear infinite}
+.js .ot{animation:face var(--spin) linear infinite}
+.js .ot .lbl{animation:front var(--spin) linear infinite;animation-delay:calc(var(--p) * var(--spin) * -1)}
+@keyframes orbit{from{transform:rotateX(var(--tilt)) rotateZ(0deg)}to{transform:rotateX(var(--tilt)) rotateZ(360deg)}}
+@keyframes face{from{transform:rotateZ(0deg) rotateX(calc(-1*var(--tilt)))}to{transform:rotateZ(-360deg) rotateX(calc(-1*var(--tilt)))}}
+/* progress p = the tile's angle / 360; the front of the ring is 90deg (p .25): the label fades in from 54deg, shows fully from 68deg to 112deg */
+@keyframes front{0%,15%{opacity:0}19%,31%{opacity:1}35%,100%{opacity:0}}
+.orb:hover .orbit,.orb:hover .ot,.orb:hover .lbl,.orb:focus-within .orbit,.orb:focus-within .ot,.orb:focus-within .lbl{animation-play-state:paused}
+
+/* ============ 2. STATEMENT + INDEX ============ */
+/* Matias (2026-11-30): leave about 10% of the next screen visible under the splash, so it's clear the page scrolls.
+   The splash is 90svh; the statement starts 32px into its screen, so its first line shows in that strip. When it's the
+   snapped screen, scroll-margin keeps the headline clear of the fixed nav. */
+.splash{min-height:90svh}
+#work{min-height:auto;justify-content:flex-start;padding-top:12px;padding-bottom:max(96px,12svh);scroll-margin-top:72px}
+@media (max-width:860px){#work{padding-top:24px;scroll-margin-top:84px}}
+/* phones: a slightly smaller orbit and tighter splash spacing, so the splash fits in 90% of the screen and the peek shows */
+@media (max-width:860px) and (min-height:721px){
+  .splash{padding-top:92px;padding-bottom:20px}
+  .splash-g{row-gap:16px}
+  .orb{--d:min(100vw - 2*var(--gut),34svh,420px)}
+  /* on phones the peek of the next screen is the scroll cue */
+  .cue{display:none}
+}
+/* short phone screens (iPhone Duo cover, 382 x 580 in Safari): the same peek */
+@media (max-width:860px) and (max-height:720px){
+  .splash{padding-bottom:10px}
+  .orb{--d:min(100vw - 2*var(--gut),29svh)}
+  .cue{display:none}
+}
+/* Selected work: a short intro, then a shelf of five product cards. Each card: the real mark, the name, a few words, and
+   the real product rising from the card's bottom edge (the Apple-framed iPhone for Offerboard, the Android phone for Arriba,
+   the AI Native iOS phone, a browser window for Halo and Scowtt). Below 1069px the shelf swipes sideways. */
+#work .label + .proof{margin-top:12px}
+.proof{max-width:24ch;font-size:clamp(30px,3.6vw,54px);line-height:1.08;letter-spacing:-.035em}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-top:min(56px,6svh)}
+.shelf > li{min-width:0}
+.pc{position:relative;display:block;height:min(430px,48svh);padding:24px;border-radius:28px;background:var(--bg-2);overflow:hidden;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.pc:hover,.pc:focus-visible{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(0,0,0,.4)}
+.pc-top{position:relative;z-index:1;display:block}
+.pc-ic{display:block;width:56px;height:56px;border-radius:22.37%;box-shadow:0 0 0 1px var(--line-2);object-fit:cover}
+.pc b{display:block;margin-top:16px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.pc small{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--ink-2);text-wrap:balance}
+/* the product visual: phones stand up from the card's bottom edge, most of the device in view; web apps sit in a slim
+   browser window that fills the card's lower part. Every visual starts on the same line under the card's text. */
+.pc{--vt:172px}
+.pc-dev{position:absolute;left:50%;top:var(--vt);width:58%;transform:translateX(-50%);transition:transform .6s var(--ease)}
+.pc:hover .pc-dev,.pc:focus-visible .pc-dev{transform:translate(-50%,-8px)}
+.pc-dev > span{display:block;width:100%}
+.pc-dev.web{left:16px;right:16px;bottom:0;width:auto;transform:none;border-radius:14px 14px 0 0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 18px 36px -24px rgba(0,0,0,.35)}
+.pc:hover .pc-dev.web,.pc:focus-visible .pc-dev.web{transform:translateY(-8px)}
+.pc-dev.web .wbar{display:flex;align-items:center;gap:5px;height:22px;padding:0 10px;background:#fff;border-bottom:1px solid var(--line)}
+.pc-dev.web .wbar i{width:7px;height:7px;border-radius:50%;background:#e3e3e8}
+.pc-dev.web img{display:block;width:100%;height:calc(100% - 22px);object-fit:cover;object-position:left top}
+.pc-dev.web.dark .wbar{background:#111214;border-bottom-color:#26272b}
+.pc-dev.web.dark .wbar i{background:#3a3b40}
+.pc-dev.web.dark{background:#111214}
+.pc-dev.web.dark img{object-fit:contain;object-position:center top}
+@media (max-width:734px){.pc{--vt:156px}}
+@media (min-width:1069px) and (max-height:760px){.pc{--vt:148px}}
+@media (max-width:1068px){
+  .shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 12px;scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .shelf > li{flex:none;width:clamp(220px,30vw,280px);scroll-snap-align:start}
+  .pc{height:380px}
+}
+@media (max-width:734px){
+  .shelf{margin-top:32px}
+  .shelf > li{width:min(68vw,280px)}
+  .pc{height:360px;padding:20px;border-radius:22px}
+  .pc b{font-size:19px}
+}
+@media (min-width:1069px) and (max-height:760px){.pc{height:min(360px,54svh)}.pc-ic{width:48px;height:48px}.pc b{margin-top:12px}}
+
+/* ============ 3. PRODUCTS: an intro screen (mark, number, name, line, credit, actions | one big visual), then what changed ============ */
+.pg{align-items:center;row-gap:48px}
+@media (min-width:861px){.pg .intro{grid-column:1/5}.pg .visual{grid-column:5/13}}
+.mark{display:block;width:72px;height:72px;margin-bottom:24px;border-radius:22.37%;box-shadow:0 0 0 1px var(--line-2);overflow:hidden}
+.kicker{font-size:17px;font-weight:600;color:var(--ct,var(--c))}
+.p-title{margin-top:4px;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.04em}
+.p-line{margin-top:16px;font-size:clamp(19px,1.7vw,24px);line-height:1.35;font-weight:500;color:var(--ink-2);letter-spacing:-.017em}
+.credit{margin-top:16px;font-size:17px;font-weight:600;color:var(--ink-2)}
+.judg{margin-top:12px;max-width:34ch;font-size:15px;line-height:1.4;color:var(--ink-2);text-wrap:pretty}
+.judg b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:980px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font-size:13px;font-weight:600;color:var(--ink)}
+.intro .acts{margin-top:32px}
+@media (max-width:734px){.mark{width:56px;height:56px;margin-bottom:16px}}
+@media (min-width:861px) and (max-height:760px){.mark{width:56px;height:56px;margin-bottom:16px}.intro .acts{margin-top:24px}}
+.visual{position:relative}
+.visual.center{display:flex;justify-content:center}
+
+/* frames */
+.win{position:relative;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--lift)}
+.win .bar{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-bottom:1px solid var(--line);background:#fff}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#e3e3e8}
+.win .bar span{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;color:var(--ink-2);white-space:nowrap}
+@media (max-width:734px){.win{border-radius:18px}.win .bar{height:36px;padding:0 12px}.win .bar i{width:8px;height:8px}}
+/* Apple's official iPhone 18 Pro frame (Silver), unmodified, over the real App Store screenshot.
+   Under every framed screen (image or live iframe), a dark plate 1 px larger on every side, hidden by the bezel: the screen is
+   pixel-snapped and the frame isn't, so without it a light hairline can show between a dark screen and the frame. The iPhone screens
+   are rounded so they don't reach past the frame's rounded corners */
+.iphone{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 30px 34px rgba(0,0,0,.16))}
+.iphone::before,.aiphone::before,.sys .th.ph::before{content:"";position:absolute;left:calc(5.3333% - 1px);top:calc(2.5% - 1px);width:calc(89.3333% + 2px);height:calc(95% + 2px);border-radius:13.9%/6.4%;background:#0b0b0c}
+.iphone img{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-fit:cover;object-position:top;border-radius:13.9%/6.4%}
+.iphone::after{content:"";position:absolute;inset:0;background:url(../img/home/iphone18-silver.png) center/100% 100% no-repeat;pointer-events:none}
+/* the showcase: the iPhone 18 stays primary (two of three frames, and the largest in the middle); the iPhone Duo's cover
+   screen takes the third place, its frame at the same pixel scale as the iPhone 18's (1574 vs 1350 px wide) */
+.trio{--sw:min(26%,24svh);display:flex;align-items:flex-end;gap:4%}
+.trio .iphone{flex:none;width:var(--sw)}
+.trio .iphone.mid{width:min(31%,28.6svh)}
+@media (max-width:860px){.trio{--sw:26%}.trio .iphone.mid{width:31%}}
+/* iPhone Duo: Apple's Star White frame (cover screen, closed), unmodified */
+.duo-c{position:relative;flex:none;width:calc(var(--sw) * 1.166);aspect-ratio:1574/2194;filter:drop-shadow(0 30px 34px rgba(0,0,0,.14))}
+.duo-c::before{content:"";position:absolute;left:calc(5.5909% - 1px);top:calc(3.6463% - 1px);width:calc(88.8183% + 2px);height:calc(92.7074% + 2px);background:#0b0b0c}
+.duo-c .scr{position:absolute;left:5.5909%;top:3.6463%;width:88.8183%;height:92.7074%;object-fit:cover}
+.duo-c .bz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Android (Arriba) and the AI Native iOS prototype's own phone */
+.android{position:relative;display:block;width:100%;aspect-ratio:1205/2535;filter:drop-shadow(0 22px 26px rgba(0,0,0,.16))}
+/* Arriba: Google's Pixel 10 frame (Android Studio device art, Apache 2.0; neutral obsidian copy), PNG 1205x2535 with the screen at
+   x 59-1138, y 55-2478 (1080x2424 = a 412x925 dp screen). The frame sits on top of a 3x capture of that screen. */
+.android::before{content:"";position:absolute;left:calc(4.8963% - 1px);top:calc(2.1696% - 1px);width:calc(89.6266% + 2px);height:calc(95.6213% + 2px);border-radius:7.2%/3.2%;background:#0b0b0c}
+.android > img:not(.bz){position:absolute;left:4.8963%;top:2.1696%;width:89.6266%;height:95.6213%;object-fit:cover;object-position:top;border-radius:7.2%/3.2%}
+.android > .bz{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+/* AI Native iOS: Apple's iPhone 18 Pro frame (Silver), unmodified, over a screen-only capture of the prototype (402 x 874 pt at 3x) */
+.aiphone{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 30px 34px rgba(0,0,0,.16))}
+.aiphone img{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-fit:cover;object-position:top;border-radius:13.9%/6.4%}
+.aiphone::after{content:"";position:absolute;inset:0;background:url(../img/home/iphone18-silver.png) 0 0/100% 100% no-repeat;pointer-events:none}
+.live{position:relative;display:flex;flex-direction:column;align-items:center;width:min(300px,62vw,29svh)}
+.live > .android,.live > .aiphone{width:100%}
+.tap{display:inline-flex;align-items:center;gap:8px;height:48px;margin-top:24px;padding:0 24px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line-2);font-size:17px;font-weight:600;white-space:nowrap}
+.tap[hidden]{display:none}
+.tap svg{width:20px;height:20px}
+.tap:hover{box-shadow:0 0 0 1px var(--ink)}
+.live iframe{position:absolute;border:0;background:#fff}
+/* the live prototype runs at the Pixel's own 412x925 dp, scaled into the screen hole (--k is set when Try it loads it). It has no
+   background of its own: the still shows through until the prototype paints, and nothing light can show at its edge (the plate backs it) */
+.android iframe{left:4.8963%;top:2.1696%;width:412px;height:925px;border-radius:33px;background:transparent;transform-origin:0 0;transform:scale(var(--k,.6))}
+.aiphone iframe{left:0;top:0;width:1440px;height:900px;transform-origin:0 0;visibility:hidden;background:transparent}
+@media (min-width:861px) and (max-height:760px){.live{width:min(300px,26svh)}.tap{margin-top:16px;height:44px}}
+@media (max-width:860px){.live{width:min(260px,58vw)}}
+/* Halo's film frame */
+.film{position:relative;display:block;padding:12px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--lift);max-width:calc((100svh - 240px) * 1.7)}
+.film img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.play{position:absolute;left:44px;bottom:44px;display:flex;align-items:center;gap:16px}
+.play i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.play i::before{content:"";margin-left:4px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.play b{font-size:17px;font-weight:600;line-height:1.25}
+@media (min-width:735px) and (max-width:1100px){.play{left:auto;right:28px;bottom:28px}}
+.film .crop{display:block}.film .crop2{display:none}
+@media (max-width:734px){
+  .film{padding:8px;border-radius:18px;max-width:none}
+  .film .crop{display:none}
+  .film .crop2{display:block;overflow:hidden;border-radius:12px}
+  .crop2 > span{display:block;overflow:hidden}
+  .crop2 img{max-width:none;border-radius:0}
+  .crop2 .c-h{aspect-ratio:1180/95}.crop2 .c-h img{width:162.71%;margin:-4.661% 0 0 -31.356%}
+  .crop2 .c-c{aspect-ratio:830/515}.crop2 .c-c img{width:231.33%;margin:-27.71% 0 0 -120.48%}
+  .play{position:static;padding:12px 8px 4px;gap:12px}.play i{width:44px;height:44px}.play i::before{border-left-width:13px;border-top-width:8px;border-bottom-width:8px}
+}
+/* Scowtt's console */
+.console{max-width:calc((100svh - 280px) * 1.48)}
+.console.site{max-width:calc((100svh - 280px) * 1.9)}
+.console img{width:100%}
+.cimg{position:relative}
+/* two numbered pins on the console, explained in one row under it */
+.pin{position:absolute;display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;font-style:normal;box-shadow:0 0 0 3px #fff}
+.pins{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:24px;max-width:calc((100svh - 280px) * 1.48)}
+.pins li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.pins .pin{position:static;margin:0;flex:none;box-shadow:none}
+@media (max-width:734px){.pin{width:24px;height:24px;margin:-12px 0 0 -12px;box-shadow:0 0 0 2px #fff}.pins{margin-top:16px}.pins li{font-size:14px}}
+.fict{margin-top:12px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+/* Scowtt: on phones the console is too small for pins on it; the numbered list under it carries them */
+@media (max-width:734px){#scowtt .cimg .pin{display:none}.fict{margin-top:8px}}
+
+/* ============ what changed: the turning point (before, the reason on an arrow, after) + at most one supporting row ============ */
+.tp{margin-bottom:24px;font-size:17px;line-height:1.3;font-weight:600;color:var(--ct,var(--c))}
+.cg{align-items:start;row-gap:56px}
+@media (min-width:861px){.cg .main{grid-column:1/8}.cg .side{grid-column:9/13}}
+.ba{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.ba .b{grid-column:1/6}.ba .a{grid-column:8/13}
+.ba .k{grid-row:1;display:flex;align-items:center;gap:12px;min-height:32px;margin-bottom:16px;font-size:17px;font-weight:600;color:var(--ink-2)}
+.ba .k img{width:32px;height:32px;border-radius:22.37%;box-shadow:0 0 0 1px var(--line-2)}
+.ba .k.a{color:var(--ct,var(--c))}
+.ba .pic{grid-row:2}
+.ba .t{grid-row:3;margin-top:16px;font-size:17px;line-height:1.35;font-weight:600;text-wrap:balance}
+.ba .t small{display:block;margin-top:2px;font-size:17px;font-weight:400;color:var(--ink-2)}
+.ba .why{grid-column:6/8;grid-row:2;align-self:center}
+.why q{display:block;quotes:none;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.why .arr{position:relative;display:block;height:2px;margin:16px 4px 12px 0;background:var(--c)}
+.why .arr::after{content:"";position:absolute;right:-1px;top:-5px;width:10px;height:10px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:rotate(45deg)}
+.why .ev{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink-2)}
+.pic.shot{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--lift)}
+.pic.shot img{width:100%}
+.pic.dia{display:grid;place-items:center;min-height:220px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+/* phones side by side: the drawn one and the real one at the same size */
+.ba.ph{grid-template-columns:repeat(8,minmax(0,1fr))}
+.ba.ph .b{grid-column:1/4}.ba.ph .a{grid-column:6/9}.ba.ph .why{grid-column:4/6}
+.ba.ph .pic{width:min(240px,100%,24svh)}
+.ba .pic.dia{align-self:stretch}
+/* inside the 7-column main area, the reason sits above the pair, so the phones get the width */
+.cg .ba .why{grid-column:1/-1;grid-row:1;margin:0 0 32px;max-width:24ch;align-self:start}
+.cg .ba .k{grid-row:2}.cg .ba .pic{grid-row:3}.cg .ba .t{grid-row:4}
+.cg .ba.ph .b{grid-column:1/5}.cg .ba.ph .a{grid-column:5/9}
+.cg .ba:not(.ph) .b{grid-column:1/7}.cg .ba:not(.ph) .a{grid-column:7/13}
+/* from 1069 the reason goes back between the pair, so the screen stays one screen tall */
+@media (min-width:1069px){
+  .cg .ba .why{grid-column:6/8;grid-row:2;margin:0;align-self:center}
+  .cg .ba.ph .why{grid-column:4/6;margin-top:-24px}
+  .cg .ba .k{grid-row:1}.cg .ba .pic{grid-row:2}.cg .ba .t{grid-row:3}
+  .cg .ba:not(.ph) .b{grid-column:1/6}.cg .ba:not(.ph) .a{grid-column:8/13}
+  .cg .ba.ph .b{grid-column:1/4}.cg .ba.ph .a{grid-column:6/9}
+  .cg .ba .why q{font-size:19px}
+}
+@media (min-width:735px) and (max-width:1068px){
+  .ba .why{grid-column:1/-1;grid-row:1;margin:0 0 28px;max-width:28ch;align-self:start}
+  .ba .k{grid-row:2}.ba .pic{grid-row:3}.ba .t{grid-row:4}
+  .ba .b{grid-column:1/7}.ba .a{grid-column:7/13}
+}
+@media (max-width:734px){
+  .ba,.ba.ph{grid-template-columns:1fr 1fr;column-gap:16px}
+  .ba .b,.cg .ba .b,.ba.ph .b{grid-column:1 !important}.ba .a,.cg .ba .a,.ba.ph .a{grid-column:2 !important}
+  .ba .why{grid-column:1/-1 !important;grid-row:1 !important;margin:0 0 24px;max-width:none}
+  .ba .k{grid-row:2 !important;font-size:14px;margin-bottom:12px;min-height:0}
+  .ba .k img{width:24px;height:24px}
+  .ba .pic{grid-row:3 !important}
+  .ba .t{grid-row:4 !important;font-size:14px}
+  .ba .t small{font-size:14px}
+  .why q{font-size:19px}.why .ev{font-size:14px}
+  .pic.shot{border-radius:12px}
+  .pic.dia{min-height:160px}
+  /* screenshots (not phones) stack full width so they stay readable: before, then the reason, then after */
+  .ba:not(.ph){grid-template-columns:1fr}
+  .ba:not(.ph) .b,.ba:not(.ph) .a{grid-column:1 !important}
+  .ba:not(.ph) .k.b{grid-row:1 !important}.ba:not(.ph) .pic.b{grid-row:2 !important}.ba:not(.ph) .t.b{grid-row:3 !important}
+  .ba:not(.ph) .why{grid-row:4 !important;margin:32px 0}
+  .ba:not(.ph) .k.a{grid-row:5 !important}.ba:not(.ph) .pic.a{grid-row:6 !important}.ba:not(.ph) .t.a{grid-row:7 !important}
+  .ba:not(.ph) .t{font-size:17px}.ba:not(.ph) .t small{font-size:17px}
+}
+/* drawn Android phone (Arriba): pay leads, rights left as a footer link */
+.sk-and{position:relative;width:100%;aspect-ratio:1205/2535;border-radius:11%/5.1%;background:#fff;box-shadow:inset 0 0 0 1.8px var(--dot)}
+.sk-and > i{position:absolute;display:block;font-style:normal}
+.sk-pay{left:8%;right:8%;top:8%;height:17%;padding:10px 12px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--dot);font-size:14px;font-weight:600;color:var(--ink-2)}
+.sk-ln{left:8%;width:84%;height:2.4%;border-radius:999px;background:#e8e8ed}
+.sk-ln.s{width:56%}
+.sk-and .sk-ln:nth-child(2){top:31%}.sk-and .sk-ln:nth-child(3){top:37%}.sk-and .sk-ln:nth-child(4){top:43%}.sk-and .sk-ln:nth-child(5){top:49%}
+.sk-ft{left:0;right:0;bottom:4%;height:8%;display:grid;place-items:center;border-top:1.5px solid var(--line-2)}
+.sk-ft span{padding:2px 10px;border-radius:999px;box-shadow:0 0 0 2.5px var(--c);font-size:14px;font-weight:600;color:var(--c)}
+/* drawn iPhone (AI Native iOS version 1): app grid, the AI bar, a dock of eight apps that could all change */
+.sk-ios{position:relative;width:100%;aspect-ratio:1350/2760;border-radius:16.3%/7.97%;background:#fff;box-shadow:inset 0 0 0 1.8px var(--dot)}
+.sk-grid{position:absolute;left:11%;right:11%;top:11%;display:grid;grid-template-columns:repeat(4,1fr);gap:12%}
+.sk-grid i,.sk-dock i{display:block;aspect-ratio:1;border-radius:24%;box-shadow:inset 0 0 0 1.5px var(--dot)}
+.sk-bar{position:absolute;left:9%;right:9%;bottom:23%;height:6%;border-radius:999px;box-shadow:inset 0 0 0 1.8px var(--ink)}
+.sk-bar i{position:absolute;left:10%;top:50%;width:46%;height:2px;margin-top:-1px;background:var(--dot)}
+.sk-dock{position:absolute;left:6%;right:6%;bottom:3.5%;height:17%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px 10%;align-content:center;padding:4% 6%;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--dot)}
+.sk-dock i{box-shadow:none;border:1.5px dashed var(--c);height:100%;aspect-ratio:auto}
+/* a ring on the real screen marks what changed */
+.ring{position:absolute;z-index:1;display:block;border-radius:12%/9%;box-shadow:0 0 0 2.5px var(--c),0 0 0 5px rgba(255,255,255,.85);pointer-events:none}
+.ring.sq{border-radius:28%}
+/* drawn flow (Halo before testing): the draft goes straight to the team */
+.ba .pic.dia.hxw{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;align-self:start}
+.hx,.hx-l{display:grid;grid-template-columns:112px 88px 112px;align-items:center;justify-items:center}
+.hx-doc{display:flex;flex-direction:column;gap:10px;width:84px;height:104px;padding:18px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--dot)}
+.hx-doc i{display:block;height:6px;border-radius:3px;background:#d2d2d7}
+.hx-doc i:nth-child(2){width:70%}
+.hx-arr{position:relative;width:64px;height:1.5px;background:var(--ink-2)}
+.hx-arr::after{content:"";position:absolute;right:-1px;top:-4px;width:8px;height:8px;border-top:1.5px solid var(--ink-2);border-right:1.5px solid var(--ink-2);transform:rotate(45deg)}
+.hx-team svg{width:104px}
+.hx-l span{font-size:17px;font-weight:600;color:var(--ink-2)}
+.hx-l span:last-child{grid-column:3}
+@media (max-width:734px){.ba .pic.dia.hxw{padding:20px 12px;gap:12px}.hx,.hx-l{grid-template-columns:88px 64px 88px}.hx-doc{width:64px;height:80px;padding:14px 10px;gap:8px}.hx-arr{width:44px}.hx-team svg{width:80px}.hx-l span{font-size:14px}}
+/* Scowtt: the turning point as one sentence, then the product in the order it works */
+.tp-line{max-width:28ch;font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.025em}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);margin-top:min(56px,6svh)}
+.flow li{position:relative}
+.flow .n{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;font-weight:700}
+.flow li:last-child .n{background:var(--ct)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:52px;right:calc(12px - var(--gap));top:19.25px;height:1.5px;background:var(--dot)}
+.flow b{display:block;margin-top:20px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.flow span{display:block;margin-top:4px;font-size:17px;line-height:1.4;color:var(--ink-2);text-wrap:balance}
+@media (max-width:734px){.flow{grid-template-columns:1fr 1fr;row-gap:32px;column-gap:16px;margin-top:40px}.flow li:nth-child(2n)::after{display:none}.flow b{font-size:17px}.flow span{font-size:14px}}
+
+/* supporting rows */
+.side .label{margin-bottom:16px}
+.side .label ~ .label{margin-top:48px}
+.list li{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list svg{flex:none;width:24px;height:24px;color:var(--ink-2)}
+.list .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.own dt{margin-top:20px;font-size:17px;font-weight:600;color:var(--ink-2)}
+.own dt:first-child{margin-top:0}
+.own dd{margin-top:2px;font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
+@media (max-width:734px){.list li,.own dd{font-size:17px}.own dt{font-size:14px}}
+/* Offerboard's origin: four stops on one line */
+.origin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);margin-top:min(80px,8svh)}
+.origin li{position:relative}
+.o-dot{position:relative;display:block;height:12px}
+.o-dot::before{content:"";position:absolute;left:0;top:1px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.origin li:last-child .o-dot::before{background:var(--c)}
+.origin li:not(:last-child) .o-dot::after{content:"";position:absolute;left:18px;right:-16px;top:5.25px;height:1.5px;background:var(--dot)}
+.origin b{display:block;margin-top:16px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.origin li > span{display:block;margin-top:2px;font-size:17px;line-height:1.4;color:var(--ink-2);text-wrap:balance}
+@media (max-width:734px){.origin{grid-template-columns:1fr 1fr;row-gap:32px;column-gap:16px;margin-top:56px}.origin li:nth-child(2n) .o-dot::after{display:none}.origin b{font-size:17px}.origin li > span{font-size:14px}}
+/* AI Native iOS: the one-handed reach map (industrial design: hands, reach, context), flat zones, the Ask bar in the easy one */
+.reach{display:flex;align-items:center;gap:32px}
+.reach svg{flex:none;width:min(160px,40vw);height:auto}
+.reach ul li{display:flex;align-items:center;gap:10px;min-height:36px;font-size:17px;font-weight:600}
+.reach ul li::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;background:var(--z);box-shadow:inset 0 0 0 1px var(--line-2)}
+@media (max-width:734px){.reach{gap:24px}.reach svg{width:min(140px,38vw)}}
+
+/* ============ 4. THE REST ============ */
+.sec-head .headline{margin-top:8px}
+/* How I work: what changed each project's course; rows are projects, columns the kind of evidence */
+.mx{width:100%;margin-top:min(64px,7svh);border-collapse:collapse;table-layout:fixed}
+.mx thead td{width:22%}
+.mx thead th{padding:0 16px 16px 0;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink-2);text-align:left;vertical-align:bottom}
+.mx tbody th{padding:18px 16px 18px 0;border-top:1px solid var(--line-2);font-size:19px;line-height:1.3;font-weight:600;text-align:left}
+.mx tbody td{padding:18px 16px 18px 0;border-top:1px solid var(--line-2);vertical-align:middle}
+.mx td p{position:relative;padding-left:22px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.mx td p::before{content:"";position:absolute;left:0;top:.4em;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+@media (min-width:861px) and (max-height:760px){.mx tbody th,.mx tbody td{padding:12px 16px 12px 0}}
+@media (max-width:1068px){.mx td p,.mx tbody th{font-size:17px}}
+@media (max-width:860px){
+  .mx,.mx tbody,.mx tr,.mx th,.mx td{display:block}
+  .mx thead{display:none}
+  .mx tr{padding:16px 0;border-top:1px solid var(--line-2)}
+  .mx tbody th,.mx tbody td{padding:0;border:0}
+  .mx tbody td:empty{display:none}
+  .mx tbody td{padding:8px 0 0}
+  .mx td::before{content:attr(data-c);display:block;margin-left:22px;font-size:14px;font-weight:600;color:var(--ink-2)}
+}
+/* System: one row. 194 tokens feed the web and iPhone apps; 23 components; 360 checks */
+.sys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:48px;align-items:stretch;margin-top:min(80px,9svh)}
+.sys .num b{display:block;font-size:clamp(56px,6.4vw,96px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.sys .num span{display:block;margin-top:12px;font-size:19px;line-height:1.3;font-weight:600;color:var(--ink-2);text-wrap:balance}
+.sys .num span i{font-style:normal;color:var(--ink-2)}
+.sys .tok{grid-column:1/3}
+.sys .feeds{grid-column:3/9;display:flex;align-items:flex-end;gap:24px}
+.sys .feeds .ar{flex:none;width:40px;height:2px;background:var(--dot);position:relative}
+.sys .feeds .ar::after{content:"";position:absolute;right:-1px;top:-4px;width:8px;height:8px;border-top:2px solid var(--dot);border-right:2px solid var(--dot);transform:rotate(45deg)}
+.sys .th{display:block;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line-2)}
+.sys .th img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.sys .th.web{width:280px;aspect-ratio:16/10;border-radius:12px}
+.sys .th.ph{position:relative;width:88px;aspect-ratio:1350/2760;overflow:visible;background:none;box-shadow:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.14))}
+.sys .th.ph img{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-position:center top;border-radius:13.9%/6.4%}
+.sys .th.ph::after{content:"";position:absolute;inset:0;background:url(../img/home/iphone18-silver.png) center/100% 100% no-repeat;pointer-events:none}
+.sys .feeds figure b{display:block;margin-top:12px;font-size:19px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.sys .cmp{grid-column:9/11}
+.sys .chk{grid-column:11/13}
+.sys > div{border-top:1px solid var(--line-2);padding-top:24px;display:flex;flex-direction:column;justify-content:flex-start}
+.sys > .feeds{flex-direction:row;align-items:flex-start}
+.sys .feeds .ar{margin-top:86px}
+@media (max-width:1068px){.sys .tok{grid-column:1/5}.sys .feeds{grid-column:5/13}.sys .cmp{grid-column:1/5}.sys .chk{grid-column:5/13}}
+@media (max-width:734px){.sys{row-gap:32px}.sys .tok,.sys .feeds,.sys .cmp,.sys .chk{grid-column:1/-1}.sys .num span,.sys .feeds figure b{font-size:17px}.sys .feeds .ar{display:none}.sys .th.web{width:min(280px,100vw - 2*var(--gut) - 112px)}}
+/* About: the path as a timeline, then supporting skills */
+.about-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:56px;margin-top:min(64px,7svh);align-items:start}
+.about-g > .tl{grid-column:1/9}.about-g > .skl{grid-column:10/13}
+.tl{--lab:248px;position:relative;padding-bottom:28px}
+.tl .axis{display:grid;grid-template-columns:var(--lab) 1fr}
+.tl .yrs{position:relative;height:24px}
+.tl .yrs span{position:absolute;top:0;padding-left:8px;font-size:17px;font-weight:600;color:var(--ink-2)}
+.tl .grp{margin-top:16px}
+.tl .grp > .label{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tl .row{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
+.tl .row > div:first-child{padding-right:16px}
+.tl .row b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.tl .row small{display:block;font-size:17px;color:var(--ink-2);line-height:1.3}
+.tl .track{position:relative;height:52px}
+.tl .bar{position:absolute;top:50%;height:8px;margin-top:-4px;left:var(--a);width:calc(var(--b) - var(--a));border-radius:4px;background:var(--ink)}
+.tl .bar.open-l{border-radius:0 4px 4px 0}
+.tl .bar.st{background:var(--ink-3)}
+.tl .bar.now{border-radius:4px 0 0 4px}
+.tl .nowl{position:absolute;top:24px;bottom:24px;left:calc(var(--lab) + (100% - var(--lab)) * .833);width:0;border-left:1px dashed var(--ink-3)}
+.tl .nowl span{position:absolute;bottom:-26px;left:0;transform:translateX(-50%);font-size:17px;font-weight:600;color:var(--ink-2)}
+.tl .grid{position:absolute;top:0;bottom:28px;left:var(--lab);right:0;pointer-events:none}
+.tl .grid i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+@media (max-width:1068px){.about-g{row-gap:40px}.about-g > .tl,.about-g > .skl{grid-column:1/-1}}
+@media (min-width:735px) and (max-width:1068px){.skl .list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}.skl .list li:last-child{border-bottom:0}.skl .list{border-bottom:1px solid var(--line)}}
+@media (max-width:734px){
+  .tl{--lab:0px}
+  .tl .axis{grid-template-columns:1fr}
+  .tl .row{grid-template-columns:1fr;min-height:0;padding:12px 0 4px}
+  .tl .row > div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .tl .row small{font-size:14px}
+  .tl .track{height:24px}
+  .tl .yrs span,.tl .nowl span{font-size:14px}
+}
+/* Contact */
+.contact .headline{font-size:clamp(40px,5.6vw,88px);margin-top:8px}
+.contact .headline > span{display:block}
+.contact .lead{margin-top:24px}
+.contact .acts{margin-top:40px}
+.foot{padding:32px 0 120px;border-top:1px solid var(--line);scroll-snap-align:end} /* a snap point at the page's end, so scroll-snap never pulls a tall window back up to Contact, off the footer */
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.foot-links a:hover{color:var(--ink)}
+.legal{margin-top:12px;font-size:12px;line-height:1.5;color:var(--ink-2);max-width:72ch}
+
+/* mi, Matias's AI (the corner button, the chat and the tour): mi.css and mi.js, ported from the live homepage */
+
+/* ============ motion: fade-up reveals; with scroll-driven animation support, the orbit recedes as the index tiles rise in ============ */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rv.in{opacity:1;transform:none}
+@supports (animation-timeline:view()){
+  .js .orb{animation:recede linear both;animation-timeline:view();animation-range:exit 5% exit 80%}
+  @keyframes recede{to{opacity:.15;transform:translateY(12%) scale(.86)}}
+}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html.js{scroll-behavior:auto}}
+/* ===== format pass 2026-12-04 ===== */
+/* homepage: before/after captions sit on one line, 28px under their shots (clear of the lift shadow) */
+.ba .t{margin-top:28px}
+.ba .pic.shot{align-self:stretch}
+.ba .pic.dia.hxw{align-self:stretch}
+/* one quote size for every before/after */
+@media (min-width:1069px){.ba .why q{font-size:19px}}
+@media (min-width:735px) and (max-width:1068px){.cg .ba .why{max-width:28ch}}
+@media (max-width:734px){.cg .ba .why{max-width:none}}
+/* the judgment line: the label sits above its text, on the type scale */
+.judg{font-size:17px}
+.judg b{display:block;margin:0 0 4px;padding:0;background:none;box-shadow:none;font-size:14px;color:var(--ink-2)}
+/* the drawn Rights pill centres in its footer */
+.sk-and > i.sk-ft{display:grid;place-items:center}
+/* Arriba's reach legend keeps each label on one line */
+.reach ul li{white-space:nowrap}
+@media (min-width:735px) and (max-width:1068px){.reach{flex-direction:column;align-items:flex-start;gap:16px}.reach svg{width:120px}}
+/* 861-1068: a wider intro column, so credits and dates don't break mid-phrase */
+@media (min-width:861px) and (max-width:1068px){.pg .intro{grid-column:1/6}.pg .visual{grid-column:6/13}}
+.nb{white-space:nowrap}
+.p-line,.side .list li{text-wrap:balance}
+/* How I work: more room for the text columns */
+.mx thead td:first-child,.mx tbody th{width:14%}
+/* System: the two thumbs share one height, so their captions share a baseline */
+.sys .th.web{width:auto;height:180px}
+@media (max-width:734px){.sys .th.web{height:149px}.sys .th.ph{width:73px}}
+.sys .feeds .ar{margin-top:89px}
+@media (max-width:734px){.sys .feeds .ar{margin-top:74px}}
+/* About timeline on phones: gridlines and the Now line pass behind the labels */
+@media (max-width:734px){.tl .row > div:first-child,.tl .grp > .label{position:relative;z-index:1;background:var(--bg-2);padding-right:6px}}
+/* Scowtt console pins: smaller where the console is smaller */
+@media (max-width:1068px){#scowtt .cimg .pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:14px}}
+/* shelf cards on the type scale */
+.pc b{font-size:19px}
+.pc small{font-size:17px}
+/* short landscape (iPhone Duo open, 951x543): each intro fits under the bar */
+@media (min-width:861px) and (max-height:760px){.screen{padding-top:72px}.pg .visual img,.pg .visual .iphone{max-height:62svh;width:auto}}
+@media (min-width:861px) and (max-width:1068px) and (max-height:760px){.pg .intro{grid-column:1/7}.pg .visual{grid-column:7/13}}
+@media (min-width:861px) and (max-height:760px){.pg .visual .win{max-width:min(100%,calc((46svh - 36px) * 1.567))}}
+/* ===== /format pass ===== */
+/* ===== format pass 2 (2026-12-04) ===== */
+/* shared: text under a lifted visual starts 28px below it (24px on phones) */
+@media (max-width:734px){.pins{margin-top:24px}}
+/* before/after: all five "why" blocks share one width, so the arrows match */
+@media (min-width:1069px){.cg .ba .why{max-width:none}.cg .ba.ph .why{margin-inline:-14px}}
+/* How I work: cells break evenly, never one word alone */
+.mx td p{text-wrap:balance}
+/* ===== /format pass 2 ===== */
+
+/* ===== safety nets (CLAUDE.md "How it stays unbreakable") =====
+   .rv content hides only while html.js is set (the inline <head> script); if home.js never starts its reveal observer
+   (html.rv-live), the head script's is-ready (3s) shows everything. Images that fail to load are hidden, not broken. */
+html.is-ready:not(.rv-live) .rv{opacity:1;transform:none}
+img.is-missing{visibility:hidden}
