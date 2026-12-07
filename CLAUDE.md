@@ -204,6 +204,8 @@ custom domain set in that repo's Settings → Pages, Enforce HTTPS on; no CNAME 
 - Every push and every 30 minutes the workflow: syncs the projects → runs `check.py` → commits any
   synced changes → publishes `index.html`, `404.html`, `brand/`, `work/`, `assets/` (not tools or notes).
   A red run means `check.py` failed: the old version stays live; read the log, fix, push again.
+  The deploy step retries itself twice (30 s, then 90 s): since late Nov 2026 `deploy-pages` often can't see
+  the artifact uploaded moments before it (actions/deploy-pages#451). Never retry by uploading again.
 - For instant updates when a project changes, a project repo can send a `repository_dispatch` of type
   `project-updated` (needs a token with access to this repo). Otherwise it picks changes up within 30 min.
 
